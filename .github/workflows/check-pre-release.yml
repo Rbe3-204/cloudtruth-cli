@@ -12,7 +12,7 @@ env:
 jobs:
   test-release:
     name: Test Release
-    if: ${{ !contains('staging', github.event.release.tag_name) && !contains('nightly', github.event.release.tag_name) }}
+    if: ${{ !contains(github.event.release.tag_name, 'staging') && !contains(github.event.release.tag_name, 'nightly') }}
     uses: ./.github/workflows/test-release.yml
     with:
       releaseVersion: ${{ github.event.release.tag_name }}
@@ -21,7 +21,7 @@ jobs:
 
   test-staging-release:
     name: Test Staging Release
-    if: ${{ contains('staging', github.event.release.tag_name) || contains('nightly', github.event.release.tag_name)  }}
+    if: ${{ contains(github.event.release.tag_name, 'staging') || contains(github.event.release.tag_name, 'nightly')  }}
     uses: ./.github/workflows/test-release.yml
     with:
       releaseVersion: ${{ github.event.release.tag_name }}
