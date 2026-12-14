@@ -126,7 +126,8 @@ jobs:
           overwrite: true
 
       - name: Install cargo-deb
-        run: cargo binstall --no-confirm --force --strategies 'quick-install,crate-meta-data,compile' cargo-deb
+        # pinned: an unpinned cargo-deb broke this build when its 3.0 release changed the CLI flags
+        run: cargo binstall --no-confirm --force --strategies 'quick-install,crate-meta-data,compile' cargo-deb@=3.8.0
         if: contains(runner.os, 'Linux')
 
       - name: Build Debian package

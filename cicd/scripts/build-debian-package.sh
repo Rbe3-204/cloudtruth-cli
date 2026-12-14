@@ -1,10 +1,11 @@
 #!/usr/bin/env sh
 set -e
 # cargo-deb only works with release profile so we need to copy everything to the release dir
+# --deb-version is the full Debian version. cargo-deb 3.0+ refuses --deb-revision alongside it;
+# older versions ignored the revision, so it is not passed (DEB_REVISION is unused here).
 cargo deb --no-build --no-strip \
 --target "$TARGET" \
---deb-version "$PACKAGE_VERSION" \
-${DEB_REVISION:+ --deb-revision "$DEB_REVISION" }
+--deb-version "$PACKAGE_VERSION"
 # rename deb package to use the github release tag
 deb_dir="target/$TARGET/debian"
 src_deb_path=$(ls "$deb_dir"/*.deb)
