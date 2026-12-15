@@ -60,8 +60,7 @@ impl Command {
         self.env(CT_REST_DEBUG, "true")
     }
 
-    // Apply default environment variables
-    ///
+    /// Apply default environment variables
     fn env_default(&mut self) -> &mut Self {
         self.env("NO_COLOR", "1");
         self.env("RUST_BACKTRACE", "1");
@@ -154,5 +153,19 @@ fn cargo_bin_path<S: AsRef<str>>(name: S) -> PathBuf {
     std::env::var_os("NEXTEST_BIN_EXE_cloudtruth")
         .map(PathBuf::from)
         .or(option_env!("CARGO_BIN_EXE_cloudtruth").map(PathBuf::from))
+        .or_else(|| find_in_target_dir(name.as_ref()))
         .unwrap_or_else(|| assert_cmd::cargo::cargo_bin(name.as_ref()))
+}
+
+/// Unit tests don't get the environment variables above, so look for the binary in the directories
+/// above the running test. How deep the test sits under `target/debug` depends on the cargo version:
+/// `deps/` in older ones, `build/<package>/<hash>/out/` in newer ones.
+fn find_in_target_dir(name: &str) -> Option<PathBuf> {
+    let file_name = format!("{name}{}", std::env::consts::EXE_SUFFIX);
+    std::env::current_exe()
+        .ok()?
+        .ancestors()
+        .skip(2)
+        .map(|dir| dir.join(&file_name))
+        .find(|path| path.is_file())
 }
