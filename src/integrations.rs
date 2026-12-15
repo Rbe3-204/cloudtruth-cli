@@ -48,7 +48,7 @@ fn proc_integ_explore(
         } else if nodes[0].secret && !show_secrets {
             warning_message("Must specify --secrets to display secret content".to_string());
         } else {
-            println!("{}", &nodes[0].content_data);
+            println!("{}", nodes[0].content_data);
         }
     } else if !show_values {
         for node in nodes {

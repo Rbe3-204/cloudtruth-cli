@@ -153,7 +153,7 @@ fn get_tag_name_to_url_map(
                 .get_env_tags(rest_cfg, &env_id)
                 .unwrap_or_default();
             for t in tag_details {
-                let full_name = format!("{}:{}", env_name, &t.name);
+                let full_name = format!("{}:{}", env_name, t.name);
                 result.insert(full_name, t.url.clone());
             }
         } else {
