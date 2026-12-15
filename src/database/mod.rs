@@ -7,7 +7,6 @@ mod audit_log_summary;
 mod audit_logs;
 mod backup_error;
 mod backups;
-mod crypto_algorithm;
 mod environment_details;
 mod environment_error;
 mod environment_tag;

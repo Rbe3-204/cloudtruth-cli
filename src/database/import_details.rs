@@ -2,13 +2,17 @@ use cloudtruth_restapi::models::ImportParameter;
 
 pub struct ImportDetails {
     pub project_name: String,
+    #[allow(dead_code)] // returned by the API, not displayed yet
     pub project_id: String,
     pub environment_name: String,
+    #[allow(dead_code)] // returned by the API, not displayed yet
     pub environment_id: String,
     pub parameter_name: String,
+    #[allow(dead_code)] // returned by the API, not displayed yet
     pub parameter_id: String,
     pub secret: bool,
     pub value: String,
+    #[allow(dead_code)] // returned by the API, not displayed yet
     pub value_id: String,
     pub action: String,
     pub created_at: String,

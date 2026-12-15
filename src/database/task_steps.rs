@@ -3,6 +3,7 @@ use cloudtruth_restapi::models::{AwsPullTaskStep, AwsPushTaskStep, GitHubPullTas
 pub struct TaskStepDetails {
     pub url: String,
     pub id: String,
+    #[allow(dead_code)] // returned by the API, not displayed yet
     pub provider: String,
     pub success: bool,
     pub detail: String,

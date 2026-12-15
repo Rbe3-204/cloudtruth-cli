@@ -4,6 +4,7 @@ use cloudtruth_restapi::models::Invitation;
 #[derive(Clone, Debug)]
 pub struct InvitationDetails {
     pub id: String,
+    #[allow(dead_code)] // returned by the API, not displayed yet
     pub url: String,
     pub email: String,
     pub role: String,
@@ -11,6 +12,7 @@ pub struct InvitationDetails {
     pub inviter_name: String,
     pub state: String,
     pub state_detail: String,
+    #[allow(dead_code)] // returned by the API, not displayed yet
     pub membership: String,
 }
 

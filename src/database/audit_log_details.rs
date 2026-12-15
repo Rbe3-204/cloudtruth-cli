@@ -2,8 +2,10 @@ use cloudtruth_restapi::models::AuditTrail;
 
 #[derive(Clone, Debug)]
 pub struct AuditLogDetails {
+    #[allow(dead_code)] // returned by the API, not displayed yet
     pub id: String,
     pub action: String,
+    #[allow(dead_code)] // returned by the API, not displayed yet
     pub object_id: String,
     pub object_name: String,
     pub object_type: String,

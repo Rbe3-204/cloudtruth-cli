@@ -8,6 +8,7 @@ pub struct ProjectDetails {
     pub description: String,
     pub parent_name: String,
     pub parent_url: String,
+    #[allow(dead_code)] // returned by the API, not displayed yet
     pub parameter_name_pattern: String,
     pub created_at: String,
     pub modified_at: String,

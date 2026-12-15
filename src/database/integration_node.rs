@@ -8,7 +8,9 @@ pub struct IntegrationNode {
     pub node_type: String,
     pub secret: bool,
     pub name: String,
+    #[allow(dead_code)] // returned by the API, not displayed yet
     pub content_type: String,
+    #[allow(dead_code)] // returned by the API, not displayed yet
     pub content_size: i32,
     pub content_data: String,
     pub content_keys: Vec<String>,
