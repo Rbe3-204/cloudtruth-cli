@@ -159,7 +159,8 @@ jobs:
           overwrite: true
 
       - name: Install cargo-generate-rpm
-        run: cargo install cargo-generate-rpm
+        # pinned: newer versions need a newer Rust than rust-toolchain.toml (0.16 for its lockfile, 0.17 for edition 2024)
+        run: cargo install --locked cargo-generate-rpm@0.15.2
         if: contains(runner.os, 'Linux')
 
       - name: Build RPM package
