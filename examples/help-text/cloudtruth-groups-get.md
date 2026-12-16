@@ -1,16 +1,14 @@
 ```console
 $ cloudtruth groups get --help
-cloudtruth[EXE]-groups-get 
 Get detailed CloudTruth user group information
 
-USAGE:
-    cloudtruth[EXE] groups get <NAME>
+Usage: cloudtruth[EXE] groups get <NAME>
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <NAME>  Group name
 
-ARGS:
-    <NAME>    Group name
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

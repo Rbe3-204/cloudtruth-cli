@@ -1,22 +1,18 @@
 ```console
 $ cloudtruth actions pushes tasks --help
-cloudtruth[EXE]-actions-pushes-tasks 
 List tasks for the specified CloudTruth push
 
-USAGE:
-    cloudtruth[EXE] actions pushes tasks [FLAGS] [OPTIONS] <push-name>
+Usage: cloudtruth[EXE] actions pushes tasks [OPTIONS] <push-name>
 
-FLAGS:
-    -h, --help          Prints help information
-        --show-times    Show create and modified times.
-    -v, --values        Show push task info values
-    -V, --version       Prints version information
+Arguments:
+  <push-name>  Push name
 
-OPTIONS:
-    -f, --format <format>       Push task info format [default: table]  [possible values: table, csv, json, yaml]
-    -i, --integration <name>    Integration name
-
-ARGS:
-    <push-name>    Push name
+Options:
+  -i, --integration <name>  Integration name
+  -v, --values              Show push task info values
+      --show-times          Show create and modified times.
+  -f, --format <format>     Push task info format [default: table] [possible values: table, csv, json, yaml]
+  -h, --help                Print help
+  -V, --version             Print version
 
 ```

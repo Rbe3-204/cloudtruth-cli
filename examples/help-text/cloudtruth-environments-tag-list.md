@@ -1,21 +1,16 @@
 ```console
 $ cloudtruth environments tag list --help
-cloudtruth[EXE]-environments-tag-list 
 List CloudTruth environment tags
 
-USAGE:
-    cloudtruth[EXE] environments tag list [FLAGS] [OPTIONS] <env-name>
+Usage: cloudtruth[EXE] environments tag list [OPTIONS] <env-name>
 
-FLAGS:
-    -h, --help       Prints help information
-    -v, --values     Display environment tag information
-    -V, --version    Prints version information
+Arguments:
+  <env-name>  Environment name
 
-OPTIONS:
-    -f, --format <format>    Format for environment tag values data [default: table]  [possible values: table, csv,
-                             json, yaml]
-
-ARGS:
-    <env-name>    Environment name
+Options:
+  -v, --values           Display environment tag information
+  -f, --format <format>  Format for environment tag values data [default: table] [possible values: table, csv, json, yaml]
+  -h, --help             Print help
+  -V, --version          Print version
 
 ```

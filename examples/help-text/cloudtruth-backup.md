@@ -1,17 +1,15 @@
 ```console
 $ cloudtruth backup --help
-cloudtruth[EXE]-backup 
 Manage backups of CloudTruth data
 
-USAGE:
-    cloudtruth[EXE] backup [SUBCOMMAND]
+Usage: cloudtruth[EXE] backup [COMMAND]
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Commands:
+  snapshot  Take a snapshot of project/environment/type data for external storage [aliases: snap, sn]
+  help      Print this message or the help of the given subcommand(s)
 
-SUBCOMMANDS:
-    help        Prints this message or the help of the given subcommand(s)
-    snapshot    Take a snapshot of project/environment/type data for external storage [aliases: snap, sn]
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

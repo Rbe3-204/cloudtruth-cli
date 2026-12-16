@@ -1,21 +1,17 @@
 ```console
 $ cloudtruth templates get --help
-cloudtruth[EXE]-templates-get 
 Get an evaluated template from CloudTruth
 
-USAGE:
-    cloudtruth[EXE] templates get [FLAGS] [OPTIONS] <NAME>
+Usage: cloudtruth[EXE] templates get [OPTIONS] <NAME>
 
-FLAGS:
-    -h, --help       Prints help information
-    -r, --raw        Display unevaluated template body
-    -s, --secrets    Display secret values in evaluation
-    -V, --version    Prints version information
+Arguments:
+  <NAME>  Template name
 
-OPTIONS:
-        --as-of <datetime|tag>     Date/time (or tag) of template (and parameters)
-
-ARGS:
-    <NAME>    Template name
+Options:
+  -r, --raw                   Display unevaluated template body
+      --as-of <datetime|tag>   Date/time (or tag) of template (and parameters)
+  -s, --secrets               Display secret values in evaluation
+  -h, --help                  Print help
+  -V, --version               Print version
 
 ```

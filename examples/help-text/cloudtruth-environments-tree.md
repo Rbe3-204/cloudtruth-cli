@@ -1,16 +1,14 @@
 ```console
 $ cloudtruth environments tree --help
-cloudtruth[EXE]-environments-tree 
 Show a tree representation of the environments
 
-USAGE:
-    cloudtruth[EXE] environments tree [NAME]
+Usage: cloudtruth[EXE] environments tree [NAME]
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  [NAME]  Show this environment with children [default: default]
 
-ARGS:
-    <NAME>    Show this environment with children [default: default]
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

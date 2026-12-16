@@ -1,17 +1,15 @@
 ```console
 $ cloudtruth configuration profiles delete --help
-cloudtruth[EXE]-configuration-profiles-delete 
 Delete specified CLI profile
 
-USAGE:
-    cloudtruth[EXE] configuration profiles delete [FLAGS] <NAME>
+Usage: cloudtruth[EXE] configuration profiles delete [OPTIONS] <NAME>
 
-FLAGS:
-    -y, --yes        Avoid confirmation prompt(s)
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <NAME>  Profile name
 
-ARGS:
-    <NAME>    Profile name
+Options:
+  -y, --yes      Avoid confirmation prompt(s)
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

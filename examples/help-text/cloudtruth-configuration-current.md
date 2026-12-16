@@ -1,17 +1,13 @@
 ```console
 $ cloudtruth configuration current --help
-cloudtruth[EXE]-configuration-current 
 Show the current arguments and their sources.
 
-USAGE:
-    cloudtruth[EXE] configuration current [FLAGS] [OPTIONS]
+Usage: cloudtruth[EXE] configuration current [OPTIONS]
 
-FLAGS:
-    -h, --help       Prints help information
-    -s, --secrets    Display API key values
-    -V, --version    Prints version information
-
-OPTIONS:
-    -f, --format <format>    Display table format [default: table]  [possible values: table, csv, json, yaml]
+Options:
+  -f, --format <format>  Display table format [default: table] [possible values: table, csv, json, yaml]
+  -s, --secrets          Display API key values
+  -h, --help             Print help
+  -V, --version          Print version
 
 ```

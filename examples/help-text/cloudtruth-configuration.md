@@ -1,19 +1,17 @@
 ```console
 $ cloudtruth configuration --help
-cloudtruth[EXE]-configuration 
 Configuration options for this application
 
-USAGE:
-    cloudtruth[EXE] configuration [SUBCOMMAND]
+Usage: cloudtruth[EXE] configuration [COMMAND]
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Commands:
+  edit      Edit your configuration data for this application [aliases: ed, e]
+  profiles  Work with CloudTruth CLI profiles [aliases: profile, prof, pr, p]
+  current   Show the current arguments and their sources. [aliases: curr, cur, c]
+  help      Print this message or the help of the given subcommand(s)
 
-SUBCOMMANDS:
-    current     Show the current arguments and their sources. [aliases: curr, cur, c]
-    edit        Edit your configuration data for this application [aliases: ed, e]
-    help        Prints this message or the help of the given subcommand(s)
-    profiles    Work with CloudTruth CLI profiles [aliases: profile, prof, pr, p]
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

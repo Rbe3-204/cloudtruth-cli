@@ -1,16 +1,14 @@
 ```console
 $ cloudtruth completions --help
-cloudtruth[EXE]-completions 
 Generate shell completions for this application
 
-USAGE:
-    cloudtruth[EXE] completions <SHELL>
+Usage: cloudtruth[EXE] completions <SHELL>
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <SHELL>  [possible values: bash, elvish, fish, powershell, zsh]
 
-ARGS:
-    <SHELL>     [possible values: zsh, bash, fish, powershell, elvish]
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

@@ -1,14 +1,12 @@
 ```console
 $ cloudtruth versions get --help
-cloudtruth[EXE]-versions-get 
 Get the running CLI version
 
-USAGE:
-    cloudtruth[EXE] versions get [FLAGS]
+Usage: cloudtruth[EXE] versions get [OPTIONS]
 
-FLAGS:
-    -h, --help       Prints help information
-    -l, --latest     Get the latest CLI version from the server
-    -V, --version    Prints version information
+Options:
+  -l, --latest   Get the latest CLI version from the server
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

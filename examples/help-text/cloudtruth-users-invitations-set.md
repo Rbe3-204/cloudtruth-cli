@@ -1,20 +1,15 @@
 ```console
 $ cloudtruth users invitations set --help
-cloudtruth[EXE]-users-invitations-set 
 Create/update a CloudTruth user invitation
 
-USAGE:
-    cloudtruth[EXE] users invitations set [OPTIONS] <e-mail>
+Usage: cloudtruth[EXE] users invitations set [OPTIONS] <e-mail>
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <e-mail>  Email address for invitation
 
-OPTIONS:
-        --role <role>    Role for invited user [default: viewer (on create)] [possible values: owner, admin, contrib,
-                         viewer]
-
-ARGS:
-    <e-mail>    Email address for invitation
+Options:
+      --role <role>  Role for invited user [default: viewer (on create)] [possible values: owner, admin, contrib, viewer]
+  -h, --help         Print help
+  -V, --version      Print version
 
 ```

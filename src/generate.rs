@@ -1,3 +1,4 @@
+use crate::cli::ArgMatchesExt;
 use crate::database::{OpenApiConfig, Parameters};
 use crate::utils::warn_missing_subcommand;
 use clap::ArgMatches;
@@ -14,12 +15,7 @@ fn optional_bool(subcmd_args: &ArgMatches, true_flag: &str, false_flag: &str) ->
 }
 
 fn proc_gen_password(subcmd_args: &ArgMatches, rest_cfg: &OpenApiConfig) -> Result<()> {
-    let length = subcmd_args
-        .value_of("length")
-        .unwrap()
-        .to_string()
-        .parse::<i32>()
-        .unwrap();
+    let length = *subcmd_args.get_one::<i32>("length").unwrap();
     let hardware = optional_bool(subcmd_args, "hardware", "no-hardware");
     let uppercase = optional_bool(subcmd_args, "uppercase", "no-uppercase");
     let lowercase = optional_bool(subcmd_args, "lowercase", "no-lowercase");

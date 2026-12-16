@@ -1,17 +1,15 @@
 ```console
 $ cloudtruth parameter-types delete --help
-cloudtruth[EXE]-parameter-types-delete 
 Delete specified CloudTruth parameter type
 
-USAGE:
-    cloudtruth[EXE] parameter-types delete [FLAGS] <NAME>
+Usage: cloudtruth[EXE] parameter-types delete [OPTIONS] <NAME>
 
-FLAGS:
-    -y, --yes        Avoid confirmation prompt(s)
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <NAME>  Parameter type name
 
-ARGS:
-    <NAME>    Parameter type name
+Options:
+  -y, --yes      Avoid confirmation prompt(s)
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

@@ -1,17 +1,15 @@
 ```console
 $ cloudtruth templates delete --help
-cloudtruth[EXE]-templates-delete 
 Delete the CloudTruth template
 
-USAGE:
-    cloudtruth[EXE] templates delete [FLAGS] <NAME>
+Usage: cloudtruth[EXE] templates delete [OPTIONS] <NAME>
 
-FLAGS:
-    -y, --yes        Avoid confirmation prompt(s)
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <NAME>  Template name
 
-ARGS:
-    <NAME>    Template name
+Options:
+  -y, --yes      Avoid confirmation prompt(s)
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

@@ -43,11 +43,13 @@ auto-req = "no"
 ca-certificates = "*"
 
 [build-dependencies]
-clap = "2.33.3"
+clap = { version = "4.6", features = ["cargo"] }
+clap_complete = "4.6"
 cloudtruth-config = { path = "crates/cloudtruth-config", version = "1.2.7" }
 
 [dependencies]
-clap = "2.33.3"
+clap = { version = "4.6", features = ["cargo"] }
+clap_complete = "4.6"
 cloudtruth-config = { path = "crates/cloudtruth-config", version = "1.2.7" }
 cloudtruth-installer = { path = "crates/cloudtruth-installer", version = "1.2.7" }
 cloudtruth-restapi = { path = "crates/cloudtruth-restapi" }

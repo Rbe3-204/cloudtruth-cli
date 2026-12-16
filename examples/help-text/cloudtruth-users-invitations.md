@@ -1,20 +1,18 @@
 ```console
 $ cloudtruth users invitations --help
-cloudtruth[EXE]-users-invitations 
 Manage user invitations
 
-USAGE:
-    cloudtruth[EXE] users invitations [SUBCOMMAND]
+Usage: cloudtruth[EXE] users invitations [COMMAND]
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Commands:
+  delete  Delete a user invitation [aliases: del, d]
+  list    List user invitations [aliases: ls, l]
+  resend  Resend the user invitation to the specified user [aliases: re, r]
+  set     Create/update a CloudTruth user invitation [alias: s]
+  help    Print this message or the help of the given subcommand(s)
 
-SUBCOMMANDS:
-    delete    Delete a user invitation [aliases: del, d]
-    help      Prints this message or the help of the given subcommand(s)
-    list      List user invitations [aliases: ls, l]
-    resend    Resend the user invitation to the specified user [aliases: re, r]
-    set       Create/update a CloudTruth user invitation [aliases: s]
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

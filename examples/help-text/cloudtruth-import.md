@@ -1,18 +1,15 @@
 ```console
 $ cloudtruth import --help
-cloudtruth[EXE]-import 
 Perform imports into the CloudTruth environment
 
-USAGE:
-    cloudtruth[EXE] import [SUBCOMMAND]
+Usage: cloudtruth[EXE] import [COMMAND]
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Commands:
+  parameters  Import parameter values into a specified project and environment [aliases: parameter, param, par, pa, p]
+  help        Print this message or the help of the given subcommand(s)
 
-SUBCOMMANDS:
-    help          Prints this message or the help of the given subcommand(s)
-    parameters    Import parameter values into a specified project and environment [aliases: parameter, param, par,
-                  pa, p]
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

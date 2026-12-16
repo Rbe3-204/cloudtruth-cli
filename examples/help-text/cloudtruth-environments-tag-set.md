@@ -1,24 +1,20 @@
 ```console
 $ cloudtruth environments tag set --help
-cloudtruth[EXE]-environments-tag-set 
 Create/update an environment tag
 
-USAGE:
-    cloudtruth[EXE] environments tag set [FLAGS] [OPTIONS] <env-name> <tag-name>
+Usage: cloudtruth[EXE] environments tag set [OPTIONS] <env-name> <tag-name>
 
-FLAGS:
-        --immutable    Prevent tag from being modified
-    -c, --current      Update the tag's time to the current time
-    -h, --help         Prints help information
-    -V, --version      Prints version information
+Arguments:
+  <env-name>  Environment name
+  <tag-name>  Tag name
 
-OPTIONS:
-    -d, --desc <description>    Tag's description
-    -r, --rename <new-name>     New tag name
-    -t, --time <timestamp>      Set the tag's timestamp value
-
-ARGS:
-    <env-name>    Environment name
-    <tag-name>    Tag name
+Options:
+  -d, --desc <description>  Tag's description
+      --immutable           Prevent tag from being modified
+  -r, --rename <new-name>   New tag name
+  -t, --time <timestamp>    Set the tag's timestamp value
+  -c, --current             Update the tag's time to the current time
+  -h, --help                Print help
+  -V, --version             Print version
 
 ```

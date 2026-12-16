@@ -1,19 +1,14 @@
 ```console
 $ cloudtruth environments list --help
-cloudtruth[EXE]-environments-list 
 List CloudTruth environments
 
-USAGE:
-    cloudtruth[EXE] environments list [FLAGS] [OPTIONS]
+Usage: cloudtruth[EXE] environments list [OPTIONS]
 
-FLAGS:
-    -h, --help          Prints help information
-        --show-times    Show create and modified times.
-    -v, --values        Display environment information/values
-    -V, --version       Prints version information
-
-OPTIONS:
-    -f, --format <format>    Format for environment values data [default: table]  [possible values: table, csv, json,
-                             yaml]
+Options:
+      --show-times       Show create and modified times.
+  -v, --values           Display environment information/values
+  -f, --format <format>  Format for environment values data [default: table] [possible values: table, csv, json, yaml]
+  -h, --help             Print help
+  -V, --version          Print version
 
 ```

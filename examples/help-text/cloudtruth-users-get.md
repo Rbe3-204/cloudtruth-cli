@@ -1,16 +1,14 @@
 ```console
 $ cloudtruth users get --help
-cloudtruth[EXE]-users-get 
 Get detailed CloudTruth user information
 
-USAGE:
-    cloudtruth[EXE] users get <NAME>
+Usage: cloudtruth[EXE] users get <NAME>
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <NAME>  Account name
 
-ARGS:
-    <NAME>    Account name
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

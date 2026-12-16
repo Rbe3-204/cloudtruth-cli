@@ -95,7 +95,7 @@ mod main_test {
             .env_offline()
             .assert()
             .failure()
-            .stderr(contains("'bad' isn't a valid value"));
+            .stderr(contains("invalid value 'bad'"));
     }
 
     #[test]

@@ -1,18 +1,14 @@
 ```console
 $ cloudtruth users list --help
-cloudtruth[EXE]-users-list 
 List CloudTruth users
 
-USAGE:
-    cloudtruth[EXE] users list [FLAGS] [OPTIONS]
+Usage: cloudtruth[EXE] users list [OPTIONS]
 
-FLAGS:
-    -h, --help          Prints help information
-        --show-times    Show create and modified times.
-    -v, --values        Display account information/values
-    -V, --version       Prints version information
-
-OPTIONS:
-    -f, --format <format>    Format for account values data [default: table]  [possible values: table, csv, json, yaml]
+Options:
+      --show-times       Show create and modified times.
+  -v, --values           Display account information/values
+  -f, --format <format>  Format for account values data [default: table] [possible values: table, csv, json, yaml]
+  -h, --help             Print help
+  -V, --version          Print version
 
 ```

@@ -47,7 +47,8 @@ use crate::users::process_users_command;
 use crate::utils::{error_message, help_message, today, warning_message};
 use crate::versions::process_version_command;
 use clap::ArgMatches;
-use cli::binary_name;
+use clap_complete::Shell;
+use cli::{binary_name, ArgMatchesExt};
 use cloudtruth_config::env::ConfigEnv;
 use cloudtruth_config::{Action, Config, Updates, CT_PROFILE, DEFAULT_ENV_NAME};
 use cloudtruth_installer::{binary_version, get_latest_version, install_latest_version};
@@ -60,9 +61,9 @@ use version_compare::Version;
 
 /// Process the 'completion' sub-command
 fn process_completion_command(subcmd_args: &ArgMatches) {
-    let shell = subcmd_args.value_of("SHELL").unwrap();
+    let shell = *subcmd_args.get_one::<Shell>("SHELL").unwrap();
 
-    cli::build_cli().gen_completions_to(binary_name(), shell.parse().unwrap(), &mut io::stdout());
+    cli::write_completions(shell, &mut io::stdout());
 }
 
 /// Insures the basic configuration is valid (e.g. API key and server-url exist)
@@ -154,7 +155,12 @@ pub fn main() -> Result<()> {
     .init();
 
     let profile_env = ConfigEnv::get_override(CT_PROFILE);
-    let matches = cli::build_cli().get_matches();
+    let matches = cli::build_cli().try_get_matches().unwrap_or_else(|error| {
+        // clap would exit with 2, but the CLI has always used 1
+        let exit_code = if error.use_stderr() { 1 } else { 0 };
+        let _ = error.print();
+        process::exit(exit_code)
+    });
 
     let api_key = matches.value_of("api_key");
     let profile_arg = matches.value_of("profile");

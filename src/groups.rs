@@ -1,6 +1,7 @@
 use crate::cli::{
-    show_values, ADD_USER_OPT, CONFIRM_FLAG, DELETE_SUBCMD, DESCRIPTION_OPT, FORMAT_OPT,
-    GET_SUBCMD, LIST_SUBCMD, NAME_ARG, RENAME_OPT, RM_USER_OPT, SET_SUBCMD, SHOW_TIMES_FLAG,
+    show_values, ArgMatchesExt, ADD_USER_OPT, CONFIRM_FLAG, DELETE_SUBCMD, DESCRIPTION_OPT,
+    FORMAT_OPT, GET_SUBCMD, LIST_SUBCMD, NAME_ARG, RENAME_OPT, RM_USER_OPT, SET_SUBCMD,
+    SHOW_TIMES_FLAG,
 };
 use crate::database::{GroupDetails, Groups, OpenApiConfig, UserError, Users};
 
@@ -127,8 +128,8 @@ fn proc_groups_set(
     let group_name = subcmd_args.value_of(NAME_ARG).unwrap();
     let description = subcmd_args.value_of(DESCRIPTION_OPT);
     let rename = subcmd_args.value_of(RENAME_OPT);
-    let add_user_opt = subcmd_args.values_of(ADD_USER_OPT);
-    let rm_user_opt = subcmd_args.values_of(RM_USER_OPT);
+    let add_users = subcmd_args.values_of(ADD_USER_OPT);
+    let rm_users = subcmd_args.values_of(RM_USER_OPT);
 
     /* Look for existing group */
     let found_group = groups.get_group_by_name(rest_cfg, group_name)?;
@@ -138,7 +139,7 @@ fn proc_groups_set(
             let name = rename.unwrap_or(group_name);
             groups.update_group(rest_cfg, &group.id, Some(name), description)?;
             println!("Updated group '{name}'");
-        } else if add_user_opt.is_none() && rm_user_opt.is_none() {
+        } else if add_users.is_empty() && rm_users.is_empty() {
             warning_message(format!(
                 "Group '{group_name}' not updated: no updated parameters provided"
             ));
@@ -157,12 +158,12 @@ fn proc_groups_set(
             .ok_or_else(|| UserError::UserNotFound(name.to_string()))?;
         Ok(user.user_url)
     };
-    let add_user_urls = add_user_opt
-        .unwrap_or_default()
+    let add_user_urls = add_users
+        .into_iter()
         .map(user_name_to_url)
         .collect::<Result<Vec<String>>>()?;
-    let rm_user_urls = rm_user_opt
-        .unwrap_or_default()
+    let rm_user_urls = rm_users
+        .into_iter()
         .map(user_name_to_url)
         .collect::<Result<Vec<String>>>()?;
     for user_url in add_user_urls {

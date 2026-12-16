@@ -1,13 +1,11 @@
 ```console
 $ cloudtruth audit-logs summary --help
-cloudtruth[EXE]-audit-logs-summary 
 Display summary of audit logs
 
-USAGE:
-    cloudtruth[EXE] audit-logs summary
+Usage: cloudtruth[EXE] audit-logs summary
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

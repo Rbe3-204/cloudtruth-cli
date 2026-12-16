@@ -1,18 +1,16 @@
 ```console
 $ cloudtruth environments tag delete --help
-cloudtruth[EXE]-environments-tag-delete 
 Delete an environment tag value
 
-USAGE:
-    cloudtruth[EXE] environments tag delete [FLAGS] <env-name> <tag-name>
+Usage: cloudtruth[EXE] environments tag delete [OPTIONS] <env-name> <tag-name>
 
-FLAGS:
-    -y, --yes        Avoid confirmation prompt(s)
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <env-name>  Environment name
+  <tag-name>  Tag name
 
-ARGS:
-    <env-name>    Environment name
-    <tag-name>    Tag name
+Options:
+  -y, --yes      Avoid confirmation prompt(s)
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

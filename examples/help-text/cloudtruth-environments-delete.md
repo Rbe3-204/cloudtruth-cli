@@ -1,17 +1,15 @@
 ```console
 $ cloudtruth environments delete --help
-cloudtruth[EXE]-environments-delete 
 Delete specified CloudTruth environment
 
-USAGE:
-    cloudtruth[EXE] environments delete [FLAGS] <NAME>
+Usage: cloudtruth[EXE] environments delete [OPTIONS] <NAME>
 
-FLAGS:
-    -y, --yes        Avoid confirmation prompt(s)
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <NAME>  Environment name
 
-ARGS:
-    <NAME>    Environment name
+Options:
+  -y, --yes      Avoid confirmation prompt(s)
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

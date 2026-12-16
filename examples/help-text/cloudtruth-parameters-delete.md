@@ -1,17 +1,15 @@
 ```console
 $ cloudtruth parameters delete --help
-cloudtruth[EXE]-parameters-delete 
 Delete the parameter from the project
 
-USAGE:
-    cloudtruth[EXE] parameters delete [FLAGS] <KEY>
+Usage: cloudtruth[EXE] parameters delete [OPTIONS] <KEY>
 
-FLAGS:
-    -y, --yes        Avoid confirmation prompt(s)
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <KEY>  Name of parameter to delete
 
-ARGS:
-    <KEY>    Name of parameter to delete
+Options:
+  -y, --yes      Avoid confirmation prompt(s)
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

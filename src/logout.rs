@@ -1,4 +1,4 @@
-use crate::cli::CONFIRM_FLAG;
+use crate::cli::{ArgMatchesExt, CONFIRM_FLAG};
 use crate::utils::{get_api_access_url, user_confirm, warning_message, API_KEY_PAGE, SEPARATOR};
 use clap::ArgMatches;
 use cloudtruth_config::Config;

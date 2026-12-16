@@ -1,16 +1,14 @@
 ```console
 $ cloudtruth integrations get --help
-cloudtruth[EXE]-integrations-get 
 Gets all the information for the specified integration
 
-USAGE:
-    cloudtruth[EXE] integrations get <integration-name>
+Usage: cloudtruth[EXE] integrations get <integration-name>
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <integration-name>  Integration name
 
-ARGS:
-    <integration-name>    Integration name
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

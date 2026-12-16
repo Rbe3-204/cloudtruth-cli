@@ -1,19 +1,17 @@
 ```console
 $ cloudtruth configuration profiles --help
-cloudtruth[EXE]-configuration-profiles 
 Work with CloudTruth CLI profiles
 
-USAGE:
-    cloudtruth[EXE] configuration profiles [SUBCOMMAND]
+Usage: cloudtruth[EXE] configuration profiles [COMMAND]
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Commands:
+  delete  Delete specified CLI profile [aliases: del, d]
+  list    List CLI profiles [aliases: ls, l]
+  set     Create/modify CLI profile settings [alias: s]
+  help    Print this message or the help of the given subcommand(s)
 
-SUBCOMMANDS:
-    delete    Delete specified CLI profile [aliases: del, d]
-    help      Prints this message or the help of the given subcommand(s)
-    list      List CLI profiles [aliases: ls, l]
-    set       Create/modify CLI profile settings [aliases: s]
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

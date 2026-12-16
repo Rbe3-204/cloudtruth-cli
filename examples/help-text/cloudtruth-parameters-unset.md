@@ -1,16 +1,14 @@
 ```console
 $ cloudtruth parameters unset --help
-cloudtruth[EXE]-parameters-unset 
 Remove a value/override from the selected project/environment and leaves the parameter in place.
 
-USAGE:
-    cloudtruth[EXE] parameters unset <KEY>
+Usage: cloudtruth[EXE] parameters unset <KEY>
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <KEY>  Name of parameter to unset
 
-ARGS:
-    <KEY>    Name of parameter to unset
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

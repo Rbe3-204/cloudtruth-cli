@@ -1,9 +1,9 @@
 use crate::binary_name;
 use crate::cli::{
-    show_values, true_false_option, AS_OF_ARG, CONFIRM_FLAG, COPY_DEST_NAME_ARG, COPY_SRC_NAME_ARG,
-    COPY_SUBCMD, DELETE_SUBCMD, DESCRIPTION_OPT, DIFF_SUBCMD, FORMAT_OPT, GET_SUBCMD,
-    IMMEDIATE_PARAMETERS_FLAG, JMES_PATH_ARG, KEY_ARG, LIST_SUBCMD, PUSH_SUBCMD, RENAME_OPT,
-    RULE_MAX_ARG, RULE_MAX_LEN_ARG, RULE_MIN_ARG, RULE_MIN_LEN_ARG, RULE_NO_MAX_ARG,
+    show_values, true_false_option, ArgMatchesExt, AS_OF_ARG, CONFIRM_FLAG, COPY_DEST_NAME_ARG,
+    COPY_SRC_NAME_ARG, COPY_SUBCMD, DELETE_SUBCMD, DESCRIPTION_OPT, DIFF_SUBCMD, FORMAT_OPT,
+    GET_SUBCMD, IMMEDIATE_PARAMETERS_FLAG, JMES_PATH_ARG, KEY_ARG, LIST_SUBCMD, PUSH_SUBCMD,
+    RENAME_OPT, RULE_MAX_ARG, RULE_MAX_LEN_ARG, RULE_MIN_ARG, RULE_MIN_LEN_ARG, RULE_NO_MAX_ARG,
     RULE_NO_MAX_LEN_ARG, RULE_NO_MIN_ARG, RULE_NO_MIN_LEN_ARG, RULE_NO_REGEX_ARG, RULE_REGEX_ARG,
     SECRETS_FLAG, SET_SUBCMD, SHOW_TIMES_FLAG,
 };
@@ -166,12 +166,9 @@ fn proc_param_diff(
     let show_secrets = subcmd_args.is_present(SECRETS_FLAG);
     let immediate_parameters = subcmd_args.is_present(IMMEDIATE_PARAMETERS_FLAG);
     let fmt = subcmd_args.value_of(FORMAT_OPT).unwrap();
-    let properties: Vec<&str> = subcmd_args.values_of("properties").unwrap().collect();
-    let as_list: Vec<&str> = subcmd_args
-        .values_of(AS_OF_ARG)
-        .unwrap_or_default()
-        .collect();
-    let env_list: Vec<&str> = subcmd_args.values_of("ENV").unwrap_or_default().collect();
+    let properties: Vec<&str> = subcmd_args.values_of("properties");
+    let as_list: Vec<&str> = subcmd_args.values_of(AS_OF_ARG);
+    let env_list: Vec<&str> = subcmd_args.values_of("ENV");
     let max_len: usize = 2;
 
     if env_list.len() > max_len {

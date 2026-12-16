@@ -1,17 +1,15 @@
 ```console
 $ cloudtruth users invitations delete --help
-cloudtruth[EXE]-users-invitations-delete 
 Delete a user invitation
 
-USAGE:
-    cloudtruth[EXE] users invitations delete [FLAGS] <e-mail>
+Usage: cloudtruth[EXE] users invitations delete [OPTIONS] <e-mail>
 
-FLAGS:
-    -y, --yes        Avoid confirmation prompt(s)
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <e-mail>  Email address for invitation
 
-ARGS:
-    <e-mail>    Email address for invitation
+Options:
+  -y, --yes      Avoid confirmation prompt(s)
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

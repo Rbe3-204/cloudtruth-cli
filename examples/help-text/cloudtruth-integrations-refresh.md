@@ -1,16 +1,14 @@
 ```console
 $ cloudtruth integrations refresh --help
-cloudtruth[EXE]-integrations-refresh 
 Refresh the integration connection status
 
-USAGE:
-    cloudtruth[EXE] integrations refresh <integration-name>
+Usage: cloudtruth[EXE] integrations refresh <integration-name>
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <integration-name>  Integration name
 
-ARGS:
-    <integration-name>    Integration name
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

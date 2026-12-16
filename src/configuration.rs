@@ -1,6 +1,6 @@
 use crate::cli::{
-    show_values, API_KEY_OPT, CONFIRM_FLAG, DELETE_SUBCMD, DESCRIPTION_OPT, EDIT_SUBCMD,
-    FORMAT_OPT, LIST_SUBCMD, NAME_ARG, SECRETS_FLAG, SET_SUBCMD,
+    show_values, ArgMatchesExt, API_KEY_OPT, CONFIRM_FLAG, DELETE_SUBCMD, DESCRIPTION_OPT,
+    EDIT_SUBCMD, FORMAT_OPT, LIST_SUBCMD, NAME_ARG, SECRETS_FLAG, SET_SUBCMD,
 };
 use crate::database::{OpenApiConfig, Users};
 use crate::table::Table;

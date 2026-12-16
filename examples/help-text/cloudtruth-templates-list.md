@@ -1,18 +1,14 @@
 ```console
 $ cloudtruth templates list --help
-cloudtruth[EXE]-templates-list 
 List CloudTruth templates
 
-USAGE:
-    cloudtruth[EXE] templates list [FLAGS] [OPTIONS]
+Usage: cloudtruth[EXE] templates list [OPTIONS]
 
-FLAGS:
-    -h, --help          Prints help information
-        --show-times    Show create and modified times.
-    -v, --values        Display template information/values
-    -V, --version       Prints version information
-
-OPTIONS:
-    -f, --format <format>    Format for template values data [default: table]  [possible values: table, csv, json, yaml]
+Options:
+  -v, --values           Display template information/values
+  -f, --format <format>  Format for template values data [default: table] [possible values: table, csv, json, yaml]
+      --show-times       Show create and modified times.
+  -h, --help             Print help
+  -V, --version          Print version
 
 ```

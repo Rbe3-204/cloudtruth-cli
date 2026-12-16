@@ -1,18 +1,16 @@
 ```console
 $ cloudtruth audit-logs --help
-cloudtruth[EXE]-audit-logs 
 Display audit logs
 
-USAGE:
-    cloudtruth[EXE] audit-logs [SUBCOMMAND]
+Usage: cloudtruth[EXE] audit-logs [COMMAND]
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Commands:
+  list     List audit log details [aliases: ls, l]
+  summary  Display summary of audit logs [alias: sum]
+  help     Print this message or the help of the given subcommand(s)
 
-SUBCOMMANDS:
-    help       Prints this message or the help of the given subcommand(s)
-    list       List audit log details [aliases: ls, l]
-    summary    Display summary of audit logs [aliases: sum]
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

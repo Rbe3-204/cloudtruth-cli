@@ -1,4 +1,4 @@
-use crate::cli::{CONFIRM_FLAG, FORMAT_OPT};
+use crate::cli::{ArgMatchesExt, CONFIRM_FLAG, FORMAT_OPT};
 use crate::database::{Backups, OpenApiConfig};
 use crate::utils::{error_message, user_confirm, warn_missing_subcommand, warning_message};
 use clap::ArgMatches;

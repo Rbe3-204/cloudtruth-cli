@@ -1,8 +1,8 @@
 use crate::cli::{
-    opposing_flags, show_values, CONFIRM_FLAG, DELETE_SUBCMD, DESCRIPTION_OPT, ENV_NAME_OPT,
-    FORMAT_OPT, GET_SUBCMD, IMPORT_SUBCMD, INTEGRATION_NAME_ARG, LIST_SUBCMD, PROJECT_NAME_OPT,
-    PULL_NAME_ARG, PUSH_NAME_ARG, PUSH_SUBCMD, RENAME_OPT, SET_SUBCMD, SHOW_TIMES_FLAG,
-    SYNC_SUBCMD, TAG_NAME_OPT, TASKS_SUBCMD, TASK_STEPS_SUBCMD,
+    opposing_flags, show_values, ArgMatchesExt, CONFIRM_FLAG, DELETE_SUBCMD, DESCRIPTION_OPT,
+    ENV_NAME_OPT, FORMAT_OPT, GET_SUBCMD, IMPORT_SUBCMD, INTEGRATION_NAME_ARG, LIST_SUBCMD,
+    PROJECT_NAME_OPT, PULL_NAME_ARG, PUSH_NAME_ARG, PUSH_SUBCMD, RENAME_OPT, SET_SUBCMD,
+    SHOW_TIMES_FLAG, SYNC_SUBCMD, TAG_NAME_OPT, TASKS_SUBCMD, TASK_STEPS_SUBCMD,
 };
 use crate::database::{
     last_from_url, parent_id_from_url, ActionDetails, Environments, IntegrationError, Integrations,
@@ -477,24 +477,12 @@ fn proc_action_push_set(
         opposing_flags(subcmd_args, "INCLUDE_TEMPLATES", "NO_INCLUDE_TEMPLATES");
     let include_secrets = opposing_flags(subcmd_args, "INCLUDE_SECRETS", "NO_INCLUDE_SECRETS");
     let coerce_params = opposing_flags(subcmd_args, "COERCE_PARAMS", "NO_COERCE_PARAMS");
-    let proj_to_add: Vec<&str> = subcmd_args
-        .values_of("project-add")
-        .unwrap_or_default()
-        .collect();
-    let proj_to_sub: Vec<&str> = subcmd_args
-        .values_of("project-sub")
-        .unwrap_or_default()
-        .collect();
+    let proj_to_add: Vec<&str> = subcmd_args.values_of("project-add");
+    let proj_to_sub: Vec<&str> = subcmd_args.values_of("project-sub");
     let mut proj_add_ids = vec![];
     let mut proj_sub_ids = vec![];
-    let tag_to_add: Vec<&str> = subcmd_args
-        .values_of("tag-add")
-        .unwrap_or_default()
-        .collect();
-    let tag_to_sub: Vec<&str> = subcmd_args
-        .values_of("tag-sub")
-        .unwrap_or_default()
-        .collect();
+    let tag_to_add: Vec<&str> = subcmd_args.values_of("tag-add");
+    let tag_to_sub: Vec<&str> = subcmd_args.values_of("tag-sub");
     let mut tag_add_ids = vec![];
     let mut tag_sub_ids = vec![];
 
@@ -517,12 +505,12 @@ fn proc_action_push_set(
     let resolved = resolve_push_details(rest_cfg, integrations, integ_name, push_name)?;
     if let Some(details) = resolved {
         // update code
-        if subcmd_args.occurrences_of("region") > 0 {
+        if subcmd_args.is_given("region") {
             warning_message(format!(
                 "The --region is ignored for updates to '{push_name}"
             ));
         }
-        if subcmd_args.occurrences_of("service") > 0 {
+        if subcmd_args.is_given("service") {
             warning_message(format!(
                 "The --service is ignored for updates to '{push_name}"
             ));
@@ -1024,12 +1012,12 @@ fn proc_action_pull_set(
 
     if let Some(details) = resolved {
         // update code
-        if subcmd_args.occurrences_of("region") > 0 {
+        if subcmd_args.is_given("region") {
             warning_message(format!(
                 "The --region is ignored for updates to '{pull_name}"
             ));
         }
-        if subcmd_args.occurrences_of("service") > 0 {
+        if subcmd_args.is_given("service") {
             warning_message(format!(
                 "The --service is ignored for updates to '{pull_name}"
             ));

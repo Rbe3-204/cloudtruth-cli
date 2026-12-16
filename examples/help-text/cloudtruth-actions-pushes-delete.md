@@ -1,20 +1,16 @@
 ```console
 $ cloudtruth actions pushes delete --help
-cloudtruth[EXE]-actions-pushes-delete 
 Delete a CloudTruth push
 
-USAGE:
-    cloudtruth[EXE] actions pushes delete [FLAGS] [OPTIONS] <push-name>
+Usage: cloudtruth[EXE] actions pushes delete [OPTIONS] <push-name>
 
-FLAGS:
-    -y, --yes        Avoid confirmation prompt(s)
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <push-name>  Push name
 
-OPTIONS:
-    -i, --integration <name>    Integration name
-
-ARGS:
-    <push-name>    Push name
+Options:
+  -y, --yes                 Avoid confirmation prompt(s)
+  -i, --integration <name>  Integration name
+  -h, --help                Print help
+  -V, --version             Print version
 
 ```

@@ -1,7 +1,7 @@
 use crate::cli::{
-    show_values, AS_OF_ARG, CONFIRM_FLAG, DELETE_SUBCMD, DESCRIPTION_OPT, DIFF_SUBCMD, EDIT_SUBCMD,
-    FORMAT_OPT, GET_SUBCMD, HISTORY_SUBCMD, LIST_SUBCMD, NAME_ARG, RAW_FLAG, RENAME_OPT,
-    SECRETS_FLAG, SET_SUBCMD, SHOW_TIMES_FLAG, TEMPLATE_FILE_OPT,
+    show_values, ArgMatchesExt, AS_OF_ARG, CONFIRM_FLAG, DELETE_SUBCMD, DESCRIPTION_OPT,
+    DIFF_SUBCMD, EDIT_SUBCMD, FORMAT_OPT, GET_SUBCMD, HISTORY_SUBCMD, LIST_SUBCMD, NAME_ARG,
+    RAW_FLAG, RENAME_OPT, SECRETS_FLAG, SET_SUBCMD, SHOW_TIMES_FLAG, TEMPLATE_FILE_OPT,
 };
 use crate::database::{HistoryAction, OpenApiConfig, ResolvedDetails, TemplateHistory, Templates};
 use crate::table::Table;
@@ -178,11 +178,8 @@ fn proc_template_diff(
     let context = subcmd_args.value_of("lines").unwrap().parse::<usize>()?;
     let proj_id = resolved.project_id();
     let proj_name = resolved.project_display_name();
-    let as_list: Vec<&str> = subcmd_args
-        .values_of(AS_OF_ARG)
-        .unwrap_or_default()
-        .collect();
-    let env_list: Vec<&str> = subcmd_args.values_of("ENV").unwrap_or_default().collect();
+    let as_list: Vec<&str> = subcmd_args.values_of(AS_OF_ARG);
+    let env_list: Vec<&str> = subcmd_args.values_of("ENV");
     let max_len: usize = 2;
 
     if env_list.len() > max_len {

@@ -1,17 +1,15 @@
 ```console
 $ cloudtruth groups delete --help
-cloudtruth[EXE]-groups-delete 
 Delete specified CloudTruth user group
 
-USAGE:
-    cloudtruth[EXE] groups delete [FLAGS] <NAME>
+Usage: cloudtruth[EXE] groups delete [OPTIONS] <NAME>
 
-FLAGS:
-    -y, --yes        Avoid confirmation prompt(s)
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <NAME>  Group name
 
-ARGS:
-    <NAME>    Group name
+Options:
+  -y, --yes      Avoid confirmation prompt(s)
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

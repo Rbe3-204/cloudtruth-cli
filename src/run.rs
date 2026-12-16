@@ -1,4 +1,4 @@
-use crate::cli::AS_OF_ARG;
+use crate::cli::{ArgMatchesExt, AS_OF_ARG};
 use crate::database::{OpenApiConfig, Parameters, ResolvedDetails};
 use crate::subprocess::{EnvSettings, Inheritance, SubProcess};
 use crate::utils::{
@@ -16,6 +16,10 @@ pub fn process_run_command(
     rest_cfg: &OpenApiConfig,
     resolved: &ResolvedDetails,
 ) -> Result<()> {
+    let to_strings = |id: &str| -> Vec<String> {
+        let values = subcmd_args.values_of(id);
+        values.into_iter().map(String::from).collect()
+    };
     let mut sub_proc = SubProcess::new();
     let as_of = parse_datetime(subcmd_args.value_of(AS_OF_ARG));
     let tag = parse_tag(subcmd_args.value_of(AS_OF_ARG));
@@ -43,11 +47,11 @@ pub fn process_run_command(
     }
     sub_proc.set_cloudtruth_environment(ct_vars);
 
-    if subcmd_args.is_present("command") {
-        command = subcmd_args.value_of("command").unwrap().to_string();
+    if let Some(run_command) = subcmd_args.value_of("command") {
+        command = run_command.to_string();
         arguments = vec![];
-    } else if subcmd_args.is_present("arguments") {
-        arguments = subcmd_args.values_of_lossy("arguments").unwrap();
+    } else if subcmd_args.is_given("arguments") {
+        arguments = to_strings("arguments");
         command = arguments.remove(0);
         if command.contains(' ') {
             warn_user("command contains spaces, and may fail.".to_string());
@@ -68,8 +72,8 @@ pub fn process_run_command(
 
     // Setup the environment for the sub-process.
     let inherit = Inheritance::from_str(subcmd_args.value_of("inheritance").unwrap()).unwrap();
-    let overrides = subcmd_args.values_of_lossy("set").unwrap_or_default();
-    let removals = subcmd_args.values_of_lossy("remove").unwrap_or_default();
+    let overrides = to_strings("set");
+    let removals = to_strings("remove");
     let permissive = subcmd_args.is_present("permissive");
     let strict = subcmd_args.is_present("strict");
     sub_proc.set_environment(resolved, inherit, &overrides, &removals, strict)?;

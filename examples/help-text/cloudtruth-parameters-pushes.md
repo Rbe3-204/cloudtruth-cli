@@ -1,21 +1,17 @@
 ```console
 $ cloudtruth parameters pushes --help
-cloudtruth[EXE]-parameters-pushes 
 Show push task steps for parameters
 
-USAGE:
-    cloudtruth[EXE] parameters pushes [FLAGS] [OPTIONS] [KEY]
+Usage: cloudtruth[EXE] parameters pushes [OPTIONS] [KEY]
 
-FLAGS:
-    -h, --help          Prints help information
-        --show-times    Show create and modified times.
-    -v, --values        Display push task step info
-    -V, --version       Prints version information
+Arguments:
+  [KEY]  Parameter name
 
-OPTIONS:
-    -f, --format <format>    Format for push task step info [default: table]  [possible values: table, csv, json, yaml]
-
-ARGS:
-    <KEY>    Parameter name
+Options:
+      --show-times       Show create and modified times.
+  -v, --values           Display push task step info
+  -f, --format <format>  Format for push task step info [default: table] [possible values: table, csv, json, yaml]
+  -h, --help             Print help
+  -V, --version          Print version
 
 ```

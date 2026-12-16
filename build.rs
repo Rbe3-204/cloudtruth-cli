@@ -1,5 +1,5 @@
-use clap::Shell;
-use std::fs;
+use clap_complete::{Generator, Shell};
+use std::fs::{self, File};
 use std::path::PathBuf;
 
 #[allow(dead_code)]
@@ -16,10 +16,14 @@ fn main() {
 
     fs::create_dir_all(&completions_dir).unwrap();
 
-    let mut app = cli::build_cli();
-    app.gen_completions(cli::binary_name(), Shell::Bash, &completions_dir);
-    app.gen_completions(cli::binary_name(), Shell::Elvish, &completions_dir);
-    app.gen_completions(cli::binary_name(), Shell::Fish, &completions_dir);
-    app.gen_completions(cli::binary_name(), Shell::PowerShell, &completions_dir);
-    app.gen_completions(cli::binary_name(), Shell::Zsh, &completions_dir);
+    for shell in [
+        Shell::Bash,
+        Shell::Elvish,
+        Shell::Fish,
+        Shell::PowerShell,
+        Shell::Zsh,
+    ] {
+        let path = completions_dir.join(shell.file_name(&cli::binary_name()));
+        cli::write_completions(shell, &mut File::create(path).unwrap());
+    }
 }

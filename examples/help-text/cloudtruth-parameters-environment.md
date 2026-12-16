@@ -1,24 +1,19 @@
 ```console
 $ cloudtruth parameters environment --help
-cloudtruth[EXE]-parameters-environment 
 Shows the environments with parameter overrides
 
-USAGE:
-    cloudtruth[EXE] parameters environment [FLAGS] [OPTIONS] <KEY>
+Usage: cloudtruth[EXE] parameters environment [OPTIONS] <KEY>
 
-FLAGS:
-    -a, --all           Show even unset environments.
-    -h, --help          Prints help information
-    -s, --secrets       Display secret values in environments
-        --show-times    Show create and modified times.
-    -V, --version       Prints version information
+Arguments:
+  <KEY>  Name of parameter to show environment values
 
-OPTIONS:
-        --as-of <datetime|tag>    Date/time (or tag) of parameter value(s)
-    -f, --format <format>         Format for parameter values [default: table]  [possible values: table, csv, json,
-                                  yaml]
-
-ARGS:
-    <KEY>    Name of parameter to show environment values
+Options:
+  -a, --all                   Show even unset environments.
+      --as-of <datetime|tag>  Date/time (or tag) of parameter value(s)
+      --show-times            Show create and modified times.
+  -f, --format <format>       Format for parameter values [default: table] [possible values: table, csv, json, yaml]
+  -s, --secrets               Display secret values in environments
+  -h, --help                  Print help
+  -V, --version               Print version
 
 ```

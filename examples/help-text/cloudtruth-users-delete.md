@@ -1,17 +1,15 @@
 ```console
 $ cloudtruth users delete --help
-cloudtruth[EXE]-users-delete 
 Delete specified CloudTruth account
 
-USAGE:
-    cloudtruth[EXE] users delete [FLAGS] <NAME>
+Usage: cloudtruth[EXE] users delete [OPTIONS] <NAME>
 
-FLAGS:
-    -y, --yes        Avoid confirmation prompt(s)
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <NAME>  Account name
 
-ARGS:
-    <NAME>    Account name
+Options:
+  -y, --yes      Avoid confirmation prompt(s)
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

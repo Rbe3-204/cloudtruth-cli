@@ -1,23 +1,23 @@
 ```console
 $ cloudtruth environments copy --help
-cloudtruth[EXE]-environments-copy 
 Copy an environment and its children to new environment(s)
 
-USAGE:
-    cloudtruth[EXE] environments copy [FLAGS] [OPTIONS] <src-name> <dest-name>
+Usage: cloudtruth[EXE] environments copy [OPTIONS] <src-name> <dest-name>
 
-FLAGS:
-    -h, --help         Prints help information
-    -r, --recursive    Copy all descendants
-    -V, --version      Prints version information
+Arguments:
+  <src-name>   Source environment name for copy
+  <dest-name>  Destination environment name for copy
 
-OPTIONS:
-        --child-names <child-names-mapping>    Child names to copy as source=destination pairs separated by commas
-                                               (Example: foo=bar,baz=qux). Requires --recursive option.
-    -d, --desc <description>                   
-
-ARGS:
-    <src-name>     Source environment name for copy
-    <dest-name>    Destination environment name for copy
+Options:
+  -d, --desc <description>
+          
+      --child-names <child-names-mapping>
+          Child names to copy as source=destination pairs separated by commas (Example: foo=bar,baz=qux). Requires --recursive option.
+  -r, --recursive
+          Copy all descendants
+  -h, --help
+          Print help
+  -V, --version
+          Print version
 
 ```

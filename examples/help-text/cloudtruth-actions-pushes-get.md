@@ -1,19 +1,15 @@
 ```console
 $ cloudtruth actions pushes get --help
-cloudtruth[EXE]-actions-pushes-get 
 Gets all the information for the specified CloudTruth push
 
-USAGE:
-    cloudtruth[EXE] actions pushes get [OPTIONS] <push-name>
+Usage: cloudtruth[EXE] actions pushes get [OPTIONS] <push-name>
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <push-name>  Push name
 
-OPTIONS:
-    -i, --integration <name>    Integration name
-
-ARGS:
-    <push-name>    Push name
+Options:
+  -i, --integration <name>  Integration name
+  -h, --help                Print help
+  -V, --version             Print version
 
 ```

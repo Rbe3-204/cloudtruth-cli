@@ -1,20 +1,15 @@
 ```console
 $ cloudtruth parameter-types list --help
-cloudtruth[EXE]-parameter-types-list 
 List CloudTruth parameter types
 
-USAGE:
-    cloudtruth[EXE] parameter-types list [FLAGS] [OPTIONS]
+Usage: cloudtruth[EXE] parameter-types list [OPTIONS]
 
-FLAGS:
-    -h, --help          Prints help information
-        --rules         Display the parameter type rules.
-        --show-times    Show create and modified times.
-    -v, --values        Display parameter type information/values
-    -V, --version       Prints version information
-
-OPTIONS:
-    -f, --format <format>    Display parameter type value info format [default: table]  [possible values: table, csv,
-                             json, yaml]
+Options:
+  -v, --values           Display parameter type information/values
+      --show-times       Show create and modified times.
+  -f, --format <format>  Display parameter type value info format [default: table] [possible values: table, csv, json, yaml]
+      --rules            Display the parameter type rules.
+  -h, --help             Print help
+  -V, --version          Print version
 
 ```

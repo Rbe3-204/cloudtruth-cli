@@ -1,18 +1,16 @@
 ```console
 $ cloudtruth actions --help
-cloudtruth[EXE]-actions 
 Manage CloudTruth actions
 
-USAGE:
-    cloudtruth[EXE] actions [SUBCOMMAND]
+Usage: cloudtruth[EXE] actions [COMMAND]
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Commands:
+  pushes   Manage CloudTruth pushes [aliases: push, pu, p]
+  imports  Manage CloudTruth imports [aliases: import, imp, im, i]
+  help     Print this message or the help of the given subcommand(s)
 
-SUBCOMMANDS:
-    help       Prints this message or the help of the given subcommand(s)
-    imports    Manage CloudTruth imports [aliases: import, imp, im, i]
-    pushes     Manage CloudTruth pushes [aliases: push, pu, p]
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

@@ -1,14 +1,12 @@
 ```console
 $ cloudtruth login --help
-cloudtruth[EXE]-login 
 Sets up a CloudTruth configuration profile api_key
 
-USAGE:
-    cloudtruth[EXE] login [FLAGS]
+Usage: cloudtruth[EXE] login [OPTIONS]
 
-FLAGS:
-    -y, --yes        Avoid confirmation prompt(s)
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Options:
+  -y, --yes      Avoid confirmation prompt(s)
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

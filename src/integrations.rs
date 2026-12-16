@@ -1,6 +1,6 @@
 use crate::cli::{
-    show_values, FORMAT_OPT, GET_SUBCMD, INTEGRATION_NAME_ARG, JMES_PATH_ARG, LIST_SUBCMD,
-    RAW_FLAG, SECRETS_FLAG, SHOW_TIMES_FLAG,
+    show_values, ArgMatchesExt, FORMAT_OPT, GET_SUBCMD, INTEGRATION_NAME_ARG, JMES_PATH_ARG,
+    LIST_SUBCMD, RAW_FLAG, SECRETS_FLAG, SHOW_TIMES_FLAG,
 };
 use crate::database::{Integrations, OpenApiConfig};
 use crate::table::Table;

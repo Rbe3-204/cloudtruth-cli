@@ -1,17 +1,15 @@
 ```console
 $ cloudtruth generate --help
-cloudtruth[EXE]-generate 
 Generate items using CloudTruth service
 
-USAGE:
-    cloudtruth[EXE] generate [SUBCOMMAND]
+Usage: cloudtruth[EXE] generate [COMMAND]
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Commands:
+  password  Generate a password and print to console [aliases: passwd, pass, pw, pa]
+  help      Print this message or the help of the given subcommand(s)
 
-SUBCOMMANDS:
-    help        Prints this message or the help of the given subcommand(s)
-    password    Generate a password and print to console [aliases: passwd, pass, pw, pa]
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

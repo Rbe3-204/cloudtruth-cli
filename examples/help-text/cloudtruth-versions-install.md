@@ -1,15 +1,13 @@
 ```console
 $ cloudtruth versions install --help
-cloudtruth[EXE]-versions-install 
 Update to the latest CLI version
 
-USAGE:
-    cloudtruth[EXE] versions install [FLAGS]
+Usage: cloudtruth[EXE] versions install [OPTIONS]
 
-FLAGS:
-    -f, --force      Re-install even if already running the latest version
-    -h, --help       Prints help information
-    -q, --quiet      Do not print version, just return error on outdated version.
-    -V, --version    Prints version information
+Options:
+  -f, --force    Re-install even if already running the latest version
+  -q, --quiet    Do not print version, just return error on outdated version.
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

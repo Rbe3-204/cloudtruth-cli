@@ -1,23 +1,19 @@
 ```console
 $ cloudtruth configuration profiles set --help
-cloudtruth[EXE]-configuration-profiles-set 
 Create/modify CLI profile settings
 
-USAGE:
-    cloudtruth[EXE] configuration profiles set [OPTIONS] <NAME>
+Usage: cloudtruth[EXE] configuration profiles set [OPTIONS] <NAME>
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <NAME>  Profile name
 
-OPTIONS:
-    -e, --env <ENVIRONMENT>     Default environment for profile (use "" to remove)
-    -p, --proj <PROJECT>        Default project for profile (use "" to remove)
-    -s, --source <SOURCE>       Source (or parent) profile
-    -k, --api-key <api_key>     CloudTruth API key
-    -d, --desc <description>    Profile's description
-
-ARGS:
-    <NAME>    Profile name
+Options:
+  -d, --desc <description>  Profile's description
+  -k, --api-key <api_key>   CloudTruth API key
+  -p, --proj <PROJECT>      Default project for profile (use "" to remove)
+  -e, --env <ENVIRONMENT>   Default environment for profile (use "" to remove)
+  -s, --source <SOURCE>     Source (or parent) profile
+  -h, --help                Print help
+  -V, --version             Print version
 
 ```

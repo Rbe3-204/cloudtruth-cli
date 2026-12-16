@@ -75,10 +75,11 @@ impl<'a> HelpTextTemplate<'a> {
     pub fn subcommands(&self) -> impl Iterator<Item = &str> {
         self.help_text
             .lines()
-            .skip_while(|line| !line.starts_with("SUBCOMMANDS"))
+            .skip_while(|line| !line.starts_with("Commands:"))
             .skip(1)
+            .take_while(|line| !line.is_empty())
             .filter_map(|line| {
-                line.strip_prefix("    ")?
+                line.strip_prefix("  ")?
                     .split(' ')
                     .next()
                     .filter(|&s| !s.is_empty() && s != "help")

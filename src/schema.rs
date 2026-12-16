@@ -1,4 +1,4 @@
-use crate::cli::{DIFF_SUBCMD, FORMAT_OPT};
+use crate::cli::{ArgMatchesExt, DIFF_SUBCMD, FORMAT_OPT};
 use crate::database::{Api, OpenApiConfig};
 use crate::utils::warn_missing_subcommand;
 use clap::ArgMatches;

@@ -1,22 +1,18 @@
 ```console
 $ cloudtruth actions imports task-steps --help
-cloudtruth[EXE]-actions-imports-task-steps 
 List task steps for the specified CloudTruth import
 
-USAGE:
-    cloudtruth[EXE] actions imports task-steps [FLAGS] [OPTIONS] <import-name>
+Usage: cloudtruth[EXE] actions imports task-steps [OPTIONS] <import-name>
 
-FLAGS:
-    -h, --help          Prints help information
-        --show-times    Show create and modified times.
-    -v, --values        Show import task step info values
-    -V, --version       Prints version information
+Arguments:
+  <import-name>  Import name
 
-OPTIONS:
-    -f, --format <format>       Import task step info format [default: table]  [possible values: table, csv, json, yaml]
-    -i, --integration <name>    Integration name
-
-ARGS:
-    <import-name>    Import name
+Options:
+  -i, --integration <name>  Integration name
+  -v, --values              Show import task step info values
+      --show-times          Show create and modified times.
+  -f, --format <format>     Import task step info format [default: table] [possible values: table, csv, json, yaml]
+  -h, --help                Print help
+  -V, --version             Print version
 
 ```

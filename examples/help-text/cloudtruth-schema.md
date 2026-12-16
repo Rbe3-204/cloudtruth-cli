@@ -1,19 +1,17 @@
 ```console
 $ cloudtruth schema --help
-cloudtruth[EXE]-schema 
 View CloudTruth OpenAPI schema
 
-USAGE:
-    cloudtruth[EXE] schema [SUBCOMMAND]
+Usage: cloudtruth[EXE] schema [COMMAND]
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Commands:
+  server       Show the schema in use by the server [aliases: serv, s]
+  local        Show the schema used to compile the CLI [aliases: loc, l]
+  differences  Compare the server and local schemas [aliases: difference, differ, diff, di]
+  help         Print this message or the help of the given subcommand(s)
 
-SUBCOMMANDS:
-    differences    Compare the server and local schemas [aliases: difference, differ, diff, di]
-    help           Prints this message or the help of the given subcommand(s)
-    local          Show the schema used to compile the CLI [aliases: loc, l]
-    server         Show the schema in use by the server [aliases: serv, s]
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

@@ -1,19 +1,17 @@
 ```console
 $ cloudtruth environments tag --help
-cloudtruth[EXE]-environments-tag 
 View and manipulate environment tags
 
-USAGE:
-    cloudtruth[EXE] environments tag [SUBCOMMAND]
+Usage: cloudtruth[EXE] environments tag [COMMAND]
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Commands:
+  delete  Delete an environment tag value [aliases: del, d]
+  list    List CloudTruth environment tags [aliases: ls, l]
+  set     Create/update an environment tag [alias: s]
+  help    Print this message or the help of the given subcommand(s)
 
-SUBCOMMANDS:
-    delete    Delete an environment tag value [aliases: del, d]
-    help      Prints this message or the help of the given subcommand(s)
-    list      List CloudTruth environment tags [aliases: ls, l]
-    set       Create/update an environment tag [aliases: s]
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
 
 ```

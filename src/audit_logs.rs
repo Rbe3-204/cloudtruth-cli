@@ -1,4 +1,4 @@
-use crate::cli::{FORMAT_OPT, LIST_SUBCMD};
+use crate::cli::{ArgMatchesExt, FORMAT_OPT, LIST_SUBCMD};
 use crate::database::{AuditLogs, Environments, OpenApiConfig, Parameters, Projects, Users};
 use crate::table::Table;
 use crate::utils::{error_message, help_message, parse_datetime, warn_missing_subcommand};
@@ -63,8 +63,8 @@ fn proc_audit_list(
         .parse::<usize>()
         .unwrap();
     let fmt = subcmd_args.value_of(FORMAT_OPT).unwrap();
-    let bad_before = subcmd_args.occurrences_of("before") > 0 && before.is_none();
-    let bad_after = subcmd_args.occurrences_of("after") > 0 && after.is_none();
+    let bad_before = subcmd_args.is_given("before") && before.is_none();
+    let bad_after = subcmd_args.is_given("after") && after.is_none();
 
     if bad_before || bad_after {
         if bad_before {

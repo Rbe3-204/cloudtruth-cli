@@ -1,21 +1,17 @@
 ```console
 $ cloudtruth templates set --help
-cloudtruth[EXE]-templates-set 
 Set the CloudTruth template
 
-USAGE:
-    cloudtruth[EXE] templates set [OPTIONS] <NAME>
+Usage: cloudtruth[EXE] templates set [OPTIONS] <NAME>
 
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Arguments:
+  <NAME>  Template name
 
-OPTIONS:
-    -b, --body <FILE>           File containing the template
-    -d, --desc <description>    Template description
-    -r, --rename <new-name>     New template name
-
-ARGS:
-    <NAME>    Template name
+Options:
+  -b, --body <FILE>         File containing the template
+  -r, --rename <new-name>   New template name
+  -d, --desc <description>  Template description
+  -h, --help                Print help
+  -V, --version             Print version
 
 ```
