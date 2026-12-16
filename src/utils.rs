@@ -178,9 +178,9 @@ pub fn parse_key_value_pairs(input: &str) -> Option<HashMap<String, String>> {
 pub fn parse_datetime(input: Option<&str>) -> Option<String> {
     if let Some(orig) = input {
         if let Ok(rfc2822) = DateTime::parse_from_rfc2822(orig) {
-            Some(rfc2822.format(ISO8601).to_string())
+            Some(rfc2822.with_timezone(&Utc).format(ISO8601).to_string())
         } else if let Ok(rfc3339) = DateTime::parse_from_rfc3339(orig) {
-            Some(rfc3339.format(ISO8601).to_string())
+            Some(rfc3339.with_timezone(&Utc).format(ISO8601).to_string())
         } else if let Ok(datetime) = NaiveDateTime::parse_from_str(orig, "%Y-%m-%dT%H:%M:%S%.fZ") {
             Some(datetime.format(ISO8601).to_string())
         } else if let Ok(datetime) = NaiveDateTime::parse_from_str(orig, "%Y-%m-%dT%H:%M:%S%.f") {
@@ -250,6 +250,13 @@ mod test {
         let expected = Some("2021-07-27T18:34:23.270824Z".into());
         assert_eq!(parse_datetime(input), expected);
         assert_eq!(parse_tag(input), None);
+
+        // other time zones are converted to UTC
+        let expected = Some("2021-07-27T22:00:00.000000Z".into());
+        let input = Some("2021-07-27T18:00:00-04:00");
+        assert_eq!(parse_datetime(input), expected);
+        let input = Some("Tue, 27 Jul 2021 18:00:00 -0400");
+        assert_eq!(parse_datetime(input), expected);
 
         // ISO8601 - missing trailing Z
         let input = "2021-07-27T18:34:23.270824";
