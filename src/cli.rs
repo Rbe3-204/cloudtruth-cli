@@ -595,6 +595,1274 @@ fn copy_child_names_opt() -> Arg {
         .help("Child names to copy as source=destination pairs separated by commas (Example: foo=bar,baz=qux). Requires --recursive option.")
 }
 
+fn audit_logs_command() -> Command {
+    Command::new("audit-logs")
+        .about("Display audit logs")
+        .visible_aliases(["audit", "aud", "au", "log", "logs"])
+        .subcommands(vec![
+            Command::new(LIST_SUBCMD)
+                .visible_aliases(LIST_ALIASES)
+                .about("List audit log details")
+                // TODO: object name? (API only appears to support ID), user name/email? before/after?
+                .arg(
+                    Arg::new("action")
+                        .short('a')
+                        .long("action")
+                        .value_parser(["create", "delete", "update", "nothing"])
+                        .help("Only show specified action"),
+                )
+                .arg(
+                    Arg::new("object-type")
+                        .short('t')
+                        .long("type")
+                        .help("Only show specified object type"),
+                )
+                .arg(
+                    Arg::new("contains")
+                        .short('n')
+                        .long("name")
+                        .help("Only show audit entries whose name contains the substring"),
+                )
+                .arg(
+                    Arg::new("max-entries")
+                        .short('m')
+                        .long("max")
+                        .default_value("50")
+                        .help("Limit the maximum number of entries, 0 for no limit."),
+                )
+                .arg(
+                    Arg::new("before")
+                        .long("before")
+                        .help("Show audit log entries before specified date/time"),
+                )
+                .arg(
+                    Arg::new("after")
+                        .long("after")
+                        .help("Show audit log entries after specified date/time"),
+                )
+                .arg(
+                    Arg::new("username")
+                        .short('u')
+                        .long("user")
+                        .help("Show audit log entries only from specified user"),
+                )
+                .arg(
+                    Arg::new("project")
+                        .long("project")
+                        .help("Show audit log entries only from specified project"),
+                )
+                .arg(
+                    Arg::new("environment")
+                        .long("env")
+                        .help("Show audit log entries only from specified environment"),
+                )
+                .arg(
+                    Arg::new("parameter")
+                        .long("parameter")
+                        .help("Show audit log entries only from specified parameter"),
+                )
+                .arg(table_format_options().help("Format for audit log details")),
+            Command::new("summary")
+                .visible_aliases(["sum"])
+                .about("Display summary of audit logs"),
+        ])
+}
+
+fn completions_command() -> Command {
+    Command::new("completions")
+        .about("Generate shell completions for this application")
+        .arg(
+            Arg::new("SHELL")
+                .value_parser(value_parser!(Shell))
+                .required(true),
+        )
+}
+
+fn configuration_command() -> Command {
+    Command::new("configuration")
+        .visible_aliases(["config", "conf", "con", "co", "c"])
+        .about("Configuration options for this application")
+        .subcommands(vec![
+            Command::new(EDIT_SUBCMD)
+                .visible_aliases(EDIT_ALIASES)
+                .about("Edit your configuration data for this application"),
+            Command::new("profiles")
+                .visible_aliases(["profile", "prof", "pr", "p"])
+                .about("Work with CloudTruth CLI profiles")
+                .subcommands(vec![
+                    Command::new(DELETE_SUBCMD)
+                        .visible_aliases(DELETE_ALIASES)
+                        .about("Delete specified CLI profile")
+                        .arg(name_arg().help("Profile name"))
+                        .arg(confirm_flag()),
+                    Command::new(LIST_SUBCMD)
+                        .visible_aliases(LIST_ALIASES)
+                        .about("List CLI profiles")
+                        .arg(values_flag().help("Display profile information/values"))
+                        .arg(table_format_options().help("Display profile value info format"))
+                        .arg(secrets_display_flag().help("Display API key values")),
+                    Command::new(SET_SUBCMD)
+                        .visible_aliases(SET_ALIASES)
+                        .about("Create/modify CLI profile settings")
+                        .arg(name_arg().help("Profile name"))
+                        .arg(description_option().help("Profile's description"))
+                        .arg(api_key_arg())
+                        .arg(
+                            Arg::new("PROJECT")
+                                .short('p')
+                                .long("proj")
+                                .help("Default project for profile (use \"\" to remove)"),
+                        )
+                        .arg(
+                            Arg::new("ENVIRONMENT")
+                                .short('e')
+                                .long("env")
+                                .help("Default environment for profile (use \"\" to remove)"),
+                        )
+                        .arg(
+                            Arg::new("SOURCE")
+                                .long("source")
+                                .short('s')
+                                .help("Source (or parent) profile"),
+                        ),
+                ]),
+            Command::new("current")
+                .visible_aliases(["curr", "cur", "c"])
+                .arg(table_format_options().help("Display table format"))
+                .arg(secrets_display_flag().help("Display API key values"))
+                .arg(
+                    Arg::new("extended")
+                        .hide(true)
+                        .short('x')
+                        .action(ArgAction::SetTrue)
+                        .help("Show extended values"),
+                )
+                .about("Show the current arguments and their sources."),
+        ])
+}
+
+fn environments_command() -> Command {
+    Command::new("environments")
+        .visible_aliases(["environment", "envs", "env", "e"])
+        .about("Work with CloudTruth environments")
+        .subcommands(vec![
+            Command::new(DELETE_SUBCMD)
+                .visible_aliases(DELETE_ALIASES)
+                .about("Delete specified CloudTruth environment")
+                .arg(name_arg().help("Environment name"))
+                .arg(confirm_flag()),
+            Command::new(LIST_SUBCMD)
+                .visible_aliases(LIST_ALIASES)
+                .about("List CloudTruth environments")
+                .arg(show_times_arg())
+                .arg(values_flag().help("Display environment information/values"))
+                .arg(table_format_options().help("Format for environment values data")),
+            Command::new(SET_SUBCMD)
+                .visible_aliases(SET_ALIASES)
+                .about("Create/update a CloudTruth environment")
+                .arg(name_arg().help("Environment name"))
+                .arg(description_option().help("Environment's description"))
+                .arg(rename_option().help("New environment name"))
+                .arg(parent_arg().help("Environment's parent name (only used for create)")),
+            Command::new(TAG_SUBCMD)
+                .visible_aliases(["ta"])
+                .subcommands(vec![
+                    Command::new(DELETE_SUBCMD)
+                        .visible_aliases(DELETE_ALIASES)
+                        .arg(env_name_arg())
+                        .arg(tag_name_arg())
+                        .arg(confirm_flag())
+                        .about("Delete an environment tag value"),
+                    Command::new(LIST_SUBCMD)
+                        .visible_aliases(LIST_ALIASES)
+                        .arg(env_name_arg())
+                        // Disable --usage since it's currently not showing the real data, but still in the API spec
+                        // we may want to re-enable later.
+                        // .arg(Arg::new("usage")
+                        //     .long("usage")
+                        //     .short('u')
+                        //     .help("Display tag usage data"))
+                        .arg(values_flag().help("Display environment tag information"))
+                        .arg(table_format_options().help("Format for environment tag values data"))
+                        .about("List CloudTruth environment tags"),
+                    Command::new(SET_SUBCMD)
+                        .visible_aliases(SET_ALIASES)
+                        .arg(env_name_arg())
+                        .arg(tag_name_arg())
+                        .arg(description_option().help("Tag's description"))
+                        .arg(tag_immutable_flag())
+                        .arg(rename_option().help("New tag name"))
+                        .arg(
+                            Arg::new("timestamp")
+                                .short('t')
+                                .long("time")
+                                .help("Set the tag's timestamp value"),
+                        )
+                        .arg(
+                            Arg::new("current")
+                                .short('c')
+                                .long("current")
+                                .action(ArgAction::SetTrue)
+                                .help("Update the tag's time to the current time"),
+                        )
+                        .about("Create/update an environment tag"),
+                ])
+                .about("View and manipulate environment tags"),
+            Command::new(TREE_SUBCMD)
+                .visible_aliases(TREE_ALIASES)
+                .about("Show a tree representation of the environments")
+                .arg(
+                    name_arg()
+                        .help("Show this environment with children")
+                        .required(false)
+                        .default_value("default"),
+                ),
+            Command::new(COPY_SUBCMD)
+                .visible_aliases(COPY_ALIASES)
+                .about("Copy an environment and its children to new environment(s)")
+                .arg(description_option())
+                .arg(copy_child_names_opt())
+                .arg(recursive_opt())
+                .arg(
+                    Arg::new(COPY_SRC_NAME_ARG)
+                        .required(true)
+                        .index(1)
+                        .help("Source environment name for copy"),
+                )
+                .arg(
+                    Arg::new(COPY_DEST_NAME_ARG)
+                        .required(true)
+                        .index(2)
+                        .help("Destination environment name for copy"),
+                ),
+        ])
+}
+
+fn login_command() -> Command {
+    Command::new("login")
+        .about("Sets up a CloudTruth configuration profile api_key")
+        .arg(confirm_flag())
+}
+
+fn logout_command() -> Command {
+    Command::new("logout")
+        .about("Removes a CloudTruth configuration profile api_key")
+        .arg(confirm_flag())
+}
+
+fn integrations_command() -> Command {
+    Command::new("integrations")
+        .visible_aliases(["integration", "integrate", "integ", "int", "in"])
+        .about("Work with CloudTruth integrations")
+        .subcommands(vec![
+            Command::new("explore")
+                .visible_aliases(["exp", "ex", "e"])
+                .about("Explore integrations by Fully Qualified Name (FQN).")
+                .arg(Arg::new("FQN").index(1).help("Integration FQN"))
+                .arg(table_format_options().help("Format integration values data."))
+                .arg(values_flag().help("Display integration values"))
+                .arg(jmes_path_arg())
+                .arg(raw_arg().help("Display raw file content (if only one file)"))
+                .arg(secrets_display_flag().help("Display raw values, even if secret")),
+            Command::new(GET_SUBCMD)
+                .about("Gets all the information for the specified integration")
+                .arg(integration_name_arg()),
+            Command::new(LIST_SUBCMD)
+                .visible_aliases(LIST_ALIASES)
+                .about("List CloudTruth integrations")
+                .arg(show_times_arg())
+                .arg(values_flag().help("Display integration information/values"))
+                .arg(table_format_options().help("Format for integration values data")),
+            Command::new("refresh")
+                .visible_aliases(["ref", "re", "r"])
+                .about("Refresh the integration connection status")
+                .arg(integration_name_arg()),
+        ])
+}
+
+fn parameters_command() -> Command {
+    Command::new("parameters")
+        .visible_aliases(["parameter", "params", "param", "par", "pa", "p"])
+        .about("Work with CloudTruth parameters")
+        .subcommands(vec![
+            Command::new(COPY_SUBCMD)
+                .visible_aliases(COPY_ALIASES)
+                .about("Copy a parameter and its value")
+                .arg(description_option())
+                .arg(
+                    Arg::new(COPY_SRC_NAME_ARG)
+                        .required(true)
+                        .index(1)
+                        .help("Source parameter name to copy"),
+                )
+                .arg(
+                    Arg::new(COPY_DEST_NAME_ARG)
+                        .required(true)
+                        .index(2)
+                        .help("Destination parameter name for copy"),
+                ),
+            Command::new(DELETE_SUBCMD)
+                .visible_aliases(DELETE_ALIASES)
+                .about("Delete the parameter from the project")
+                .arg(confirm_flag())
+                .arg(key_arg().help("Name of parameter to delete")),
+            Command::new("drift")
+                .visible_aliases(["dri", "dr"])
+                .about("Determine drift between current environment and project parameters")
+                .args([
+                    table_format_options().help("Format for differences"),
+                    param_as_of_arg(),
+                    secrets_display_flag(),
+                    values_flag(),
+                ]),
+            Command::new("export")
+                .visible_aliases(["expo", "exp", "ex"])
+                .about(concat!(
+                    "Export selected parameters to a known output format. ",
+                    "Exported parameters are limited to alphanumeric and underscore  in ",
+                    "key names. Formats available are: dotenv, docker, and shell."
+                ))
+                .arg(
+                    Arg::new("contains")
+                        .long("contains")
+                        .help("Return parameters with keys containing search"),
+                )
+                .arg(
+                    Arg::new("ends_with")
+                        .long("ends-with")
+                        .help("Return parameters with keys ending with search"),
+                )
+                .arg(
+                    Arg::new("export")
+                        .long("export")
+                        .action(ArgAction::SetTrue)
+                        .help("Add 'export' to each declaration"),
+                )
+                .arg(
+                    Arg::new("FORMAT")
+                        .required(true)
+                        .value_parser(["docker", "dotenv", "shell"])
+                        .index(1),
+                )
+                .arg(param_as_of_arg())
+                .arg(secrets_display_flag().help("Display the secret parameter values"))
+                .arg(
+                    Arg::new("starts_with")
+                        .long("starts-with")
+                        .help("Return parameters starting with search"),
+                ),
+            Command::new("environment")
+                .visible_aliases(["environ", "env"])
+                .about("Shows the environments with parameter overrides")
+                .arg(key_arg().help("Name of parameter to show environment values"))
+                .arg(
+                    Arg::new("all")
+                        .short('a')
+                        .long("all")
+                        .action(ArgAction::SetTrue)
+                        .help("Show even unset environments."),
+                )
+                .arg(param_as_of_arg())
+                .arg(show_times_arg())
+                .arg(table_format_options().help("Format for parameter values"))
+                .arg(secrets_display_flag().help("Display secret values in environments")),
+            Command::new(GET_SUBCMD)
+                .about("Gets value for parameter in the selected environment")
+                .arg(param_as_of_arg())
+                .arg(
+                    Arg::new("details")
+                        .short('d')
+                        .long("details")
+                        .action(ArgAction::SetTrue)
+                        .help("Show all parameter details"),
+                )
+                .arg(key_arg().help("Name of parameter to get")),
+            Command::new(LIST_SUBCMD)
+                .visible_aliases(LIST_ALIASES)
+                .about("List CloudTruth parameters")
+                .arg(
+                    Arg::new("external")
+                        .long("external")
+                        .alias("dynamic")
+                        .action(ArgAction::SetTrue)
+                        .help("Display the external values and FQN/JMES path."),
+                )
+                .arg(
+                    Arg::new("rules")
+                        .long("rules")
+                        .action(ArgAction::SetTrue)
+                        .help("Display the parameter rules."),
+                )
+                .arg(
+                    Arg::new("evaluated")
+                        .long("evaluated")
+                        .action(ArgAction::SetTrue)
+                        .help("Display the evaluated values"),
+                )
+                .arg(
+                    Arg::new("parents")
+                        .long("parents")
+                        .action(ArgAction::SetTrue)
+                        .help("Display the parameters defined in a parent project"),
+                )
+                .arg(
+                    Arg::new("children")
+                        .long("children")
+                        .action(ArgAction::SetTrue)
+                        .help("Display the parameters defined in a child project"),
+                )
+                .arg(values_flag().help("Display parameter information/values"))
+                .arg(param_as_of_arg())
+                .arg(show_times_arg())
+                .arg(table_format_options().help("Format for parameter values data"))
+                .arg(secrets_display_flag().help("Display the secret parameter values"))
+                .arg(immediate_parameters_flag()),
+            Command::new(SET_SUBCMD)
+                .visible_aliases(SET_ALIASES)
+                .about(concat!(
+                    "Set a value in the selected project/environment for ",
+                    "an existing parameter or creates a new one if needed"
+                ))
+                .arg(key_arg().help("Name of parameter to set"))
+                .arg(description_option().help("Parameter description"))
+                .arg(
+                    Arg::new("FQN")
+                        .short('f')
+                        .long("fqn")
+                        .help("Fully Qualified Name (FQN) reference for external parameter."),
+                )
+                .arg(
+                    Arg::new("input-file")
+                        .short('i')
+                        .long("input")
+                        .help("Read the static value from the local input file"),
+                )
+                .arg(jmes_path_arg())
+                .arg(
+                    Arg::new("prompt")
+                        .short('p')
+                        .long("prompt")
+                        .action(ArgAction::SetTrue)
+                        .help("Set the static value using unecho'd terminal"),
+                )
+                .arg(rename_option().help("New parameter name"))
+                .arg(
+                    Arg::new("secret")
+                        .long("secret")
+                        .value_parser(TRUE_FALSE_VALUES)
+                        .help("Flags whether this is a secret parameter"),
+                )
+                .arg(
+                    Arg::new("evaluate")
+                        .long("evaluate")
+                        .short('e')
+                        .alias("eval")
+                        .value_parser(TRUE_FALSE_VALUES)
+                        .help("Flags whether this value gets evaluated"),
+                )
+                .arg(
+                    Arg::new("param-type").short('t').long("type").help(
+                        "The parameter type. Fundamental types are: boolean, string, integer",
+                    ),
+                )
+                .arg(rule_max_arg())
+                .arg(rule_no_max_arg())
+                .arg(rule_min_arg())
+                .arg(rule_no_min_arg())
+                .arg(rule_max_len_arg())
+                .arg(rule_no_max_len_arg())
+                .arg(rule_min_len_arg())
+                .arg(rule_no_min_len_arg())
+                .arg(rule_regex_arg())
+                .arg(rule_no_regex_arg())
+                .arg(
+                    Arg::new("create-child")
+                        .long("create-child")
+                        .action(ArgAction::SetTrue)
+                        .help("Create a parameter in the child project"),
+                )
+                .arg(
+                    Arg::new("generate")
+                        .long("generate")
+                        .action(ArgAction::SetTrue)
+                        .help("Generate a new value"),
+                )
+                .arg(
+                    Arg::new("value")
+                        .short('v')
+                        .long("value")
+                        .allow_hyphen_values(true)
+                        .help("Static parameter value"),
+                ),
+            Command::new("unset")
+                .about(concat!(
+                    "Remove a value/override from the selected ",
+                    "project/environment and leaves the parameter in place."
+                ))
+                .arg(key_arg().help("Name of parameter to unset")),
+            Command::new(DIFF_SUBCMD)
+                .visible_aliases(DIFF_ALIASES)
+                .about("Show differences between properties from two environments")
+                .arg(multi_env_name_arg())
+                .arg(
+                    Arg::new("properties")
+                        .short('p')
+                        .long("property")
+                        .value_parser([
+                            "value",
+                            "type",
+                            "environment",
+                            "fqn",
+                            "jmes-path",
+                            "raw",
+                            "rule-count",
+                            "secret",
+                            "created-at",
+                            "modified-at",
+                        ])
+                        .num_args(1..)
+                        .action(ArgAction::Append)
+                        .default_value("value")
+                        .help("List of the properties to compare."),
+                )
+                .arg(
+                    param_as_of_arg()
+                        .num_args(1..)
+                        .action(ArgAction::Append)
+                        .help("Up to two times to be compared"),
+                )
+                .arg(table_format_options().help("Display difference format"))
+                .arg(secrets_display_flag().help("Show secret values"))
+                .arg(immediate_parameters_flag()),
+            Command::new(PUSH_SUBCMD)
+                .visible_aliases(PUSH_ALIASES)
+                .about("Show push task steps for parameters")
+                .arg(key_arg().required(false).help("Parameter name"))
+                .arg(show_times_arg())
+                .arg(values_flag().help("Display push task step info"))
+                .arg(table_format_options().help("Format for push task step info")),
+        ])
+}
+
+fn templates_command() -> Command {
+    Command::new("templates")
+        .visible_aliases(["template", "temp", "te", "t"])
+        .about("Work with CloudTruth templates")
+        .subcommands(vec![
+            Command::new(DELETE_SUBCMD)
+                .visible_aliases(DELETE_ALIASES)
+                .about("Delete the CloudTruth template")
+                .arg(confirm_flag())
+                .arg(name_arg().help("Template name")),
+            Command::new(DIFF_SUBCMD)
+                .visible_aliases(DIFF_ALIASES)
+                .arg(name_arg().help("Template name"))
+                .arg(
+                    Arg::new("lines")
+                        .long("context")
+                        .short('c')
+                        .default_value("3")
+                        .help("Number of lines of difference context"),
+                )
+                .arg(secrets_display_flag().help("Compare evaluated secret values"))
+                .arg(raw_arg().help("Compare unevaluated template bodies"))
+                .arg(multi_env_name_arg())
+                .arg(
+                    as_of_arg()
+                        .num_args(1..)
+                        .action(ArgAction::Append)
+                        .help("Up to two times to be compared"),
+                )
+                .about("Show differences between templates"),
+            Command::new(EDIT_SUBCMD)
+                .visible_aliases(EDIT_ALIASES)
+                .about("Edit the specified template")
+                .arg(name_arg().help("Template name")),
+            Command::new(GET_SUBCMD)
+                .about("Get an evaluated template from CloudTruth")
+                .arg(raw_arg().help("Display unevaluated template body"))
+                .arg(as_of_arg().help(" Date/time (or tag) of template (and parameters)"))
+                .arg(secrets_display_flag().help("Display secret values in evaluation"))
+                .arg(name_arg().help("Template name")),
+            Command::new(HISTORY_SUBCMD)
+                .visible_aliases(HISTORY_ALIASES)
+                .arg(name_arg().help("Template name (optional)").required(false))
+                .arg(as_of_arg().help("Date/time (or tag) of template history"))
+                .arg(table_format_options().help("Format for the template history"))
+                .about("Display template history"),
+            Command::new(LIST_SUBCMD)
+                .visible_aliases(LIST_ALIASES)
+                .arg(values_flag().help("Display template information/values"))
+                .arg(table_format_options().help("Format for template values data"))
+                .arg(show_times_arg())
+                .about("List CloudTruth templates"),
+            Command::new("preview")
+                .about("Evaluate the provided local template file without storing")
+                .visible_aliases(["prev", "pre"])
+                .arg(template_body().required(true).index(1))
+                .arg(param_as_of_arg())
+                .arg(secrets_display_flag().help("Display secret values in evaluation")),
+            Command::new(SET_SUBCMD)
+                .visible_aliases(SET_ALIASES)
+                .arg(name_arg().help("Template name"))
+                .arg(template_body().short('b').long("body"))
+                .arg(rename_option().help("New template name"))
+                .arg(description_option().help("Template description"))
+                .about("Set the CloudTruth template"),
+            Command::new("validate")
+                .visible_aliases(["valid", "val", "v"])
+                .arg(name_arg().help("Template name"))
+                .about("Validate a CloudTruth template"),
+        ])
+}
+
+fn run_command() -> Command {
+    Command::new("run")
+        .visible_aliases(["ru", "r"])
+        .about("Run a shell with the parameters in place")
+        .args([
+            Arg::new("inheritance")
+                .long("inherit")
+                .short('i')
+                .ignore_case(true)
+                // TODO: Rick Porter 3/21 - pull subprocess::Inheritance enum value strings?
+                .value_parser(["none", "underlay", "overlay", "exclusive"])
+                .default_value("overlay")
+                .help("Handle the relationship between local and CloudTruth environments"),
+            Arg::new("set")
+                .long("set")
+                .short('s')
+                .num_args(1..)
+                .action(ArgAction::Append)
+                .help("Set the variables in this run, even possibly overriding the CloudTruth environment"),
+            Arg::new("remove")
+                .long("remove")
+                .short('r')
+                .num_args(1..)
+                .action(ArgAction::Append)
+                .help("Remove the variables from the CloudTruth environment for this run"),
+            Arg::new("command")
+                .long("command")
+                .short('c')
+                .help("Run this command"),
+            Arg::new("arguments")
+                .num_args(1..)
+                .action(ArgAction::Append)
+                .allow_hyphen_values(true)
+                .last(true)
+                .help("Treat the rest of the arguments as the command"),
+            Arg::new("permissive")
+                .long("permissive")
+                .short('p')
+                .action(ArgAction::SetTrue)
+    .help("Allow CloudTruth application variables through"),
+            Arg::new("strict")
+                .long("strict")
+                .action(ArgAction::SetTrue)
+    .help("Fail when any parameters are unset"),
+            param_as_of_arg(),
+        ])
+}
+
+fn projects_command() -> Command {
+    Command::new("projects")
+        .visible_aliases(["project", "proj"])
+        .about("Work with CloudTruth projects")
+        .subcommands(vec![
+            Command::new(COPY_SUBCMD)
+                .visible_aliases(COPY_ALIASES)
+                .about("Copy a project and its children to new project(s)")
+                .arg(description_option())
+                .arg(copy_child_names_opt())
+                .arg(recursive_opt())
+                .arg(
+                    Arg::new(COPY_SRC_NAME_ARG)
+                        .required(true)
+                        .index(1)
+                        .help("Source project name to copy"),
+                )
+                .arg(
+                    Arg::new(COPY_DEST_NAME_ARG)
+                        .required(true)
+                        .index(2)
+                        .help("Destination project name"),
+                ),
+            Command::new(DELETE_SUBCMD)
+                .visible_aliases(DELETE_ALIASES)
+                .about("Delete specified CloudTruth project")
+                .arg(name_arg().help("Project name"))
+                .arg(confirm_flag()),
+            Command::new(LIST_SUBCMD)
+                .visible_aliases(LIST_ALIASES)
+                .about("List CloudTruth projects")
+                .arg(show_times_arg())
+                .arg(values_flag().help("Display project information/values"))
+                .arg(table_format_options().help("Format for project values data")),
+            Command::new(SET_SUBCMD)
+                .visible_aliases(SET_ALIASES)
+                .about("Create/update a CloudTruth project")
+                .arg(parent_arg().help("Parent project name, use empty string to remove parent"))
+                .arg(name_arg().help("Project name"))
+                .arg(rename_option().help("New project name"))
+                .arg(description_option().help("Project's description")),
+            Command::new(TREE_SUBCMD)
+                .visible_aliases(TREE_ALIASES)
+                .about("Display CloudTruth project inheritance"),
+        ])
+}
+
+fn actions_command() -> Command {
+    Command::new("actions")
+        .visible_aliases(["action", "act", "ac"])
+        .about("Manage CloudTruth actions")
+        .subcommands(vec![
+            Command::new(PUSH_SUBCMD)
+                .visible_aliases(PUSH_ALIASES)
+                .about("Manage CloudTruth pushes")
+                .subcommands(vec![
+                    Command::new(DELETE_SUBCMD)
+                        .visible_aliases(DELETE_ALIASES)
+                        .about("Delete a CloudTruth push")
+                        .arg(confirm_flag())
+                        .arg(integration_name_opt())
+                        .arg(push_name_arg()),
+                    Command::new(GET_SUBCMD)
+                        .about("Gets all the information for the specified CloudTruth push")
+                        .arg(integration_name_opt())
+                        .arg(push_name_arg()),
+                    Command::new(LIST_SUBCMD)
+                        .visible_aliases(LIST_ALIASES)
+                        .about("List CloudTruth pushes")
+                        .arg(integration_name_opt())
+                        .arg(values_flag().help("Show push info values"))
+                        .arg(show_times_arg())
+                        .arg(table_format_options().help("Push info output format"))
+                        .arg(tag_name_opt())
+                        .arg(env_name_opt())
+                        .arg(project_name_opt()),
+                    Command::new(SET_SUBCMD)
+                        .visible_aliases(SET_ALIASES)
+                        .about("Create/modify CloudTruth integration push")
+                        .arg(integration_name_opt().help("Integration name (required for create)"))
+                        .arg(push_name_arg())
+                        .arg(rename_option().help("New push name"))
+                        .arg(description_option().help("Description for the push"))
+                        .arg(Arg::new("resource").long("resource").help(concat!(
+                            "Resource string (required for create, [default: ",
+                            "'/{{ environment} }/{{ project }}/{{ parameter }}'])"
+                        )))
+                        .arg(
+                            Arg::new("project-add")
+                                .value_name("project")
+                                .num_args(1..)
+                                .action(ArgAction::Append)
+                                .long("project")
+                                .help("Project name(s) to be added"),
+                        )
+                        .arg(
+                            Arg::new("project-sub")
+                                .value_name("project")
+                                .num_args(1..)
+                                .action(ArgAction::Append)
+                                .long("no-project")
+                                .help("Project name(s) to be removed"),
+                        )
+                        .arg(
+                            Arg::new("tag-add")
+                                .value_name("environment:tag")
+                                .value_parser(environment_tag_validator)
+                                .num_args(1..)
+                                .action(ArgAction::Append)
+                                .long("tag")
+                                .help("Tag name(s) to be added"),
+                        )
+                        .arg(
+                            Arg::new("tag-sub")
+                                .value_name("environment:tag")
+                                .value_parser(environment_tag_validator)
+                                .num_args(1..)
+                                .action(ArgAction::Append)
+                                .long("no-tag")
+                                .help("Tag name(s) to be subtracted"),
+                        )
+                        .arg(push_dry_run_arg())
+                        .arg(push_no_dry_run_arg())
+                        .arg(push_check_owner_arg())
+                        .arg(push_no_check_owner_arg())
+                        .arg(push_local_arg())
+                        .arg(push_no_local_arg())
+                        .arg(push_coerce_params_arg())
+                        .arg(push_no_coerce_params_arg())
+                        .arg(push_include_params_arg())
+                        .arg(push_no_include_params_arg())
+                        .arg(push_include_secrets_arg())
+                        .arg(push_no_include_secrets_arg())
+                        .arg(push_include_templates_arg())
+                        .arg(push_no_include_templates_arg())
+                        .arg(
+                            Arg::new("region")
+                                .long("region")
+                                .default_value("us-east-1")
+                                .value_parser(REGION_VALUES)
+                                .hide_possible_values(true) // list is too long, but want check
+                                .help("Region where push tasks run (create only)"),
+                        )
+                        .arg(
+                            Arg::new("service")
+                                .long("service")
+                                .default_value("ssm")
+                                .value_parser(["ssm", "secretsmanager"])
+                                .help("Service for the push to use (create only)"),
+                        ),
+                    Command::new(SYNC_SUBCMD)
+                        .visible_aliases(SYNC_ALIASES)
+                        .about("Manually initiate action on existing push")
+                        .arg(integration_name_opt())
+                        .arg(push_name_arg())
+                        .arg(push_dry_run_arg())
+                        .arg(push_no_dry_run_arg())
+                        .arg(push_check_owner_arg())
+                        .arg(push_no_check_owner_arg())
+                        .arg(push_coerce_params_arg())
+                        .arg(push_no_coerce_params_arg())
+                        .arg(push_include_params_arg())
+                        .arg(push_no_include_params_arg())
+                        .arg(push_include_secrets_arg())
+                        .arg(push_no_include_secrets_arg())
+                        .arg(push_include_templates_arg())
+                        .arg(push_no_include_templates_arg()),
+                    Command::new(TASK_STEPS_SUBCMD)
+                        .visible_aliases(TASK_STEPS_ALIASES)
+                        .about("List task steps for the specified CloudTruth push")
+                        .arg(integration_name_opt())
+                        .arg(push_name_arg())
+                        .arg(values_flag().help("Show push task step info values"))
+                        .arg(show_times_arg())
+                        .arg(table_format_options().help("Push task steps info format")),
+                    Command::new(TASKS_SUBCMD)
+                        .visible_aliases(TASKS_ALIASES)
+                        .about("List tasks for the specified CloudTruth push")
+                        .arg(integration_name_opt())
+                        .arg(push_name_arg())
+                        .arg(values_flag().help("Show push task info values"))
+                        .arg(show_times_arg())
+                        .arg(table_format_options().help("Push task info format")),
+                ]),
+            Command::new(IMPORT_SUBCMD)
+                .visible_aliases(IMPORT_ALIASES)
+                .about("Manage CloudTruth imports")
+                .subcommands(vec![
+                    Command::new(DELETE_SUBCMD)
+                        .visible_aliases(DELETE_ALIASES)
+                        .about("Delete a CloudTruth import")
+                        .arg(confirm_flag())
+                        .arg(integration_name_opt())
+                        .arg(pull_name_arg()),
+                    Command::new(GET_SUBCMD)
+                        .about("Gets all the information for the specified CloudTruth import")
+                        .arg(pull_name_arg())
+                        .arg(integration_name_opt()),
+                    Command::new(LIST_SUBCMD)
+                        .visible_aliases(LIST_ALIASES)
+                        .about("List CloudTruth imports")
+                        .arg(integration_name_opt())
+                        .arg(values_flag().help("Show import info values"))
+                        .arg(show_times_arg())
+                        .arg(table_format_options().help("Format for import info")),
+                    Command::new(SET_SUBCMD)
+                        .visible_aliases(SET_ALIASES)
+                        .about("Create/modify CloudTruth integration import")
+                        .arg(pull_name_arg())
+                        .arg(integration_name_opt().help("Integration name (required on create)"))
+                        .arg(rename_option().help("New import name"))
+                        .arg(description_option().help("Description for the import"))
+                        .arg(
+                            Arg::new("dry-run")
+                                .long("dry-run")
+                                .action(ArgAction::SetTrue)
+                                .help("Check that the import will work without doing it."),
+                        )
+                        .arg(Arg::new("resource").long("resource").help(concat!(
+                            "Resource string (required for create, [default: ",
+                            "'/{{ environment} }/{{ project }}/{{ parameter }}'])"
+                        )))
+                        .arg(
+                            Arg::new("region")
+                                .long("region")
+                                .default_value("us-east-1")
+                                .value_parser(REGION_VALUES)
+                                .hide_possible_values(true) // list is too long, but want check
+                                .help("Region where import tasks run (create only)"),
+                        )
+                        .arg(
+                            Arg::new("service")
+                                .long("service")
+                                .default_value("ssm")
+                                .value_parser(["ssm", "secretsmanager"])
+                                .help("Service for the import to use (create only)"),
+                        ),
+                    Command::new(SYNC_SUBCMD)
+                        .visible_aliases(SYNC_ALIASES)
+                        .about("Manually initiate action on existing import")
+                        .arg(pull_name_arg())
+                        .arg(integration_name_opt()),
+                    Command::new(TASK_STEPS_SUBCMD)
+                        .visible_aliases(TASK_STEPS_ALIASES)
+                        .about("List task steps for the specified CloudTruth import")
+                        .arg(integration_name_opt())
+                        .arg(pull_name_arg())
+                        .arg(values_flag().help("Show import task step info values"))
+                        .arg(show_times_arg())
+                        .arg(table_format_options().help("Import task step info format")),
+                    Command::new(TASKS_SUBCMD)
+                        .visible_aliases(TASKS_ALIASES)
+                        .about("List tasks for the specified CloudTruth import")
+                        .arg(pull_name_arg())
+                        .arg(integration_name_opt())
+                        .arg(values_flag().help("Show import task info values"))
+                        .arg(show_times_arg())
+                        .arg(table_format_options().help("Format for import task info")),
+                ]),
+        ])
+}
+
+fn users_command() -> Command {
+    Command::new("users")
+        .visible_aliases(["user", "us", "u"])
+        .about("Work with CloudTruth users")
+        .subcommands(vec![
+            Command::new("current")
+                .visible_aliases(["cur", "c"])
+                .about("Display information about current user"),
+            Command::new(DELETE_SUBCMD)
+                .visible_aliases(DELETE_ALIASES)
+                .about("Delete specified CloudTruth account")
+                .arg(name_arg().help("Account name"))
+                .arg(confirm_flag()),
+            Command::new(GET_SUBCMD)
+                .about("Get detailed CloudTruth user information")
+                .arg(name_arg().help("Account name")),
+            Command::new(LIST_SUBCMD)
+                .visible_aliases(LIST_ALIASES)
+                .about("List CloudTruth users")
+                .arg(show_times_arg())
+                .arg(values_flag().help("Display account information/values"))
+                .arg(table_format_options().help("Format for account values data")),
+            Command::new(SET_SUBCMD)
+                .visible_aliases(SET_ALIASES)
+                .about("Create/update a CloudTruth service account")
+                .arg(name_arg().help("Account name"))
+                .arg(description_option().help("Account's description"))
+                .arg(role_arg().help("Account role [default: viewer (on create)]")),
+            Command::new("invitations")
+                .visible_aliases(["invitation", "invite", "inv", "in", "i"])
+                .about("Manage user invitations")
+                .subcommands(vec![
+                    Command::new(DELETE_SUBCMD)
+                        .visible_aliases(DELETE_ALIASES)
+                        .about("Delete a user invitation")
+                        .arg(invitation_name_arg())
+                        .arg(confirm_flag()),
+                    Command::new(LIST_SUBCMD)
+                        .visible_aliases(LIST_ALIASES)
+                        .about("List user invitations")
+                        .arg(values_flag().help("Display invitation values"))
+                        .arg(table_format_options().help("Format for invitation values")),
+                    Command::new("resend")
+                        .visible_aliases(["re", "r"])
+                        .about("Resend the user invitation to the specified user")
+                        .arg(invitation_name_arg()),
+                    Command::new(SET_SUBCMD)
+                        .visible_aliases(SET_ALIASES)
+                        .about("Create/update a CloudTruth user invitation")
+                        .arg(invitation_name_arg())
+                        .arg(
+                            role_arg().help("Role for invited user [default: viewer (on create)]"),
+                        ),
+                ]),
+        ])
+}
+
+fn groups_command() -> Command {
+    Command::new("groups")
+        .visible_aliases(["group", "grp", "gr", "g"])
+        .about("Manage CloudTruth user groups ")
+        .subcommands(vec![
+            Command::new(DELETE_SUBCMD)
+                .visible_aliases(DELETE_ALIASES)
+                .about("Delete specified CloudTruth user group")
+                .arg(name_arg().help("Group name"))
+                .arg(confirm_flag()),
+            Command::new(GET_SUBCMD)
+                .about("Get detailed CloudTruth user group information")
+                .arg(name_arg().help("Group name")),
+            Command::new(LIST_SUBCMD)
+                .visible_aliases(LIST_ALIASES)
+                .about("List CloudTruth user groups")
+                .arg(show_times_arg())
+                .arg(values_flag().help("Display group information/values"))
+                .arg(table_format_options().help("Format for group values data")),
+            Command::new(SET_SUBCMD)
+                .visible_aliases(SET_ALIASES)
+                .about("Create/update a CloudTruth user group")
+                .arg(name_arg().help("Group name"))
+                .arg(description_option().help("Group description"))
+                .arg(rename_option().help("Rename the group"))
+                .arg(add_user_option())
+                .arg(remove_user_option()),
+        ])
+}
+
+fn schema_command() -> Command {
+    Command::new("schema")
+        .about("View CloudTruth OpenAPI schema")
+        .subcommands([
+            Command::new("server")
+                .visible_aliases(["serv", "s"])
+                .arg(schema_format_arg())
+                .disable_version_flag(true)
+                .arg(schema_version_arg())
+                .about("Show the schema in use by the server"),
+            Command::new("local")
+                .visible_aliases(["loc", "l"])
+                .arg(schema_format_arg())
+                .disable_version_flag(true)
+                .arg(schema_version_arg())
+                .about("Show the schema used to compile the CLI"),
+            Command::new(DIFF_SUBCMD)
+                .visible_aliases(DIFF_ALIASES)
+                .arg(schema_format_arg())
+                .disable_version_flag(true)
+                .arg(schema_version_arg())
+                .about("Compare the server and local schemas"),
+        ])
+}
+
+fn versions_command() -> Command {
+    Command::new("versions")
+        .visible_aliases(["version", "vers", "ver", "ve", "v"])
+        .about("Manage CloudTruth CLI versions")
+        .subcommands([
+            Command::new(GET_SUBCMD)
+                .arg(
+                    Arg::new("latest")
+                        .short('l')
+                        .long("latest")
+                        .action(ArgAction::SetTrue)
+                        .help("Get the latest CLI version from the server"),
+                )
+                .about("Get the running CLI version"),
+            Command::new("check")
+                .visible_aliases(["ch", "c"])
+                .about("Check the CLI is running the latest version")
+                .arg(
+                    Arg::new("quiet")
+                        .short('q')
+                        .long("quiet")
+                        .action(ArgAction::SetTrue)
+                        .help("Do not print version, just return error on outdated version."),
+                ),
+            Command::new("install")
+                .visible_aliases(["inst", "in", "i"])
+                .about("Update to the latest CLI version")
+                .arg(
+                    Arg::new("force")
+                        .short('f')
+                        .long("force")
+                        .action(ArgAction::SetTrue)
+                        .help("Re-install even if already running the latest version"),
+                )
+                .arg(
+                    Arg::new("quiet")
+                        .short('q')
+                        .long("quiet")
+                        .action(ArgAction::SetTrue)
+                        .help("Do not print version, just return error on outdated version."),
+                ),
+        ])
+}
+
+fn import_command() -> Command {
+    Command::new("import")
+        .visible_aliases(["imp", "im"])
+        .about("Perform imports into the CloudTruth environment")
+        .subcommands([Command::new("parameters")
+            .visible_aliases(["parameter", "param", "par", "pa", "p"])
+            .about("Import parameter values into a specified project and environment")
+            .args([
+                Arg::new("project")
+                    .required(true)
+                    .index(1)
+                    .help("Project name into which parameters are imported"),
+                Arg::new("file")
+                    .required(true)
+                    .index(2)
+                    .help("File that contains the text to import"),
+                Arg::new("environment")
+                    .short('e')
+                    .long("environment")
+                    .alias("env")
+                    .required(false)
+                    .help("Environment name into which parameters are imported"),
+                Arg::new("preview")
+                    .long("preview")
+                    .action(ArgAction::SetTrue)
+                    .help("Simulate the import without saving any values"),
+                Arg::new("no-inherit")
+                    .short('n')
+                    .long("no-inherit")
+                    .action(ArgAction::SetTrue)
+                    .help("Do NOT inherit duplicate parameter values"),
+                Arg::new("ignore-param")
+                    .short('i')
+                    .long("ignore")
+                    .value_name("param-name")
+                    .num_args(1..)
+                    .action(ArgAction::Append)
+                    .help("Parameters from the file to ignore"),
+                Arg::new("secret-param")
+                    .long("secret")
+                    .value_name("param-name")
+                    .num_args(1..)
+                    .action(ArgAction::Append)
+                    .help("Parameters from the file to treat as secrets"),
+                secrets_display_flag().help("Display secret values"),
+                table_format_options().help("Format for imported parameter"),
+                show_times_arg().help("Show import values created times"),
+            ])])
+}
+
+fn parameter_types_command() -> Command {
+    Command::new("parameter-types")
+        .visible_aliases([
+            "parameter-type",
+            "param-types",
+            "param-type",
+            "types",
+            "type",
+            "ty",
+        ])
+        .about("Manage parameter types in the CloudTruth environment")
+        .subcommands([
+            Command::new(DELETE_SUBCMD)
+                .visible_aliases(DELETE_ALIASES)
+                .about("Delete specified CloudTruth parameter type")
+                .args([name_arg().help("Parameter type name"), confirm_flag()]),
+            Command::new(LIST_SUBCMD)
+                .visible_aliases(LIST_ALIASES)
+                .about("List CloudTruth parameter types")
+                .args([
+                    values_flag().help("Display parameter type information/values"),
+                    show_times_arg(),
+                    table_format_options().help("Display parameter type value info format"),
+                    Arg::new("rules")
+                        .long("rules")
+                        .action(ArgAction::SetTrue)
+                        .help("Display the parameter type rules."),
+                ]),
+            Command::new(SET_SUBCMD)
+                .visible_aliases(SET_ALIASES)
+                .about("Set parameter type and rules")
+                .args([
+                    name_arg().help("Parameter type name"),
+                    rename_option().help("New parameter type name"),
+                    parent_arg().help("Parameter type parent"),
+                    description_option().help("Parameter type description"),
+                    rule_max_arg(),
+                    rule_no_max_arg(),
+                    rule_min_arg(),
+                    rule_no_min_arg(),
+                    rule_max_len_arg(),
+                    rule_no_max_len_arg(),
+                    rule_min_len_arg(),
+                    rule_no_min_len_arg(),
+                    rule_regex_arg(),
+                    rule_no_regex_arg(),
+                ]),
+            Command::new(TREE_SUBCMD)
+                .visible_aliases(TREE_ALIASES)
+                .about("Show a tree representation of the parameter types"),
+        ])
+}
+
+fn generate_command() -> Command {
+    Command::new("generate")
+        .visible_aliases(["gen", "ge"])
+        .about("Generate items using CloudTruth service")
+        .subcommands([Command::new("password")
+            .visible_aliases(["passwd", "pass", "pw", "pa"])
+            .about("Generate a password and print to console")
+            .args([
+                Arg::new("length")
+                    .long("length")
+                    .value_parser(value_parser!(i32))
+                    .default_value("15")
+                    .help("Number of characters"),
+                Arg::new("hardware")
+                    .long("hardware")
+                    .action(ArgAction::SetTrue)
+                    .help("Require hardware-based entropy"),
+                Arg::new("uppercase")
+                    .long("uppercase")
+                    .action(ArgAction::SetTrue)
+                    .help("Require uppercase character"),
+                Arg::new("lowercase")
+                    .long("lowercase")
+                    .action(ArgAction::SetTrue)
+                    .help("Require lowercase character"),
+                Arg::new("number")
+                    .long("number")
+                    .action(ArgAction::SetTrue)
+                    .help("Require numeric character"),
+                Arg::new("symbol")
+                    .long("symbol")
+                    .action(ArgAction::SetTrue)
+                    .help("Require symbol character"),
+                Arg::new("space")
+                    .long("space")
+                    .action(ArgAction::SetTrue)
+                    .help("Require space character"),
+                Arg::new("no-hardware")
+                    .long("no-hardware")
+                    .action(ArgAction::SetTrue)
+                    .help("Do not require hardware-based entropy"),
+                Arg::new("no-uppercase")
+                    .long("no-uppercase")
+                    .action(ArgAction::SetTrue)
+                    .help("Do not require uppercase characters"),
+                Arg::new("no-lowercase")
+                    .long("no-lowercase")
+                    .action(ArgAction::SetTrue)
+                    .help("Do not require lowercase character"),
+                Arg::new("no-number")
+                    .long("no-number")
+                    .action(ArgAction::SetTrue)
+                    .help("Do not require numeric character"),
+                Arg::new("no-symbol")
+                    .long("no-symbol")
+                    .action(ArgAction::SetTrue)
+                    .help("Do not require symbol character"),
+                Arg::new("no-space")
+                    .long("no-space")
+                    .action(ArgAction::SetTrue)
+                    .help("Do not require space character"),
+            ])])
+}
+
+fn backup_command() -> Command {
+    Command::new("backup")
+        .visible_aliases(["back", "ba"])
+        .about("Manage backups of CloudTruth data")
+        .subcommands([Command::new("snapshot")
+            .visible_aliases(["snap", "sn"])
+            .about("Take a snapshot of project/environment/type data for external storage")
+            .args([
+                serialized_format_arg().help("Backup snapshot format"),
+                confirm_flag(),
+            ])])
+}
+
+// Each command has its own function. In a single one, debug builds need more stack than Windows has.
 pub fn build_cli() -> Command {
     command!()
         .propagate_version(true)
@@ -610,1106 +1878,33 @@ pub fn build_cli() -> Command {
         .arg(
             Arg::new("profile")
                 .long("profile")
-                .help("The configuration profile from the application configuration file to use")
+                .help("The configuration profile from the application configuration file to use"),
         )
         .arg(
             Arg::new("project")
                 .long("project")
-                .help("The CloudTruth project to work with")
+                .help("The CloudTruth project to work with"),
         )
-        .subcommand(Command::new("audit-logs")
-            .about("Display audit logs")
-            .visible_aliases(["audit", "aud", "au", "log", "logs"])
-            .subcommands(vec![
-                Command::new(LIST_SUBCMD)
-                    .visible_aliases(LIST_ALIASES)
-                    .about("List audit log details")
-                    // TODO: object name? (API only appears to support ID), user name/email? before/after?
-                    .arg(Arg::new("action")
-                        .short('a')
-                        .long("action")
-                        .value_parser(["create", "delete", "update", "nothing"])
-                        .help("Only show specified action"))
-                    .arg(Arg::new("object-type")
-                        .short('t')
-                        .long("type")
-                        .help("Only show specified object type"))
-                    .arg(Arg::new("contains")
-                        .short('n')
-                        .long("name")
-                        .help("Only show audit entries whose name contains the substring"))
-                    .arg(Arg::new("max-entries")
-                        .short('m')
-                        .long("max")
-                        .default_value("50")
-                        .help("Limit the maximum number of entries, 0 for no limit."))
-                    .arg(Arg::new("before")
-                        .long("before")
-                        .help("Show audit log entries before specified date/time"))
-                    .arg(Arg::new("after")
-                        .long("after")
-                        .help("Show audit log entries after specified date/time"))
-                    .arg(Arg::new("username")
-                        .short('u')
-                        .long("user")
-                        .help("Show audit log entries only from specified user"))
-                    .arg(Arg::new("project")
-                        .long("project")
-                        .help("Show audit log entries only from specified project"))
-                    .arg(Arg::new("environment")
-                        .long("env")
-                        .help("Show audit log entries only from specified environment"))
-                    .arg(Arg::new("parameter")
-                        .long("parameter")
-                        .help("Show audit log entries only from specified parameter"))
-                    .arg(table_format_options().help("Format for audit log details")),
-                Command::new("summary")
-                    .visible_aliases(["sum"])
-                    .about("Display summary of audit logs"),
-            ])
-        )
-        .subcommand(
-            Command::new("completions")
-                .about("Generate shell completions for this application")
-                .arg(Arg::new("SHELL").value_parser(value_parser!(Shell)).required(true))
-        )
-        .subcommand(Command::new("configuration")
-            .visible_aliases(["config", "conf", "con", "co", "c"])
-            .about("Configuration options for this application")
-            .subcommands(vec![
-                Command::new(EDIT_SUBCMD)
-                    .visible_aliases(EDIT_ALIASES)
-                    .about("Edit your configuration data for this application"),
-                Command::new("profiles")
-                    .visible_aliases(["profile", "prof", "pr", "p"])
-                    .about("Work with CloudTruth CLI profiles")
-                    .subcommands(vec![
-                        Command::new(DELETE_SUBCMD)
-                            .visible_aliases(DELETE_ALIASES)
-                            .about("Delete specified CLI profile")
-                            .arg(name_arg().help("Profile name"))
-                            .arg(confirm_flag()),
-                        Command::new(LIST_SUBCMD)
-                            .visible_aliases(LIST_ALIASES)
-                            .about("List CLI profiles")
-                            .arg(values_flag().help("Display profile information/values"))
-                            .arg(table_format_options().help("Display profile value info format"))
-                            .arg(secrets_display_flag().help("Display API key values")),
-                        Command::new(SET_SUBCMD)
-                            .visible_aliases(SET_ALIASES)
-                            .about("Create/modify CLI profile settings")
-                            .arg(name_arg().help("Profile name"))
-                            .arg(description_option().help("Profile's description"))
-                            .arg(api_key_arg())
-                            .arg(Arg::new("PROJECT")
-                                .short('p')
-                                .long("proj")
-                                .help("Default project for profile (use \"\" to remove)"))
-                            .arg(Arg::new("ENVIRONMENT")
-                                .short('e')
-                                .long("env")
-                                .help("Default environment for profile (use \"\" to remove)"))
-                            .arg(Arg::new("SOURCE")
-                                .long("source")
-                                .short('s')
-                                .help("Source (or parent) profile"))
-                    ]),
-                Command::new("current")
-                    .visible_aliases(["curr", "cur", "c"])
-                    .arg(table_format_options().help("Display table format"))
-                    .arg(secrets_display_flag().help("Display API key values"))
-                    .arg( Arg::new("extended")
-                        .hide(true)
-                        .short('x')
-                        .action(ArgAction::SetTrue)
-                        .help("Show extended values"))
-                    .about("Show the current arguments and their sources.")
-                ])
-        )
-        .subcommand(
-            Command::new("environments")
-                .visible_aliases(["environment", "envs", "env", "e"])
-                .about("Work with CloudTruth environments")
-                .subcommands(vec![
-                    Command::new(DELETE_SUBCMD)
-                        .visible_aliases(DELETE_ALIASES)
-                        .about("Delete specified CloudTruth environment")
-                        .arg(name_arg().help("Environment name"))
-                        .arg(confirm_flag()),
-                    Command::new(LIST_SUBCMD)
-                        .visible_aliases(LIST_ALIASES)
-                        .about("List CloudTruth environments")
-                        .arg(show_times_arg())
-                        .arg(values_flag().help("Display environment information/values"))
-                        .arg(table_format_options().help("Format for environment values data")),
-                    Command::new(SET_SUBCMD)
-                        .visible_aliases(SET_ALIASES)
-                        .about("Create/update a CloudTruth environment")
-                        .arg(name_arg().help("Environment name"))
-                        .arg(description_option().help("Environment's description"))
-                        .arg(rename_option().help("New environment name"))
-                        .arg(parent_arg()
-                            .help("Environment's parent name (only used for create)")),
-                    Command::new(TAG_SUBCMD)
-                        .visible_aliases(["ta"])
-                        .subcommands(vec![
-                            Command::new(DELETE_SUBCMD)
-                                .visible_aliases(DELETE_ALIASES)
-                                .arg(env_name_arg())
-                                .arg(tag_name_arg())
-                                .arg(confirm_flag())
-                                .about("Delete an environment tag value"),
-                            Command::new(LIST_SUBCMD)
-                                .visible_aliases(LIST_ALIASES)
-                                .arg(env_name_arg())
-                                // Disable --usage since it's currently not showing the real data, but still in the API spec
-                                // we may want to re-enable later.
-                                // .arg(Arg::new("usage")
-                                //     .long("usage")
-                                //     .short('u')
-                                //     .help("Display tag usage data"))
-                                .arg(values_flag().help("Display environment tag information"))
-                                .arg(table_format_options().help("Format for environment tag values data"))
-                                .about("List CloudTruth environment tags"),
-                            Command::new(SET_SUBCMD)
-                                .visible_aliases(SET_ALIASES)
-                                .arg(env_name_arg())
-                                .arg(tag_name_arg())
-                                .arg(description_option().help("Tag's description"))
-                                .arg(tag_immutable_flag())
-                                .arg(rename_option().help("New tag name"))
-                                .arg(Arg::new("timestamp")
-                                    .short('t')
-                                    .long("time")
-                                    .help("Set the tag's timestamp value"))
-                                .arg(Arg::new("current")
-                                    .short('c')
-                                    .long("current")
-                                    .action(ArgAction::SetTrue)
-.help("Update the tag's time to the current time"))
-                                .about("Create/update an environment tag"),
-                        ])
-                        .about("View and manipulate environment tags"),
-                    Command::new(TREE_SUBCMD)
-                        .visible_aliases(TREE_ALIASES)
-                        .about("Show a tree representation of the environments")
-                        .arg(name_arg()
-                            .help("Show this environment with children")
-                            .required(false)
-                            .default_value("default")),
-                    Command::new(COPY_SUBCMD)
-                        .visible_aliases(COPY_ALIASES)
-                        .about("Copy an environment and its children to new environment(s)")
-                        .arg(description_option())
-                        .arg(copy_child_names_opt())
-                        .arg(recursive_opt())
-                        .arg(Arg::new(COPY_SRC_NAME_ARG).required(true).index(1).help("Source environment name for copy"))
-                        .arg(Arg::new(COPY_DEST_NAME_ARG).required(true).index(2).help("Destination environment name for copy"))
-
-                ])
-        )
-        .subcommand(Command::new("login")
-            .about("Sets up a CloudTruth configuration profile api_key")
-            .arg(confirm_flag()))
-        .subcommand(Command::new("logout")
-            .about("Removes a CloudTruth configuration profile api_key")
-            .arg(confirm_flag()))
-        .subcommand(
-            Command::new("integrations")
-                .visible_aliases(["integration", "integrate", "integ", "int", "in"])
-                .about("Work with CloudTruth integrations")
-                .subcommands(vec![
-                    Command::new("explore")
-                        .visible_aliases(["exp", "ex", "e"])
-                        .about("Explore integrations by Fully Qualified Name (FQN).")
-                        .arg(Arg::new("FQN")
-                            .index(1)
-                            .help("Integration FQN"))
-                        .arg(table_format_options().help("Format integration values data."))
-                        .arg(values_flag().help("Display integration values"))
-                        .arg(jmes_path_arg())
-                        .arg(raw_arg().help("Display raw file content (if only one file)"))
-                        .arg(secrets_display_flag().help("Display raw values, even if secret")),
-                    Command::new(GET_SUBCMD)
-                        .about("Gets all the information for the specified integration")
-                        .arg(integration_name_arg()),
-                    Command::new(LIST_SUBCMD)
-                        .visible_aliases(LIST_ALIASES)
-                        .about("List CloudTruth integrations")
-                        .arg(show_times_arg())
-                        .arg(values_flag().help("Display integration information/values"))
-                        .arg(table_format_options().help("Format for integration values data")),
-                    Command::new("refresh")
-                        .visible_aliases(["ref", "re", "r"])
-                        .about("Refresh the integration connection status")
-                        .arg(integration_name_arg()),
-                ])
-        )
-        .subcommand(
-            Command::new("parameters")
-                .visible_aliases(["parameter", "params", "param", "par", "pa", "p"])
-                .about("Work with CloudTruth parameters")
-                .subcommands(vec![
-                    Command::new(COPY_SUBCMD)
-                        .visible_aliases(COPY_ALIASES)
-                        .about("Copy a parameter and its value")
-                        .arg(description_option())
-                        .arg(Arg::new(COPY_SRC_NAME_ARG).required(true).index(1).help("Source parameter name to copy"))
-                        .arg(Arg::new(COPY_DEST_NAME_ARG).required(true).index(2).help("Destination parameter name for copy")),
-                    Command::new(DELETE_SUBCMD)
-                        .visible_aliases(DELETE_ALIASES)
-                        .about("Delete the parameter from the project")
-                        .arg(confirm_flag())
-                        .arg(key_arg().help("Name of parameter to delete")),
-                    Command::new("drift")
-                        .visible_aliases(["dri", "dr"])
-                        .about("Determine drift between current environment and project parameters")
-                        .args([
-                            table_format_options().help("Format for differences"),
-                            param_as_of_arg(),
-                            secrets_display_flag(),
-                            values_flag(),
-                        ]),
-                    Command::new("export")
-                        .visible_aliases(["expo", "exp", "ex"])
-                        .about(concat!("Export selected parameters to a known output format. ",
-                            "Exported parameters are limited to alphanumeric and underscore  in ",
-                            "key names. Formats available are: dotenv, docker, and shell."))
-                        .arg(Arg::new("contains")
-                            .long("contains")
-                            .help("Return parameters with keys containing search"))
-                        .arg(Arg::new("ends_with")
-                            .long("ends-with")
-                            .help("Return parameters with keys ending with search"))
-                        .arg(Arg::new("export")
-                            .long("export")
-                            .action(ArgAction::SetTrue)
-.help("Add 'export' to each declaration"))
-                        .arg(Arg::new("FORMAT")
-                            .required(true)
-                            .value_parser(["docker", "dotenv", "shell"])
-                            .index(1))
-                        .arg(param_as_of_arg())
-                        .arg(secrets_display_flag().help("Display the secret parameter values"))
-                        .arg(Arg::new("starts_with")
-                            .long("starts-with")
-                            .help("Return parameters starting with search")),
-                    Command::new("environment")
-                        .visible_aliases(["environ", "env"])
-                        .about("Shows the environments with parameter overrides")
-                        .arg(key_arg().help("Name of parameter to show environment values"))
-                        .arg(Arg::new("all")
-                            .short('a')
-                            .long("all")
-                            .action(ArgAction::SetTrue)
-.help("Show even unset environments."))
-                        .arg(param_as_of_arg())
-                        .arg(show_times_arg())
-                        .arg(table_format_options().help("Format for parameter values"))
-                        .arg(secrets_display_flag().help("Display secret values in environments")),
-                    Command::new(GET_SUBCMD)
-                        .about("Gets value for parameter in the selected environment")
-                        .arg(param_as_of_arg())
-                        .arg(Arg::new("details")
-                            .short('d')
-                            .long("details")
-                            .action(ArgAction::SetTrue)
-.help("Show all parameter details"))
-                        .arg(key_arg().help("Name of parameter to get")),
-                    Command::new(LIST_SUBCMD)
-                        .visible_aliases(LIST_ALIASES)
-                        .about("List CloudTruth parameters")
-                        .arg(Arg::new("external")
-                            .long("external")
-                            .alias("dynamic")
-                            .action(ArgAction::SetTrue)
-.help("Display the external values and FQN/JMES path."))
-                        .arg(Arg::new("rules")
-                            .long("rules")
-                            .action(ArgAction::SetTrue)
-.help("Display the parameter rules."))
-                        .arg(Arg::new("evaluated")
-                            .long("evaluated")
-                            .action(ArgAction::SetTrue)
-.help("Display the evaluated values"))
-                        .arg(Arg::new("parents")
-                            .long("parents")
-                            .action(ArgAction::SetTrue)
-.help("Display the parameters defined in a parent project"))
-                        .arg(Arg::new("children")
-                            .long("children")
-                            .action(ArgAction::SetTrue)
-.help("Display the parameters defined in a child project"))
-                        .arg(values_flag().help("Display parameter information/values"))
-                        .arg(param_as_of_arg())
-                        .arg(show_times_arg())
-                        .arg(table_format_options().help("Format for parameter values data"))
-                        .arg(secrets_display_flag().help("Display the secret parameter values"))
-                        .arg(immediate_parameters_flag()),
-                    Command::new(SET_SUBCMD)
-                        .visible_aliases(SET_ALIASES)
-                        .about(concat!("Set a value in the selected project/environment for ",
-                            "an existing parameter or creates a new one if needed"))
-                        .arg(key_arg().help("Name of parameter to set"))
-                        .arg(description_option().help("Parameter description"))
-                        .arg(Arg::new("FQN")
-                            .short('f')
-                            .long("fqn")
-                            .help("Fully Qualified Name (FQN) reference for external parameter."))
-                        .arg(Arg::new("input-file")
-                            .short('i')
-                            .long("input")
-                            .help("Read the static value from the local input file"))
-                        .arg(jmes_path_arg())
-                        .arg(Arg::new("prompt")
-                            .short('p')
-                            .long("prompt")
-                            .action(ArgAction::SetTrue)
-.help("Set the static value using unecho'd terminal"))
-                        .arg(rename_option().help("New parameter name"))
-                        .arg(Arg::new("secret")
-                            .long("secret")
-                            .value_parser(TRUE_FALSE_VALUES)
-                            .help("Flags whether this is a secret parameter"))
-                        .arg(Arg::new("evaluate")
-                            .long("evaluate")
-                            .short('e')
-                            .alias("eval")
-                            .value_parser(TRUE_FALSE_VALUES)
-                            .help("Flags whether this value gets evaluated")
-                        )
-                        .arg(Arg::new("param-type")
-                            .short('t')
-                            .long("type")
-                            .help("The parameter type. Fundamental types are: boolean, string, integer"))
-                        .arg(rule_max_arg())
-                        .arg(rule_no_max_arg())
-                        .arg(rule_min_arg())
-                        .arg(rule_no_min_arg())
-                        .arg(rule_max_len_arg())
-                        .arg(rule_no_max_len_arg())
-                        .arg(rule_min_len_arg())
-                        .arg(rule_no_min_len_arg())
-                        .arg(rule_regex_arg())
-                        .arg(rule_no_regex_arg())
-                        .arg(Arg::new("create-child")
-                            .long("create-child")
-                            .action(ArgAction::SetTrue)
-.help("Create a parameter in the child project"))
-                        .arg(Arg::new("generate")
-                            .long("generate")
-                            .action(ArgAction::SetTrue)
-.help("Generate a new value"))
-                        .arg(Arg::new("value")
-                            .short('v')
-                            .long("value")
-                            .allow_hyphen_values(true)
-                            .help("Static parameter value")),
-                    Command::new("unset")
-                        .about(concat!("Remove a value/override from the selected ",
-                            "project/environment and leaves the parameter in place."))
-                        .arg(key_arg().help("Name of parameter to unset")),
-                    Command::new(DIFF_SUBCMD)
-                        .visible_aliases(DIFF_ALIASES)
-                        .about("Show differences between properties from two environments")
-                        .arg(multi_env_name_arg())
-                        .arg(Arg::new("properties")
-                            .short('p')
-                            .long("property")
-                            .value_parser([
-                                "value",
-                                "type",
-                                "environment",
-                                "fqn",
-                                "jmes-path",
-                                "raw",
-                                "rule-count",
-                                "secret",
-                                "created-at",
-                                "modified-at",
-                            ])
-                            .num_args(1..)
-                            .action(ArgAction::Append)
-                            .default_value("value")
-                            .help("List of the properties to compare."))
-                        .arg(param_as_of_arg()
-                            .num_args(1..)
-                            .action(ArgAction::Append)
-                            .help("Up to two times to be compared"))
-                        .arg(table_format_options().help("Display difference format"))
-                        .arg(secrets_display_flag().help("Show secret values"))
-                        .arg(immediate_parameters_flag()),
-                    Command::new(PUSH_SUBCMD)
-                        .visible_aliases(PUSH_ALIASES)
-                        .about("Show push task steps for parameters")
-                        .arg(key_arg().required(false).help("Parameter name"))
-                        .arg(show_times_arg())
-                        .arg(values_flag().help("Display push task step info"))
-                        .arg(table_format_options().help("Format for push task step info")),
-                ]),
-        )
-        .subcommand(Command::new("templates")
-            .visible_aliases(["template", "temp", "te", "t"])
-            .about("Work with CloudTruth templates")
-            .subcommands(vec![
-                Command::new(DELETE_SUBCMD)
-                    .visible_aliases(DELETE_ALIASES)
-                    .about("Delete the CloudTruth template")
-                    .arg(confirm_flag())
-                    .arg(name_arg().help("Template name")),
-                Command::new(DIFF_SUBCMD)
-                    .visible_aliases(DIFF_ALIASES)
-                    .arg(name_arg().help("Template name"))
-                    .arg(Arg::new("lines")
-                        .long("context")
-                        .short('c')
-                        .default_value("3")
-                        .help("Number of lines of difference context"))
-                    .arg(secrets_display_flag().help("Compare evaluated secret values"))
-                    .arg(raw_arg().help("Compare unevaluated template bodies"))
-                    .arg(multi_env_name_arg())
-                    .arg(as_of_arg()
-                        .num_args(1..)
-                        .action(ArgAction::Append)
-                        .help("Up to two times to be compared"))
-                    .about("Show differences between templates"),
-                Command::new(EDIT_SUBCMD)
-                    .visible_aliases(EDIT_ALIASES)
-                    .about("Edit the specified template")
-                    .arg(name_arg().help("Template name")),
-                Command::new(GET_SUBCMD)
-                    .about("Get an evaluated template from CloudTruth")
-                    .arg(raw_arg().help("Display unevaluated template body"))
-                    .arg(as_of_arg().help(" Date/time (or tag) of template (and parameters)"))
-                    .arg(secrets_display_flag().help("Display secret values in evaluation"))
-                    .arg(name_arg().help("Template name")),
-                Command::new(HISTORY_SUBCMD)
-                    .visible_aliases(HISTORY_ALIASES)
-                    .arg(name_arg().help("Template name (optional)").required(false))
-                    .arg(as_of_arg().help("Date/time (or tag) of template history"))
-                    .arg(table_format_options().help("Format for the template history"))
-                    .about("Display template history"),
-                Command::new(LIST_SUBCMD)
-                    .visible_aliases(LIST_ALIASES)
-                    .arg(values_flag().help("Display template information/values"))
-                    .arg(table_format_options().help("Format for template values data"))
-                    .arg(show_times_arg())
-                    .about("List CloudTruth templates"),
-                Command::new("preview")
-                    .about("Evaluate the provided local template file without storing")
-                    .visible_aliases(["prev", "pre"])
-                    .arg(template_body().required(true).index(1))
-                    .arg(param_as_of_arg())
-                    .arg(secrets_display_flag().help("Display secret values in evaluation")),
-                Command::new(SET_SUBCMD)
-                    .visible_aliases(SET_ALIASES)
-                    .arg(name_arg().help("Template name"))
-                    .arg(template_body().short('b').long("body"))
-                    .arg(rename_option().help("New template name"))
-                    .arg(description_option().help("Template description"))
-                    .about("Set the CloudTruth template"),
-                Command::new("validate")
-                    .visible_aliases(["valid", "val", "v"])
-                    .arg(name_arg().help("Template name"))
-                    .about("Validate a CloudTruth template"),
-            ])
-        )
-        .subcommand(
-            Command::new("run")
-                .visible_aliases(["ru", "r"])
-                .about("Run a shell with the parameters in place")
-                .args([
-                    Arg::new("inheritance")
-                        .long("inherit")
-                        .short('i')
-                        .ignore_case(true)
-                        // TODO: Rick Porter 3/21 - pull subprocess::Inheritance enum value strings?
-                        .value_parser(["none", "underlay", "overlay", "exclusive"])
-                        .default_value("overlay")
-                        .help("Handle the relationship between local and CloudTruth environments"),
-                    Arg::new("set")
-                        .long("set")
-                        .short('s')
-                        .num_args(1..)
-                        .action(ArgAction::Append)
-                        .help("Set the variables in this run, even possibly overriding the CloudTruth environment"),
-                    Arg::new("remove")
-                        .long("remove")
-                        .short('r')
-                        .num_args(1..)
-                        .action(ArgAction::Append)
-                        .help("Remove the variables from the CloudTruth environment for this run"),
-                    Arg::new("command")
-                        .long("command")
-                        .short('c')
-                        .help("Run this command"),
-                    Arg::new("arguments")
-                        .num_args(1..)
-                        .action(ArgAction::Append)
-                        .allow_hyphen_values(true)
-                        .last(true)
-                        .help("Treat the rest of the arguments as the command"),
-                    Arg::new("permissive")
-                        .long("permissive")
-                        .short('p')
-                        .action(ArgAction::SetTrue)
-.help("Allow CloudTruth application variables through"),
-                    Arg::new("strict")
-                        .long("strict")
-                        .action(ArgAction::SetTrue)
-.help("Fail when any parameters are unset"),
-                    param_as_of_arg(),
-                ])
-        )
-        .subcommand(
-            Command::new("projects")
-                .visible_aliases(["project", "proj"])
-                .about("Work with CloudTruth projects")
-                .subcommands(vec![
-                    Command::new(COPY_SUBCMD)
-                        .visible_aliases(COPY_ALIASES)
-                        .about("Copy a project and its children to new project(s)")
-                        .arg(description_option())
-                        .arg(copy_child_names_opt())
-                        .arg(recursive_opt())
-                        .arg(Arg::new(COPY_SRC_NAME_ARG).required(true).index(1).help("Source project name to copy"))
-                        .arg(Arg::new(COPY_DEST_NAME_ARG).required(true).index(2).help("Destination project name")),
-                    Command::new(DELETE_SUBCMD)
-                        .visible_aliases(DELETE_ALIASES)
-                        .about("Delete specified CloudTruth project")
-                        .arg(name_arg().help("Project name"))
-                        .arg(confirm_flag()),
-                    Command::new(LIST_SUBCMD)
-                        .visible_aliases(LIST_ALIASES)
-                        .about("List CloudTruth projects")
-                        .arg(show_times_arg())
-                        .arg(values_flag().help("Display project information/values"))
-                        .arg(table_format_options().help("Format for project values data")),
-                    Command::new(SET_SUBCMD)
-                        .visible_aliases(SET_ALIASES)
-                        .about("Create/update a CloudTruth project")
-                        .arg(parent_arg().help("Parent project name, use empty string to remove parent"))
-                        .arg(name_arg().help("Project name"))
-                        .arg(rename_option().help("New project name"))
-                        .arg(description_option().help("Project's description")),
-                    Command::new(TREE_SUBCMD)
-                        .visible_aliases(TREE_ALIASES)
-                        .about("Display CloudTruth project inheritance"),
-                ])
-        )
-        .subcommand(Command::new("actions")
-            .visible_aliases(["action", "act", "ac"])
-            .about("Manage CloudTruth actions")
-            .subcommands(vec![
-                Command::new(PUSH_SUBCMD)
-                    .visible_aliases(PUSH_ALIASES)
-                    .about("Manage CloudTruth pushes")
-                    .subcommands(vec![
-                        Command::new(DELETE_SUBCMD)
-                            .visible_aliases(DELETE_ALIASES)
-                            .about("Delete a CloudTruth push")
-                            .arg(confirm_flag())
-                            .arg(integration_name_opt())
-                            .arg(push_name_arg()),
-                        Command::new(GET_SUBCMD)
-                            .about("Gets all the information for the specified CloudTruth push")
-                            .arg(integration_name_opt())
-                            .arg(push_name_arg()),
-                        Command::new(LIST_SUBCMD)
-                            .visible_aliases(LIST_ALIASES)
-                            .about("List CloudTruth pushes")
-                            .arg(integration_name_opt())
-                            .arg(values_flag().help("Show push info values"))
-                            .arg(show_times_arg())
-                            .arg(table_format_options().help("Push info output format"))
-                            .arg(tag_name_opt())
-                            .arg(env_name_opt())
-                            .arg(project_name_opt()),
-                        Command::new(SET_SUBCMD)
-                            .visible_aliases(SET_ALIASES)
-                            .about("Create/modify CloudTruth integration push")
-                            .arg(integration_name_opt()
-                                .help("Integration name (required for create)"))
-                            .arg(push_name_arg())
-                            .arg(rename_option().help("New push name"))
-                            .arg(description_option().help("Description for the push"))
-                            .arg(Arg::new("resource")
-                                .long("resource")
-                                .help(concat!(
-                                    "Resource string (required for create, [default: ",
-                                    "'/{{ environment} }/{{ project }}/{{ parameter }}'])"
-                                )))
-                            .arg(Arg::new("project-add")
-                                .value_name("project")
-                                .num_args(1..)
-                                .action(ArgAction::Append)
-                                .long("project")
-                                .help("Project name(s) to be added"))
-                            .arg(Arg::new("project-sub")
-                                .value_name("project")
-                                .num_args(1..)
-                                .action(ArgAction::Append)
-                                .long("no-project")
-                                .help("Project name(s) to be removed"))
-                            .arg(Arg::new("tag-add")
-                                .value_name("environment:tag")
-                                .value_parser(environment_tag_validator)
-                                .num_args(1..)
-                                .action(ArgAction::Append)
-                                .long("tag")
-                                .help("Tag name(s) to be added"))
-                            .arg(Arg::new("tag-sub")
-                                .value_name("environment:tag")
-                                .value_parser(environment_tag_validator)
-                                .num_args(1..)
-                                .action(ArgAction::Append)
-                                .long("no-tag")
-                                .help("Tag name(s) to be subtracted"))
-                            .arg(push_dry_run_arg())
-                            .arg(push_no_dry_run_arg())
-                            .arg(push_check_owner_arg())
-                            .arg(push_no_check_owner_arg())
-                            .arg(push_local_arg())
-                            .arg(push_no_local_arg())
-                            .arg(push_coerce_params_arg())
-                            .arg(push_no_coerce_params_arg())
-                            .arg(push_include_params_arg())
-                            .arg(push_no_include_params_arg())
-                            .arg(push_include_secrets_arg())
-                            .arg(push_no_include_secrets_arg())
-                            .arg(push_include_templates_arg())
-                            .arg(push_no_include_templates_arg())
-                            .arg(Arg::new("region")
-                                .long("region")
-                                .default_value("us-east-1")
-                                .value_parser(REGION_VALUES)
-                                .hide_possible_values(true) // list is too long, but want check
-                                .help("Region where push tasks run (create only)"))
-                            .arg(Arg::new("service")
-                                .long("service")
-                                .default_value("ssm")
-                                .value_parser(["ssm", "secretsmanager"])
-                                .help("Service for the push to use (create only)")),
-                        Command::new(SYNC_SUBCMD)
-                            .visible_aliases(SYNC_ALIASES)
-                            .about("Manually initiate action on existing push")
-                            .arg(integration_name_opt())
-                            .arg(push_name_arg())
-                            .arg(push_dry_run_arg())
-                            .arg(push_no_dry_run_arg())
-                            .arg(push_check_owner_arg())
-                            .arg(push_no_check_owner_arg())
-                            .arg(push_coerce_params_arg())
-                            .arg(push_no_coerce_params_arg())
-                            .arg(push_include_params_arg())
-                            .arg(push_no_include_params_arg())
-                            .arg(push_include_secrets_arg())
-                            .arg(push_no_include_secrets_arg())
-                            .arg(push_include_templates_arg())
-                            .arg(push_no_include_templates_arg()),
-                        Command::new(TASK_STEPS_SUBCMD)
-                            .visible_aliases(TASK_STEPS_ALIASES)
-                            .about("List task steps for the specified CloudTruth push")
-                            .arg(integration_name_opt())
-                            .arg(push_name_arg())
-                            .arg(values_flag().help("Show push task step info values"))
-                            .arg(show_times_arg())
-                            .arg(table_format_options().help("Push task steps info format")),
-                        Command::new(TASKS_SUBCMD)
-                            .visible_aliases(TASKS_ALIASES)
-                            .about("List tasks for the specified CloudTruth push")
-                            .arg(integration_name_opt())
-                            .arg(push_name_arg())
-                            .arg(values_flag().help("Show push task info values"))
-                            .arg(show_times_arg())
-                            .arg(table_format_options().help("Push task info format")),
-                    ]),
-                Command::new(IMPORT_SUBCMD)
-                    .visible_aliases(IMPORT_ALIASES)
-                    .about("Manage CloudTruth imports")
-                    .subcommands(vec![
-                        Command::new(DELETE_SUBCMD)
-                            .visible_aliases(DELETE_ALIASES)
-                            .about("Delete a CloudTruth import")
-                            .arg(confirm_flag())
-                            .arg(integration_name_opt())
-                            .arg(pull_name_arg()),
-                        Command::new(GET_SUBCMD)
-                            .about("Gets all the information for the specified CloudTruth import")
-                            .arg(pull_name_arg())
-                            .arg(integration_name_opt()),
-                        Command::new(LIST_SUBCMD)
-                            .visible_aliases(LIST_ALIASES)
-                            .about("List CloudTruth imports")
-                            .arg(integration_name_opt())
-                            .arg(values_flag().help("Show import info values"))
-                            .arg(show_times_arg())
-                            .arg(table_format_options().help("Format for import info")),
-                        Command::new(SET_SUBCMD)
-                            .visible_aliases(SET_ALIASES)
-                            .about("Create/modify CloudTruth integration import")
-                            .arg(pull_name_arg())
-                            .arg(integration_name_opt().help("Integration name (required on create)"))
-                            .arg(rename_option().help("New import name"))
-                            .arg(description_option().help("Description for the import"))
-                            .arg(Arg::new("dry-run")
-                                .long("dry-run")
-                                .action(ArgAction::SetTrue)
-.help("Check that the import will work without doing it."))
-                            .arg(Arg::new("resource")
-                                .long("resource")
-                                .help(concat!(
-                                    "Resource string (required for create, [default: ",
-                                    "'/{{ environment} }/{{ project }}/{{ parameter }}'])"
-                                )))
-                            .arg(Arg::new("region")
-                                .long("region")
-                                .default_value("us-east-1")
-                                .value_parser(REGION_VALUES)
-                                .hide_possible_values(true) // list is too long, but want check
-                                .help("Region where import tasks run (create only)"))
-                            .arg(Arg::new("service")
-                                .long("service")
-                                .default_value("ssm")
-                                .value_parser(["ssm", "secretsmanager"])
-                                .help("Service for the import to use (create only)")),
-                        Command::new(SYNC_SUBCMD)
-                            .visible_aliases(SYNC_ALIASES)
-                            .about("Manually initiate action on existing import")
-                            .arg(pull_name_arg())
-                            .arg(integration_name_opt()),
-                        Command::new(TASK_STEPS_SUBCMD)
-                            .visible_aliases(TASK_STEPS_ALIASES)
-                            .about("List task steps for the specified CloudTruth import")
-                            .arg(integration_name_opt())
-                            .arg(pull_name_arg())
-                            .arg(values_flag().help("Show import task step info values"))
-                            .arg(show_times_arg())
-                            .arg(table_format_options().help("Import task step info format")),
-                        Command::new(TASKS_SUBCMD)
-                            .visible_aliases(TASKS_ALIASES)
-                            .about("List tasks for the specified CloudTruth import")
-                            .arg(pull_name_arg())
-                            .arg(integration_name_opt())
-                            .arg(values_flag().help("Show import task info values"))
-                            .arg(show_times_arg())
-                            .arg(table_format_options().help("Format for import task info")),
-
-                    ]),
-            ]))
-        .subcommand(Command::new("users")
-            .visible_aliases(["user", "us", "u"])
-            .about("Work with CloudTruth users")
-            .subcommands(vec![
-                Command::new("current")
-                    .visible_aliases(["cur", "c"])
-                    .about("Display information about current user"),
-                Command::new(DELETE_SUBCMD)
-                    .visible_aliases(DELETE_ALIASES)
-                    .about("Delete specified CloudTruth account")
-                    .arg(name_arg().help("Account name"))
-                    .arg(confirm_flag()),
-                Command::new(GET_SUBCMD)
-                    .about("Get detailed CloudTruth user information")
-                    .arg(name_arg().help("Account name")),
-                Command::new(LIST_SUBCMD)
-                    .visible_aliases(LIST_ALIASES)
-                    .about("List CloudTruth users")
-                    .arg(show_times_arg())
-                    .arg(values_flag().help("Display account information/values"))
-                    .arg(table_format_options().help("Format for account values data")),
-                Command::new(SET_SUBCMD)
-                    .visible_aliases(SET_ALIASES)
-                    .about("Create/update a CloudTruth service account")
-                    .arg(name_arg().help("Account name"))
-                    .arg(description_option().help("Account's description"))
-                    .arg(role_arg()
-                        .help("Account role [default: viewer (on create)]")),
-                Command::new("invitations")
-                    .visible_aliases(["invitation", "invite", "inv", "in", "i"])
-                    .about("Manage user invitations")
-                    .subcommands(vec![
-                        Command::new(DELETE_SUBCMD)
-                            .visible_aliases(DELETE_ALIASES)
-                            .about("Delete a user invitation")
-                            .arg(invitation_name_arg())
-                            .arg(confirm_flag()),
-                        Command::new(LIST_SUBCMD)
-                            .visible_aliases(LIST_ALIASES)
-                            .about("List user invitations")
-                            .arg(values_flag().help("Display invitation values"))
-                            .arg(table_format_options().help("Format for invitation values")),
-                        Command::new("resend")
-                            .visible_aliases(["re", "r"])
-                            .about("Resend the user invitation to the specified user")
-                            .arg(invitation_name_arg()),
-                        Command::new(SET_SUBCMD)
-                            .visible_aliases(SET_ALIASES)
-                            .about("Create/update a CloudTruth user invitation")
-                            .arg(invitation_name_arg())
-                            .arg(role_arg().help("Role for invited user [default: viewer (on create)]")),
-                    ])
-            ])
-        )
-        .subcommand(Command::new("groups")
-            .visible_aliases(["group", "grp", "gr", "g"])
-            .about("Manage CloudTruth user groups ")
-            .subcommands(vec![
-                Command::new(DELETE_SUBCMD)
-                    .visible_aliases(DELETE_ALIASES)
-                    .about("Delete specified CloudTruth user group")
-                    .arg(name_arg().help("Group name"))
-                    .arg(confirm_flag()),
-                Command::new(GET_SUBCMD)
-                    .about("Get detailed CloudTruth user group information")
-                    .arg(name_arg().help("Group name")),
-                Command::new(LIST_SUBCMD)
-                    .visible_aliases(LIST_ALIASES)
-                    .about("List CloudTruth user groups")
-                    .arg(show_times_arg())
-                    .arg(values_flag().help("Display group information/values"))
-                    .arg(table_format_options().help("Format for group values data")),
-                Command::new(SET_SUBCMD)
-                    .visible_aliases(SET_ALIASES)
-                    .about("Create/update a CloudTruth user group")
-                    .arg(name_arg().help("Group name"))
-                    .arg(description_option().help("Group description"))
-                    .arg(rename_option().help("Rename the group"))
-                    .arg(add_user_option())
-                    .arg(remove_user_option())
-            ])
-        )
-        .subcommand(Command::new("schema")
-            .about("View CloudTruth OpenAPI schema")
-            .subcommands([
-                Command::new("server")
-                    .visible_aliases(["serv", "s"])
-                    .arg(schema_format_arg())
-                    .disable_version_flag(true)
-                    .arg(schema_version_arg())
-                    .about("Show the schema in use by the server"),
-                Command::new("local")
-                    .visible_aliases(["loc", "l"])
-                    .arg(schema_format_arg())
-                    .disable_version_flag(true)
-                    .arg(schema_version_arg())
-                    .about("Show the schema used to compile the CLI"),
-                Command::new(DIFF_SUBCMD)
-                    .visible_aliases(DIFF_ALIASES)
-                    .arg(schema_format_arg())
-                    .disable_version_flag(true)
-                    .arg(schema_version_arg())
-                    .about("Compare the server and local schemas"),
-            ])
-        )
-        .subcommand(Command::new("versions")
-            .visible_aliases(["version", "vers", "ver", "ve", "v"])
-            .about("Manage CloudTruth CLI versions")
-            .subcommands([
-                Command::new(GET_SUBCMD)
-                    .arg(Arg::new("latest")
-                        .short('l')
-                        .long("latest")
-                        .action(ArgAction::SetTrue)
-.help("Get the latest CLI version from the server"))
-                    .about("Get the running CLI version"),
-                Command::new("check")
-                    .visible_aliases(["ch", "c"])
-                    .about("Check the CLI is running the latest version")
-                    .arg(Arg::new("quiet")
-                        .short('q')
-                        .long("quiet")
-                        .action(ArgAction::SetTrue)
-.help("Do not print version, just return error on outdated version.")),
-                Command::new("install")
-                    .visible_aliases(["inst", "in", "i"])
-                    .about("Update to the latest CLI version")
-                    .arg(Arg::new("force")
-                        .short('f')
-                        .long("force")
-                        .action(ArgAction::SetTrue)
-.help("Re-install even if already running the latest version"))
-                    .arg(Arg::new("quiet")
-                        .short('q')
-                        .long("quiet")
-                        .action(ArgAction::SetTrue)
-.help("Do not print version, just return error on outdated version."))
-            ])
-        )
-        .subcommand(Command::new("import")
-            .visible_aliases(["imp", "im"])
-            .about("Perform imports into the CloudTruth environment")
-            .subcommands([
-                Command::new("parameters")
-                    .visible_aliases(["parameter", "param", "par", "pa", "p"])
-                    .about("Import parameter values into a specified project and environment")
-                    .args([
-                        Arg::new("project")
-                            .required(true)
-                            .index(1)
-                            .help("Project name into which parameters are imported"),
-                        Arg::new("file")
-                            .required(true)
-                            .index(2)
-                            .help("File that contains the text to import"),
-                        Arg::new("environment")
-                            .short('e')
-                            .long("environment")
-                            .alias("env")
-                            .required(false)
-                            .help("Environment name into which parameters are imported"),
-                        Arg::new("preview")
-                            .long("preview")
-                            .action(ArgAction::SetTrue)
-.help("Simulate the import without saving any values"),
-                        Arg::new("no-inherit")
-                            .short('n')
-                            .long("no-inherit")
-                            .action(ArgAction::SetTrue)
-.help("Do NOT inherit duplicate parameter values"),
-                        Arg::new("ignore-param")
-                            .short('i')
-                            .long("ignore")
-                            .value_name("param-name")
-                            .num_args(1..)
-                            .action(ArgAction::Append)
-                            .help("Parameters from the file to ignore"),
-                        Arg::new("secret-param")
-                            .long("secret")
-                            .value_name("param-name")
-                            .num_args(1..)
-                            .action(ArgAction::Append)
-                            .help("Parameters from the file to treat as secrets"),
-                        secrets_display_flag().help("Display secret values"),
-                        table_format_options().help("Format for imported parameter"),
-                        show_times_arg().help("Show import values created times")
-                    ])
-            ])
-        )
-        .subcommand(Command::new("parameter-types")
-            .visible_aliases(["parameter-type", "param-types", "param-type", "types", "type", "ty"])
-            .about("Manage parameter types in the CloudTruth environment")
-            .subcommands([
-                Command::new(DELETE_SUBCMD)
-                    .visible_aliases(DELETE_ALIASES)
-                    .about("Delete specified CloudTruth parameter type")
-                    .args([
-                        name_arg().help("Parameter type name"),
-                        confirm_flag(),
-                    ]),
-                Command::new(LIST_SUBCMD)
-                    .visible_aliases(LIST_ALIASES)
-                    .about("List CloudTruth parameter types")
-                    .args([
-                        values_flag().help("Display parameter type information/values"),
-                        show_times_arg(),
-                        table_format_options().help("Display parameter type value info format"),
-                        Arg::new("rules")
-                            .long("rules")
-                            .action(ArgAction::SetTrue)
-.help("Display the parameter type rules."),
-                    ]),
-                Command::new(SET_SUBCMD)
-                    .visible_aliases(SET_ALIASES)
-                    .about("Set parameter type and rules")
-                    .args([
-                        name_arg().help("Parameter type name"),
-                        rename_option().help("New parameter type name"),
-                        parent_arg().help("Parameter type parent"),
-                        description_option().help("Parameter type description"),
-                        rule_max_arg(),
-                        rule_no_max_arg(),
-                        rule_min_arg(),
-                        rule_no_min_arg(),
-                        rule_max_len_arg(),
-                        rule_no_max_len_arg(),
-                        rule_min_len_arg(),
-                        rule_no_min_len_arg(),
-                        rule_regex_arg(),
-                        rule_no_regex_arg(),
-                    ]),
-                Command::new(TREE_SUBCMD)
-                        .visible_aliases(TREE_ALIASES)
-                        .about("Show a tree representation of the parameter types"),
-            ])
-        )
-        .subcommand(Command::new("generate")
-            .visible_aliases(["gen", "ge"])
-            .about("Generate items using CloudTruth service")
-            .subcommands([
-                Command::new("password")
-                    .visible_aliases(["passwd", "pass", "pw", "pa"])
-                    .about("Generate a password and print to console")
-                    .args([
-                        Arg::new("length")
-                            .long("length")
-                            .value_parser(value_parser!(i32))
-                            .default_value("15")
-                            .help("Number of characters"),
-                        Arg::new("hardware")
-                            .long("hardware")
-                            .action(ArgAction::SetTrue)
-.help("Require hardware-based entropy"),
-                        Arg::new("uppercase")
-                            .long("uppercase")
-                            .action(ArgAction::SetTrue)
-.help("Require uppercase character"),
-                        Arg::new("lowercase")
-                            .long("lowercase")
-                            .action(ArgAction::SetTrue)
-.help("Require lowercase character"),
-                        Arg::new("number")
-                            .long("number")
-                            .action(ArgAction::SetTrue)
-.help("Require numeric character"),
-                        Arg::new("symbol")
-                            .long("symbol")
-                            .action(ArgAction::SetTrue)
-.help("Require symbol character"),
-                        Arg::new("space")
-                            .long("space")
-                            .action(ArgAction::SetTrue)
-.help("Require space character"),
-                        Arg::new("no-hardware")
-                            .long("no-hardware")
-                            .action(ArgAction::SetTrue)
-.help("Do not require hardware-based entropy"),
-                        Arg::new("no-uppercase")
-                            .long("no-uppercase")
-                            .action(ArgAction::SetTrue)
-.help("Do not require uppercase characters"),
-                        Arg::new("no-lowercase")
-                            .long("no-lowercase")
-                            .action(ArgAction::SetTrue)
-.help("Do not require lowercase character"),
-                        Arg::new("no-number")
-                            .long("no-number")
-                            .action(ArgAction::SetTrue)
-.help("Do not require numeric character"),
-                        Arg::new("no-symbol")
-                            .long("no-symbol")
-                            .action(ArgAction::SetTrue)
-.help("Do not require symbol character"),
-                        Arg::new("no-space")
-                            .long("no-space")
-                            .action(ArgAction::SetTrue)
-.help("Do not require space character"),
-                    ])
-            ])
-        )
-        .subcommand(Command::new("backup")
-            .visible_aliases(["back", "ba"])
-            .about("Manage backups of CloudTruth data")
-            .subcommands([
-                Command::new("snapshot")
-                    .visible_aliases(["snap", "sn"])
-                    .about("Take a snapshot of project/environment/type data for external storage")
-                    .args([
-                        serialized_format_arg().help("Backup snapshot format"),
-                        confirm_flag(),
-                    ])
-            ])
-        )
+        .subcommand(audit_logs_command())
+        .subcommand(completions_command())
+        .subcommand(configuration_command())
+        .subcommand(environments_command())
+        .subcommand(login_command())
+        .subcommand(logout_command())
+        .subcommand(integrations_command())
+        .subcommand(parameters_command())
+        .subcommand(templates_command())
+        .subcommand(run_command())
+        .subcommand(projects_command())
+        .subcommand(actions_command())
+        .subcommand(users_command())
+        .subcommand(groups_command())
+        .subcommand(schema_command())
+        .subcommand(versions_command())
+        .subcommand(import_command())
+        .subcommand(parameter_types_command())
+        .subcommand(generate_command())
+        .subcommand(backup_command())
 }
 
 /// Writes the completions script for a shell.
