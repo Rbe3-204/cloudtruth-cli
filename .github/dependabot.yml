@@ -1,0 +1,31 @@
+---
+version: 2
+
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    # wait a week before proposing a new release (security updates are not delayed)
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      # one PR for all security fixes
+      cargo-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      # one PR for all minor and patch updates; each major update gets its own PR
+      cargo-minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
