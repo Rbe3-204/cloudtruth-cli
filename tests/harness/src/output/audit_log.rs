@@ -1,5 +1,5 @@
-use chrono::{DateTime, Utc};
 use core::{fmt::Debug, str::FromStr};
+use jiff::Timestamp;
 use serde::Deserialize;
 
 /* Root object of `audit-logs ls` command */
@@ -70,7 +70,7 @@ pub struct AuditLogEntry {
     pub action: String,
     #[serde(rename = "Object Name")]
     pub object_name: String,
-    pub time: DateTime<Utc>,
+    pub time: Timestamp,
     #[serde(rename = "Type")]
     pub object_type: String,
     pub user: String,
@@ -94,7 +94,7 @@ impl ParseAuditLogEntriesExt for assert_cmd::assert::Assert {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AuditLogSummary {
-    earliest_record: DateTime<Utc>,
+    earliest_record: Timestamp,
     record_count: usize,
     maximum_records: usize,
     maximum_days: usize,
@@ -125,7 +125,7 @@ impl AuditLogSummary {
             .unwrap_or_else(|_| panic!("Could not parse \"{label}\" in audit summary"))
     }
 
-    pub fn earliest_record(&self) -> &DateTime<Utc> {
+    pub fn earliest_record(&self) -> &Timestamp {
         &self.earliest_record
     }
 

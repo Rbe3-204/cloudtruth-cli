@@ -345,8 +345,8 @@ mod tests {
     use crate::profiles::ProfileDetails;
     use crate::{Action, Frequency, Updates};
     use assert_matches::assert_matches;
-    use chrono::NaiveDate;
     use indoc::indoc;
+    use jiff::civil::Date;
 
     #[test]
     fn default_config_file() {
@@ -1113,7 +1113,7 @@ mod tests {
         let updates = Updates {
             check: true,
             action: Some(Action::Error),
-            last_checked: NaiveDate::from_ymd_opt(2021, 1, 20),
+            last_checked: Some(Date::constant(2021, 1, 20)),
             frequency: Some(Frequency::Monthly),
         };
 

@@ -1,6 +1,8 @@
-use chrono::{DateTime, NaiveDate, NaiveDateTime, NaiveTime, TimeZone, Utc};
 use color_eyre::eyre::Result;
 use color_eyre::Report;
+use jiff::civil::{Date, DateTime, Time};
+use jiff::fmt::rfc2822::DateTimeParser;
+use jiff::{tz::Offset, Timestamp};
 use std::collections::HashMap;
 use std::error;
 use std::fmt;
@@ -156,8 +158,12 @@ pub fn get_api_access_url(api_url: &str) -> Result<String> {
 
 /// Quick pass at providing a current-time in an acceptable time format for the server.
 pub fn current_time() -> String {
-    let now = Utc::now();
-    now.format(ISO8601).to_string()
+    Timestamp::now().strftime(ISO8601).to_string()
+}
+
+/// The current date in UTC
+pub fn today() -> Date {
+    Offset::UTC.to_datetime(Timestamp::now()).date()
 }
 
 /// Parse a list of key=value pairs separated by commas (example: foo=bar,bar=qux) into a HashMap
@@ -176,32 +182,25 @@ pub fn parse_key_value_pairs(input: &str) -> Option<HashMap<String, String>> {
 ///
 /// If this is not a recognized date-time format, it will return `None`.
 pub fn parse_datetime(input: Option<&str>) -> Option<String> {
-    if let Some(orig) = input {
-        if let Ok(rfc2822) = DateTime::parse_from_rfc2822(orig) {
-            Some(rfc2822.with_timezone(&Utc).format(ISO8601).to_string())
-        } else if let Ok(rfc3339) = DateTime::parse_from_rfc3339(orig) {
-            Some(rfc3339.with_timezone(&Utc).format(ISO8601).to_string())
-        } else if let Ok(datetime) = NaiveDateTime::parse_from_str(orig, "%Y-%m-%dT%H:%M:%S%.fZ") {
-            Some(datetime.format(ISO8601).to_string())
-        } else if let Ok(datetime) = NaiveDateTime::parse_from_str(orig, "%Y-%m-%dT%H:%M:%S%.f") {
-            Some(Utc.from_utc_datetime(&datetime).format(ISO8601).to_string())
-        } else if let Ok(time_only) = NaiveTime::parse_from_str(orig, "%H:%M:%S%.f") {
-            let dt = Utc.from_utc_datetime(&Utc::now().date_naive().and_time(time_only));
-            Some(dt.format(ISO8601).to_string())
-        } else if let Ok(full_date) = NaiveDate::parse_from_str(orig, "%Y-%m-%d") {
-            let dt = Utc.from_utc_datetime(&full_date.and_time(default()));
-            Some(dt.format(ISO8601).to_string())
-        } else if let Ok(us_date) = NaiveDate::parse_from_str(orig, "%m-%d-%Y") {
-            let dt = Utc.from_utc_datetime(&us_date.and_time(default()));
-            Some(dt.format(ISO8601).to_string())
-        } else if let Ok(us_date) = NaiveDate::parse_from_str(orig, "%m/%d/%Y") {
-            let dt = Utc.from_utc_datetime(&us_date.and_time(default()));
-            Some(dt.format(ISO8601).to_string())
-        } else {
-            None
-        }
+    let input = input?;
+    let timestamp = |t: Timestamp| t.strftime(ISO8601).to_string();
+    let utc = |d: DateTime| d.strftime(ISO8601).to_string();
+
+    if let Ok(rfc2822) = DateTimeParser::new().parse_timestamp(input) {
+        Some(timestamp(rfc2822))
+    } else if let Ok(rfc3339) = Timestamp::strptime("%Y-%m-%dT%H:%M:%S%.f%:z", input) {
+        Some(timestamp(rfc3339))
+    } else if let Ok(datetime) = DateTime::strptime("%Y-%m-%dT%H:%M:%S%.fZ", input) {
+        Some(utc(datetime))
+    } else if let Ok(datetime) = DateTime::strptime("%Y-%m-%dT%H:%M:%S%.f", input) {
+        Some(utc(datetime))
+    } else if let Ok(time_only) = Time::strptime("%H:%M:%S%.f", input) {
+        Some(utc(today().to_datetime(time_only)))
     } else {
-        None
+        ["%Y-%m-%d", "%m-%d-%Y", "%m/%d/%Y"]
+            .iter()
+            .find_map(|format| Date::strptime(format, input).ok())
+            .map(|date| utc(date.to_datetime(Time::midnight())))
     }
 }
 
@@ -228,21 +227,22 @@ pub fn default<T: Default>() -> T {
 #[cfg(test)]
 mod test {
     use super::*;
+    use jiff::fmt::rfc2822::DateTimePrinter;
 
     #[test]
     fn timedate_and_tag_parsing() {
         // full RFC2822144
-        let now = Utc::now();
-        let input = now.to_rfc2822();
+        let now = Timestamp::now();
+        let input = DateTimePrinter::new().timestamp_to_string(&now).unwrap();
         let output = parse_datetime(Some(&input)).unwrap();
-        assert_eq!(now.format("%FT%T.000000Z").to_string(), output); // no fractional seconds
+        assert_eq!(now.strftime("%FT%T.000000Z").to_string(), output); // no fractional seconds
         assert_eq!(parse_tag(Some(&input)), None);
 
         // full RFC23339
-        let now = Utc::now();
-        let input = now.to_rfc3339();
+        let now = Timestamp::now();
+        let input = now.display_with_offset(Offset::UTC).to_string();
         let output = parse_datetime(Some(&input)).unwrap();
-        assert_eq!(now.format(ISO8601).to_string(), output);
+        assert_eq!(now.strftime(ISO8601).to_string(), output);
         assert_eq!(parse_tag(Some(&input)), None);
 
         // ISO8601 with Z offset
@@ -281,6 +281,17 @@ mod test {
         let output = parse_datetime(input).unwrap();
         assert!(output.contains("2020-02-02"));
         assert_eq!(parse_tag(input), None);
+
+        // last supported date, used for "no end date"
+        let input = Some("9999-12-31");
+        let expected = Some("9999-12-31T00:00:00.000000Z".into());
+        assert_eq!(parse_datetime(input), expected);
+
+        // looks like a date, but is a valid tag name
+        for input in ["20210727", "2021-07", "20210727T183423Z"] {
+            assert_eq!(parse_datetime(Some(input)), None);
+            assert_eq!(parse_tag(Some(input)), Some(input.to_string()));
+        }
 
         // US date with slashes
         let input = Some("01/19/2021");

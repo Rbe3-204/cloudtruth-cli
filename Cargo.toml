@@ -47,7 +47,6 @@ clap = "2.33.3"
 cloudtruth-config = { path = "crates/cloudtruth-config", version = "1.2.7" }
 
 [dependencies]
-chrono = "0.4.23"
 clap = "2.33.3"
 cloudtruth-config = { path = "crates/cloudtruth-config", version = "1.2.7" }
 cloudtruth-installer = { path = "crates/cloudtruth-installer", version = "1.2.7" }
@@ -73,6 +72,7 @@ urlencoding = "2.1.0"
 version-compare = "0.1.0"
 webbrowser = "0.8.3"
 is-terminal = "0.4.9"
+jiff = { version = "1.1", default-features = false, features = ["std"] }
 
 [dev-dependencies]
 cloudtruth-test-harness = { path = "./tests/harness" }

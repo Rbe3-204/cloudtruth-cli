@@ -136,7 +136,7 @@ fn test_audit_logs() {
     let summary = AuditLogSummary::parse(&summary.stdout);
     let entries = cloudtruth!(
         "audit ls -f json -m 1 --before {timestamp}",
-        timestamp = summary.earliest_record().to_rfc3339()
+        timestamp = summary.earliest_record()
     )
     .envs(&env_map)
     .assert()
@@ -153,14 +153,11 @@ fn test_audit_logs() {
         .success()
         .parse_audit_log_json();
     let after = entries.last().unwrap().time;
-    let entries = cloudtruth!(
-        "audit ls -f json -m 1 --after {ts}",
-        ts = after.to_rfc3339()
-    )
-    .envs(&env_map)
-    .assert()
-    .success()
-    .parse_audit_log_json();
+    let entries = cloudtruth!("audit ls -f json -m 1 --after {ts}", ts = after)
+        .envs(&env_map)
+        .assert()
+        .success()
+        .parse_audit_log_json();
     assert!(entries.len() < summary.record_count());
     let older = entries.iter().filter(|e| e.time < after);
     assert_eq!(older.count(), 0);

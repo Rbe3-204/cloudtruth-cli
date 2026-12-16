@@ -1,6 +1,5 @@
 use std::borrow::Cow;
 
-use chrono::{DateTime, Utc};
 use cloudtruth_config::{CT_ENVIRONMENT, CT_PROJECT};
 use cloudtruth_test_harness::{
     output::parameter::{
@@ -2422,10 +2421,10 @@ fn test_parameters_diff() {
     let [created_at2, modified_at2, ..] = fields2.as_slice() else {
         panic!("Invalid timestamp fields in diff")
     };
-    assert!(created_at1.parse::<DateTime<Utc>>().is_ok());
-    assert!(modified_at1.parse::<DateTime<Utc>>().is_ok());
-    assert!(created_at2.parse::<DateTime<Utc>>().is_ok());
-    assert!(modified_at2.parse::<DateTime<Utc>>().is_ok());
+    assert!(created_at1.parse::<jiff::Timestamp>().is_ok());
+    assert!(modified_at1.parse::<jiff::Timestamp>().is_ok());
+    assert!(created_at2.parse::<jiff::Timestamp>().is_ok());
+    assert!(modified_at2.parse::<jiff::Timestamp>().is_ok());
     let entry2 = &json[1];
     let fields1 = entry2.split_fields(env1.name()).collect::<Vec<Cow<str>>>();
     let [created_at1, modified_at1, ..] = fields1.as_slice() else {
@@ -2435,10 +2434,10 @@ fn test_parameters_diff() {
     let [created_at2, modified_at2, ..] = fields2.as_slice() else {
         panic!("Invalid timestamp fields in diff")
     };
-    assert!(created_at1.parse::<DateTime<Utc>>().is_ok());
-    assert!(modified_at1.parse::<DateTime<Utc>>().is_ok());
-    assert!(created_at2.parse::<DateTime<Utc>>().is_ok());
-    assert!(modified_at2.parse::<DateTime<Utc>>().is_ok());
+    assert!(created_at1.parse::<jiff::Timestamp>().is_ok());
+    assert!(modified_at1.parse::<jiff::Timestamp>().is_ok());
+    assert!(created_at2.parse::<jiff::Timestamp>().is_ok());
+    assert!(modified_at2.parse::<jiff::Timestamp>().is_ok());
     cloudtruth!("param diff -e {env1} -e {env2} --property fqn")
         .envs(&envs)
         .assert()

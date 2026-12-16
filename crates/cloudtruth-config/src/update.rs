@@ -1,5 +1,5 @@
-use crate::config_date::naive_date_serde;
-use chrono::{Duration, NaiveDate};
+use crate::config_date::date_serde;
+use jiff::{civil::Date, ToSpan};
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, Debug, Copy, Clone, PartialOrd, PartialEq, Eq, Default)]
@@ -24,8 +24,8 @@ pub struct Updates {
     pub check: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub action: Option<Action>,
-    #[serde(skip_serializing_if = "Option::is_none", with = "naive_date_serde")]
-    pub last_checked: Option<NaiveDate>,
+    #[serde(skip_serializing_if = "Option::is_none", with = "date_serde")]
+    pub last_checked: Option<Date>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub frequency: Option<Frequency>,
 }
@@ -52,17 +52,13 @@ impl Default for Updates {
 }
 
 impl Updates {
-    pub fn next_update(&self) -> Option<NaiveDate> {
+    pub fn next_update(&self) -> Option<Date> {
         if !self.check {
             return None;
         }
-        let last = self
-            .last_checked
-            .or_else(|| NaiveDate::from_ymd_opt(2021, 6, 1))
-            .unwrap();
+        let last = self.last_checked.unwrap_or(Date::constant(2021, 6, 1));
         let freq = self.frequency.unwrap_or_default();
-        let delta = Duration::days(freq.days());
-        last.checked_add_signed(delta)
+        last.checked_add(freq.days().days()).ok()
     }
 }
 
@@ -105,27 +101,15 @@ mod tests {
         let mut update = Updates::default();
 
         // bogus default that always triggers an update
-        assert_eq!(
-            update.next_update().unwrap(),
-            NaiveDate::from_ymd_opt(2021, 6, 8).unwrap()
-        );
+        assert_eq!(update.next_update().unwrap(), Date::constant(2021, 6, 8));
 
         // change frequency and see differences
         update.frequency = Some(Frequency::Daily);
-        assert_eq!(
-            update.next_update().unwrap(),
-            NaiveDate::from_ymd_opt(2021, 6, 2).unwrap()
-        );
+        assert_eq!(update.next_update().unwrap(), Date::constant(2021, 6, 2));
         update.frequency = Some(Frequency::Weekly);
-        assert_eq!(
-            update.next_update().unwrap(),
-            NaiveDate::from_ymd_opt(2021, 6, 8).unwrap()
-        );
+        assert_eq!(update.next_update().unwrap(), Date::constant(2021, 6, 8));
         update.frequency = Some(Frequency::Monthly);
-        assert_eq!(
-            update.next_update().unwrap(),
-            NaiveDate::from_ymd_opt(2021, 7, 1).unwrap()
-        );
+        assert_eq!(update.next_update().unwrap(), Date::constant(2021, 7, 1));
 
         // with checking disabled, a None is returned
         update.check = false;
@@ -133,22 +117,13 @@ mod tests {
         update.check = true;
 
         // different date with 31 days in the month (even in the future!)
-        update.last_checked = NaiveDate::from_ymd_opt(2050, 3, 1);
+        update.last_checked = Some(Date::constant(2050, 3, 1));
         update.frequency = Some(Frequency::Daily);
-        assert_eq!(
-            update.next_update().unwrap(),
-            NaiveDate::from_ymd_opt(2050, 3, 2).unwrap()
-        );
+        assert_eq!(update.next_update().unwrap(), Date::constant(2050, 3, 2));
         update.frequency = Some(Frequency::Weekly);
-        assert_eq!(
-            update.next_update().unwrap(),
-            NaiveDate::from_ymd_opt(2050, 3, 8).unwrap()
-        );
+        assert_eq!(update.next_update().unwrap(), Date::constant(2050, 3, 8));
         update.frequency = Some(Frequency::Monthly);
-        assert_eq!(
-            update.next_update().unwrap(),
-            NaiveDate::from_ymd_opt(2050, 3, 31).unwrap()
-        );
+        assert_eq!(update.next_update().unwrap(), Date::constant(2050, 3, 31));
     }
 
     #[test]
@@ -190,10 +165,7 @@ mod tests {
         assert!(update.check);
         assert_eq!(update.action.unwrap(), Action::Update);
         assert_eq!(update.frequency.unwrap(), Frequency::Daily);
-        assert_eq!(
-            update.last_checked.unwrap(),
-            NaiveDate::from_ymd_opt(2021, 1, 1).unwrap()
-        );
+        assert_eq!(update.last_checked.unwrap(), Date::constant(2021, 1, 1));
 
         let content = indoc!(
             r#"
@@ -208,10 +180,7 @@ mod tests {
         assert!(update.check);
         assert_eq!(update.action.unwrap(), Action::Warn);
         assert_eq!(update.frequency.unwrap(), Frequency::Weekly);
-        assert_eq!(
-            update.last_checked.unwrap(),
-            NaiveDate::from_ymd_opt(2050, 12, 31).unwrap()
-        );
+        assert_eq!(update.last_checked.unwrap(), Date::constant(2050, 12, 31));
     }
 
     #[test]
@@ -222,7 +191,7 @@ mod tests {
         last_checked: DATE
         "#
         );
-        let expected = NaiveDate::from_ymd_opt(2021, 4, 1).unwrap();
+        let expected = Date::constant(2021, 4, 1);
         for date in &["2021-04-01", "2021-4-1", "4-1-2021", "4/1/2021"] {
             let update: Updates = serde_yaml::from_str(&content.replace("DATE", date)).unwrap();
             assert_eq!(update.last_checked.unwrap(), expected);
