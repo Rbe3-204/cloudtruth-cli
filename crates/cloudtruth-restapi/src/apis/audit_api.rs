@@ -130,15 +130,11 @@ pub fn audit_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -150,7 +146,7 @@ pub fn audit_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<AuditListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -209,15 +205,11 @@ pub fn audit_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -229,7 +221,7 @@ pub fn audit_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<AuditRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -286,15 +278,11 @@ pub fn audit_summary_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -306,7 +294,7 @@ pub fn audit_summary_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<AuditSummaryRetrieveError> =
             serde_json::from_str(&local_var_content).ok();

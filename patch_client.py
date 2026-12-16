@@ -23,10 +23,11 @@ API_KEY_TEXT = """\
 REST_DEBUG_PROFILING = """\
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(\"URL {} {} elapsed: {:?}\", method, &local_var_resp.url(), duration);
+        println!(\"URL {} {} elapsed: {:?}\", method, &local_var_url, duration);
     }
 """
 REST_DEBUG_ERRORS = """\
@@ -59,6 +60,19 @@ pub fn handle_serde_error<T>(err: serde_json::Error, method: &Method, url: &Url,
         }
     }
     Error::Serde(err)
+}
+"""
+ERROR_WITH_CAUSES_FUNC = """\
+
+/// The message from reqwest leaves out what went wrong, so this adds each underlying error to it.
+fn error_with_causes(err: &dyn error::Error) -> String {
+    let mut message = err.to_string();
+    let mut source = err.source();
+    while let Some(cause) = source {
+        message.push_str(&format!(": {}", cause));
+        source = cause.source();
+    }
+    message
 }
 """
 FUNCTION_MACRO = """\
@@ -235,7 +249,7 @@ def add_debug_profiling(srcdir: str, verbose: bool) -> None:
     new_use = "use std::time::Instant;"
     old_use = "use reqwest;"
     execute = "    let mut local_var_resp = local_var_client.execute(local_var_req)?;"
-    assert execute in REST_DEBUG_PROFILING, "Adding REST debug profiling must include execute()"
+    assert "local_var_client.execute(" in REST_DEBUG_PROFILING, "Adding REST debug profiling must include execute()"
     for filename in filelist:
         orig = file_read_content(filename)
         temp = orig
@@ -371,6 +385,39 @@ def add_func_macro_to_mod(srcdir: str, verbose: bool) -> None:
     file_write_content(filename, orig + FUNCTION_MACRO)
 
 
+def add_error_causes_to_mod(srcdir: str, verbose: bool) -> None:
+    """
+    Includes the underlying causes when displaying a reqwest error.
+
+    Otherwise, the user only sees "error sending request" without the reason (e.g. connection refused, time out).
+    """
+    filename = f"{srcdir}/apis/mod.rs"
+    orig_display = 'Error::Reqwest(e) => ("reqwest", e.to_string()),'
+    updated_display = 'Error::Reqwest(e) => ("reqwest", error_with_causes(e)),'
+
+    orig = file_read_content(filename)
+    if updated_display in orig:
+        return
+
+    assert orig_display in orig, "Did not find how reqwest errors are displayed"
+    if verbose:
+        print(f"Updating {filename} with causes of reqwest errors")
+    file_write_content(filename, orig.replace(orig_display, updated_display) + ERROR_WITH_CAUSES_FUNC)
+
+
+def use_blocking_client(srcdir: str, verbose: bool) -> None:
+    """
+    The generator targets reqwest 0.9. Since then, the synchronous client has moved to `reqwest::blocking`.
+    """
+    filename = f"{srcdir}/apis/configuration.rs"
+    orig = file_read_content(filename)
+    updated = orig.replace("reqwest::Client", "reqwest::blocking::Client")
+    if updated != orig:
+        if verbose:
+            print(f"Updating {filename} to use the blocking client")
+        file_write_content(filename, updated)
+
+
 def serdes_error_handling_calls(srcdir: str, verbose: bool) -> None:
     """
     This improves the information we receive on a serdes parsing error.
@@ -383,7 +430,7 @@ def serdes_error_handling_calls(srcdir: str, verbose: bool) -> None:
     updated_use = orig_use.replace("ResponseContent;", "{handle_serde_error, ResponseContent};")
     orig_serde_err = "serde_json::from_str(&local_var_content).map_err(Error::from)"
     updated_serde_err = orig_serde_err.replace(
-        "Error::from", "|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content)"
+        "Error::from", "|e| handle_serde_error(e, &method, &local_var_url, &local_var_content)"
     )
 
     for filename in filelist:
@@ -494,19 +541,19 @@ def default_enums(srcdir: str, verbose: bool) -> None:
         file_write_content(filename, updated)
 
 
-def patch_client_reqwest_ssl(client_dir: str, verbose: bool) -> None:
+def patch_client_reqwest_version(client_dir: str, verbose: bool) -> None:
     """
-    Changes reqwest dependency to use the vendored SSL feature
+    Changes reqwest dependency to the version and features used by the CLI
     """
     cargoToml = f"{client_dir}/Cargo.toml"
     orig = file_read_content(cargoToml)
     updated = orig.replace(
         'reqwest = "~0.9"',
-        'reqwest = { version = "~0.9", default-features = false, features = ["default-tls-vendored"] }',
+        'reqwest = { version = "0.13", default-features = false, features = ["blocking", "charset", "cookies", "gzip", "json", "query", "rustls"] }',
     )
     file_write_content(cargoToml, updated)
     if verbose:
-        print("Updating reqwest dependency to use vendored SSL")
+        print("Updating reqwest dependency")
 
 
 if __name__ == "__main__":
@@ -525,8 +572,10 @@ if __name__ == "__main__":
     schema_returns_string(srcdir, verbose)
     add_serde_error_handling_to_mod(srcdir, verbose)
     add_func_macro_to_mod(srcdir, verbose)
+    add_error_causes_to_mod(srcdir, verbose)
+    use_blocking_client(srcdir, verbose)
     serdes_error_handling_calls(srcdir, verbose)
     object_type_string(srcdir, verbose)
     optional_enums(srcdir, verbose)
     default_enums(srcdir, verbose)
-    patch_client_reqwest_ssl(client_dir, verbose)
+    patch_client_reqwest_version(client_dir, verbose)

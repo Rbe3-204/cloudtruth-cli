@@ -567,15 +567,11 @@ pub fn integrations_aws_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -587,7 +583,7 @@ pub fn integrations_aws_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -650,15 +646,11 @@ pub fn integrations_aws_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -750,15 +742,11 @@ pub fn integrations_aws_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -770,7 +758,7 @@ pub fn integrations_aws_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -830,15 +818,11 @@ pub fn integrations_aws_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -850,7 +834,7 @@ pub fn integrations_aws_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -910,15 +894,11 @@ pub fn integrations_aws_pulls_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -930,7 +910,7 @@ pub fn integrations_aws_pulls_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -990,15 +970,11 @@ pub fn integrations_aws_pulls_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1097,15 +1073,11 @@ pub fn integrations_aws_pulls_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1117,7 +1089,7 @@ pub fn integrations_aws_pulls_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1179,15 +1151,11 @@ pub fn integrations_aws_pulls_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1199,7 +1167,7 @@ pub fn integrations_aws_pulls_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1259,15 +1227,11 @@ pub fn integrations_aws_pulls_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1279,7 +1243,7 @@ pub fn integrations_aws_pulls_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1342,15 +1306,11 @@ pub fn integrations_aws_pulls_sync_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1456,15 +1416,11 @@ pub fn integrations_aws_pulls_tasks_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1476,7 +1432,7 @@ pub fn integrations_aws_pulls_tasks_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsTasksListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1538,15 +1494,11 @@ pub fn integrations_aws_pulls_tasks_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1558,7 +1510,7 @@ pub fn integrations_aws_pulls_tasks_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsTasksRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1681,15 +1633,11 @@ pub fn integrations_aws_pulls_tasks_steps_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1701,7 +1649,7 @@ pub fn integrations_aws_pulls_tasks_steps_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsTasksStepsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1758,15 +1706,11 @@ pub fn integrations_aws_pulls_tasks_steps_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1778,7 +1722,7 @@ pub fn integrations_aws_pulls_tasks_steps_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsTasksStepsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1840,15 +1784,11 @@ pub fn integrations_aws_pulls_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1860,7 +1800,7 @@ pub fn integrations_aws_pulls_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1920,15 +1860,11 @@ pub fn integrations_aws_pushes_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1940,7 +1876,7 @@ pub fn integrations_aws_pushes_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2000,15 +1936,11 @@ pub fn integrations_aws_pushes_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2121,15 +2053,11 @@ pub fn integrations_aws_pushes_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2141,7 +2069,7 @@ pub fn integrations_aws_pushes_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2203,15 +2131,11 @@ pub fn integrations_aws_pushes_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2223,7 +2147,7 @@ pub fn integrations_aws_pushes_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2283,15 +2207,11 @@ pub fn integrations_aws_pushes_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2303,7 +2223,7 @@ pub fn integrations_aws_pushes_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2366,15 +2286,11 @@ pub fn integrations_aws_pushes_sync_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2480,15 +2396,11 @@ pub fn integrations_aws_pushes_tasks_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2500,7 +2412,7 @@ pub fn integrations_aws_pushes_tasks_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesTasksListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2562,15 +2474,11 @@ pub fn integrations_aws_pushes_tasks_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2582,7 +2490,7 @@ pub fn integrations_aws_pushes_tasks_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesTasksRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2705,15 +2613,11 @@ pub fn integrations_aws_pushes_tasks_steps_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2725,7 +2629,7 @@ pub fn integrations_aws_pushes_tasks_steps_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesTasksStepsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2782,15 +2686,11 @@ pub fn integrations_aws_pushes_tasks_steps_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2802,7 +2702,7 @@ pub fn integrations_aws_pushes_tasks_steps_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesTasksStepsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2864,15 +2764,11 @@ pub fn integrations_aws_pushes_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2884,7 +2780,7 @@ pub fn integrations_aws_pushes_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2947,15 +2843,11 @@ pub fn integrations_aws_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2967,7 +2859,7 @@ pub fn integrations_aws_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3028,15 +2920,11 @@ pub fn integrations_aws_scan_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3048,7 +2936,7 @@ pub fn integrations_aws_scan_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsScanCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3108,15 +2996,11 @@ pub fn integrations_aws_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3128,7 +3012,7 @@ pub fn integrations_aws_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAwsUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3187,15 +3071,11 @@ pub fn integrations_azure_key_vault_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3207,7 +3087,7 @@ pub fn integrations_azure_key_vault_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3270,15 +3150,11 @@ pub fn integrations_azure_key_vault_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3373,15 +3249,11 @@ pub fn integrations_azure_key_vault_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3393,7 +3265,7 @@ pub fn integrations_azure_key_vault_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3456,15 +3328,11 @@ pub fn integrations_azure_key_vault_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3476,7 +3344,7 @@ pub fn integrations_azure_key_vault_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3536,15 +3404,11 @@ pub fn integrations_azure_key_vault_pulls_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3556,7 +3420,7 @@ pub fn integrations_azure_key_vault_pulls_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3616,15 +3480,11 @@ pub fn integrations_azure_key_vault_pulls_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3726,15 +3586,11 @@ pub fn integrations_azure_key_vault_pulls_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3746,7 +3602,7 @@ pub fn integrations_azure_key_vault_pulls_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3809,15 +3665,11 @@ pub fn integrations_azure_key_vault_pulls_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3829,7 +3681,7 @@ pub fn integrations_azure_key_vault_pulls_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3889,15 +3741,11 @@ pub fn integrations_azure_key_vault_pulls_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3909,7 +3757,7 @@ pub fn integrations_azure_key_vault_pulls_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3974,15 +3822,11 @@ pub fn integrations_azure_key_vault_pulls_sync_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -4091,15 +3935,11 @@ pub fn integrations_azure_key_vault_pulls_tasks_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -4111,7 +3951,7 @@ pub fn integrations_azure_key_vault_pulls_tasks_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsTasksListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4176,15 +4016,11 @@ pub fn integrations_azure_key_vault_pulls_tasks_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -4196,7 +4032,7 @@ pub fn integrations_azure_key_vault_pulls_tasks_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsTasksRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4319,15 +4155,11 @@ pub fn integrations_azure_key_vault_pulls_tasks_steps_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -4339,7 +4171,7 @@ pub fn integrations_azure_key_vault_pulls_tasks_steps_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsTasksStepsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4399,15 +4231,11 @@ pub fn integrations_azure_key_vault_pulls_tasks_steps_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -4419,7 +4247,7 @@ pub fn integrations_azure_key_vault_pulls_tasks_steps_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsTasksStepsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4481,15 +4309,11 @@ pub fn integrations_azure_key_vault_pulls_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -4501,7 +4325,7 @@ pub fn integrations_azure_key_vault_pulls_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4561,15 +4385,11 @@ pub fn integrations_azure_key_vault_pushes_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -4581,7 +4401,7 @@ pub fn integrations_azure_key_vault_pushes_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4641,15 +4461,11 @@ pub fn integrations_azure_key_vault_pushes_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -4765,15 +4581,11 @@ pub fn integrations_azure_key_vault_pushes_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -4785,7 +4597,7 @@ pub fn integrations_azure_key_vault_pushes_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4850,15 +4662,11 @@ pub fn integrations_azure_key_vault_pushes_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -4870,7 +4678,7 @@ pub fn integrations_azure_key_vault_pushes_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4930,15 +4738,11 @@ pub fn integrations_azure_key_vault_pushes_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -4950,7 +4754,7 @@ pub fn integrations_azure_key_vault_pushes_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5013,15 +4817,11 @@ pub fn integrations_azure_key_vault_pushes_sync_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -5130,15 +4930,11 @@ pub fn integrations_azure_key_vault_pushes_tasks_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -5150,7 +4946,7 @@ pub fn integrations_azure_key_vault_pushes_tasks_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesTasksListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5209,15 +5005,11 @@ pub fn integrations_azure_key_vault_pushes_tasks_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -5229,7 +5021,7 @@ pub fn integrations_azure_key_vault_pushes_tasks_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesTasksRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5352,15 +5144,11 @@ pub fn integrations_azure_key_vault_pushes_tasks_steps_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -5372,7 +5160,7 @@ pub fn integrations_azure_key_vault_pushes_tasks_steps_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesTasksStepsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5432,15 +5220,11 @@ pub fn integrations_azure_key_vault_pushes_tasks_steps_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -5452,7 +5236,7 @@ pub fn integrations_azure_key_vault_pushes_tasks_steps_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesTasksStepsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5515,15 +5299,11 @@ pub fn integrations_azure_key_vault_pushes_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -5535,7 +5315,7 @@ pub fn integrations_azure_key_vault_pushes_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5599,15 +5379,11 @@ pub fn integrations_azure_key_vault_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -5619,7 +5395,7 @@ pub fn integrations_azure_key_vault_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5680,15 +5456,11 @@ pub fn integrations_azure_key_vault_scan_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -5700,7 +5472,7 @@ pub fn integrations_azure_key_vault_scan_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultScanCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5760,15 +5532,11 @@ pub fn integrations_azure_key_vault_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -5780,7 +5548,7 @@ pub fn integrations_azure_key_vault_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5866,15 +5634,11 @@ pub fn integrations_explore_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -5886,7 +5650,7 @@ pub fn integrations_explore_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsExploreListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5945,15 +5709,11 @@ pub fn integrations_github_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -5965,7 +5725,7 @@ pub fn integrations_github_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsGithubCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6028,15 +5788,11 @@ pub fn integrations_github_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -6123,15 +5879,11 @@ pub fn integrations_github_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -6143,7 +5895,7 @@ pub fn integrations_github_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsGithubListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6231,15 +5983,11 @@ pub fn integrations_github_pulls_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -6251,7 +5999,7 @@ pub fn integrations_github_pulls_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6313,15 +6061,11 @@ pub fn integrations_github_pulls_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -6333,7 +6077,7 @@ pub fn integrations_github_pulls_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6393,15 +6137,11 @@ pub fn integrations_github_pulls_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -6413,7 +6153,7 @@ pub fn integrations_github_pulls_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6476,15 +6216,11 @@ pub fn integrations_github_pulls_sync_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -6591,15 +6327,11 @@ pub fn integrations_github_pulls_tasks_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -6611,7 +6343,7 @@ pub fn integrations_github_pulls_tasks_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsTasksListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6673,15 +6405,11 @@ pub fn integrations_github_pulls_tasks_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -6693,7 +6421,7 @@ pub fn integrations_github_pulls_tasks_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsTasksRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6816,15 +6544,11 @@ pub fn integrations_github_pulls_tasks_steps_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -6836,7 +6560,7 @@ pub fn integrations_github_pulls_tasks_steps_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsTasksStepsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6894,15 +6618,11 @@ pub fn integrations_github_pulls_tasks_steps_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -6914,7 +6634,7 @@ pub fn integrations_github_pulls_tasks_steps_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsTasksStepsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6976,15 +6696,11 @@ pub fn integrations_github_pulls_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -6996,7 +6712,7 @@ pub fn integrations_github_pulls_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -7059,15 +6775,11 @@ pub fn integrations_github_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -7079,7 +6791,7 @@ pub fn integrations_github_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<IntegrationsGithubRetrieveError> =
             serde_json::from_str(&local_var_content).ok();

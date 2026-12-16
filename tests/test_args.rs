@@ -170,7 +170,7 @@ fn test_args_invalid_server() {
         .env(CT_SERVER_URL, "https://0.0.0.0:0/graphql")
         .assert()
         .failure()
-        .stderr(contains("error trying to connect"));
+        .stderr(contains("tcp connect error"));
 }
 
 #[test]

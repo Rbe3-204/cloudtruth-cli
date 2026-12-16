@@ -99,19 +99,23 @@ pub fn page_size(rest_cfg: &OpenApiConfig) -> Option<i32> {
     rest_cfg.rest_page_size
 }
 
-impl From<&CloudTruthConfig> for OpenApiConfig {
-    fn from(ct_cfg: &CloudTruthConfig) -> Self {
+impl TryFrom<&CloudTruthConfig> for OpenApiConfig {
+    type Error = reqwest::Error;
+
+    /// Fails when the HTTP client can't be set up, e.g. no CA certificates are installed.
+    fn try_from(ct_cfg: &CloudTruthConfig) -> Result<Self, Self::Error> {
         // having a trailing slash confuses the API, so remove any trailing slashes
         let server_url = ct_cfg.server_url.trim_end_matches('/').to_string();
-        OpenApiConfig(Configuration {
+        Ok(OpenApiConfig(Configuration {
             base_path: server_url,
             user_agent: Some(user_agent_name()),
-            client: reqwest::Client::builder()
+            client: reqwest::blocking::Client::builder()
                 .timeout(ct_cfg.request_timeout.unwrap())
                 .cookie_store(true)
-                .danger_accept_invalid_certs(ct_cfg.accept_invalid_certs.unwrap_or(false))
-                .build()
-                .unwrap(),
+                .tls_danger_accept_invalid_certs(ct_cfg.accept_invalid_certs.unwrap_or(false))
+                // proxy environment variables have never been used, so changing that needs its own decision
+                .no_proxy()
+                .build()?,
             basic_auth: None,
             oauth_access_token: None,
             bearer_access_token: None,
@@ -122,7 +126,7 @@ impl From<&CloudTruthConfig> for OpenApiConfig {
             rest_debug: ct_cfg.rest_debug,
             rest_success: ct_cfg.rest_success.clone(),
             rest_page_size: ct_cfg.rest_page_size,
-        })
+        }))
     }
 }
 
@@ -157,7 +161,7 @@ mod tests {
             rest_page_size: Some(2300),
             accept_invalid_certs: None,
         };
-        let openapi_cfg = OpenApiConfig::from(&ct_cfg);
+        let openapi_cfg = OpenApiConfig::try_from(&ct_cfg).unwrap();
         // check that the trailing slash removed from the URL
         assert_eq!(
             openapi_cfg.base_path,

@@ -357,15 +357,11 @@ pub fn projects_copy_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -377,7 +373,7 @@ pub fn projects_copy_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsCopyCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -432,15 +428,11 @@ pub fn projects_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -452,7 +444,7 @@ pub fn projects_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -510,15 +502,11 @@ pub fn projects_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -612,15 +600,11 @@ pub fn projects_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -632,7 +616,7 @@ pub fn projects_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -740,15 +724,11 @@ pub fn projects_parameter_export_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -760,7 +740,7 @@ pub fn projects_parameter_export_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParameterExportListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -822,15 +802,11 @@ pub fn projects_parameters_copy_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -842,7 +818,7 @@ pub fn projects_parameters_copy_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersCopyCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -902,15 +878,11 @@ pub fn projects_parameters_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -922,7 +894,7 @@ pub fn projects_parameters_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -982,15 +954,11 @@ pub fn projects_parameters_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1161,15 +1129,11 @@ pub fn projects_parameters_duality_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1181,7 +1145,7 @@ pub fn projects_parameters_duality_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersDualityListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1333,15 +1297,11 @@ pub fn projects_parameters_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1353,7 +1313,7 @@ pub fn projects_parameters_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1415,15 +1375,11 @@ pub fn projects_parameters_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1435,7 +1391,7 @@ pub fn projects_parameters_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1520,15 +1476,11 @@ pub fn projects_parameters_pushes_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1540,7 +1492,7 @@ pub fn projects_parameters_pushes_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersPushesListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1634,15 +1586,11 @@ pub fn projects_parameters_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1654,7 +1602,7 @@ pub fn projects_parameters_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1716,15 +1664,11 @@ pub fn projects_parameters_rules_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1736,7 +1680,7 @@ pub fn projects_parameters_rules_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersRulesCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1798,15 +1742,11 @@ pub fn projects_parameters_rules_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1897,15 +1837,11 @@ pub fn projects_parameters_rules_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1917,7 +1853,7 @@ pub fn projects_parameters_rules_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersRulesListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1981,15 +1917,11 @@ pub fn projects_parameters_rules_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2001,7 +1933,7 @@ pub fn projects_parameters_rules_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersRulesPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2063,15 +1995,11 @@ pub fn projects_parameters_rules_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2083,7 +2011,7 @@ pub fn projects_parameters_rules_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersRulesRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2147,15 +2075,11 @@ pub fn projects_parameters_rules_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2167,7 +2091,7 @@ pub fn projects_parameters_rules_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersRulesUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2237,15 +2161,11 @@ pub fn projects_parameters_timeline_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2257,7 +2177,7 @@ pub fn projects_parameters_timeline_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersTimelineRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2325,15 +2245,11 @@ pub fn projects_parameters_timelines_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2345,7 +2261,7 @@ pub fn projects_parameters_timelines_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersTimelinesRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2407,15 +2323,11 @@ pub fn projects_parameters_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2427,7 +2339,7 @@ pub fn projects_parameters_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2495,15 +2407,11 @@ pub fn projects_parameters_values_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2515,7 +2423,7 @@ pub fn projects_parameters_values_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersValuesCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2583,15 +2491,11 @@ pub fn projects_parameters_values_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2702,15 +2606,11 @@ pub fn projects_parameters_values_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2722,7 +2622,7 @@ pub fn projects_parameters_values_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersValuesListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2792,15 +2692,11 @@ pub fn projects_parameters_values_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2812,7 +2708,7 @@ pub fn projects_parameters_values_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersValuesPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2904,15 +2800,11 @@ pub fn projects_parameters_values_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -2924,7 +2816,7 @@ pub fn projects_parameters_values_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersValuesRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2994,15 +2886,11 @@ pub fn projects_parameters_values_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3014,7 +2902,7 @@ pub fn projects_parameters_values_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsParametersValuesUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3074,15 +2962,11 @@ pub fn projects_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3094,7 +2978,7 @@ pub fn projects_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3152,15 +3036,11 @@ pub fn projects_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3172,7 +3052,7 @@ pub fn projects_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3257,15 +3137,11 @@ pub fn projects_template_preview_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3277,7 +3153,7 @@ pub fn projects_template_preview_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsTemplatePreviewCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3337,15 +3213,11 @@ pub fn projects_templates_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3357,7 +3229,7 @@ pub fn projects_templates_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsTemplatesCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3417,15 +3289,11 @@ pub fn projects_templates_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3538,15 +3406,11 @@ pub fn projects_templates_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3558,7 +3422,7 @@ pub fn projects_templates_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsTemplatesListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3620,15 +3484,11 @@ pub fn projects_templates_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3640,7 +3500,7 @@ pub fn projects_templates_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsTemplatesPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3724,15 +3584,11 @@ pub fn projects_templates_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3744,7 +3600,7 @@ pub fn projects_templates_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsTemplatesRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3819,15 +3675,11 @@ pub fn projects_templates_timeline_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3839,7 +3691,7 @@ pub fn projects_templates_timeline_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsTemplatesTimelineRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3912,15 +3764,11 @@ pub fn projects_templates_timelines_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -3932,7 +3780,7 @@ pub fn projects_templates_timelines_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsTemplatesTimelinesRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3994,15 +3842,11 @@ pub fn projects_templates_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -4014,7 +3858,7 @@ pub fn projects_templates_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsTemplatesUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4074,15 +3918,11 @@ pub fn projects_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -4094,7 +3934,7 @@ pub fn projects_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<ProjectsUpdateError> =
             serde_json::from_str(&local_var_content).ok();

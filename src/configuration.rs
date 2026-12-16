@@ -133,11 +133,13 @@ fn proc_config_current(
         let prof_name = find_property_value(&values, PARAM_PROFILE);
         let config =
             Config::load_config(Some(&api_key), prof_name.as_deref(), env_name, proj_name).unwrap();
-        let rest_cfg = OpenApiConfig::from(&config);
         let users = Users::new();
 
         // NOTE: these only get updated if we can fetch info from the server
-        if let Ok(current_user) = users.get_current_user(&rest_cfg) {
+        let current_user = OpenApiConfig::try_from(&config)
+            .ok()
+            .and_then(|rest_cfg| users.get_current_user(&rest_cfg).ok());
+        if let Some(current_user) = current_user {
             let source = "API key";
             update_property_value(&mut values, PARAM_USER, &current_user.name, source);
             update_property_value(&mut values, PARAM_ROLE, &current_user.role, source);

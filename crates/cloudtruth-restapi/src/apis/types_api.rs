@@ -134,15 +134,11 @@ pub fn types_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -154,7 +150,7 @@ pub fn types_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<TypesCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -212,15 +208,11 @@ pub fn types_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -314,15 +306,11 @@ pub fn types_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -334,7 +322,7 @@ pub fn types_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<TypesListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -394,15 +382,11 @@ pub fn types_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -414,7 +398,7 @@ pub fn types_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<TypesPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -472,15 +456,11 @@ pub fn types_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -492,7 +472,7 @@ pub fn types_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<TypesRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -552,15 +532,11 @@ pub fn types_rules_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -572,7 +548,7 @@ pub fn types_rules_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<TypesRulesCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -632,15 +608,11 @@ pub fn types_rules_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -729,15 +701,11 @@ pub fn types_rules_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -749,7 +717,7 @@ pub fn types_rules_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<TypesRulesListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -811,15 +779,11 @@ pub fn types_rules_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -831,7 +795,7 @@ pub fn types_rules_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<TypesRulesPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -891,15 +855,11 @@ pub fn types_rules_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -911,7 +871,7 @@ pub fn types_rules_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<TypesRulesRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -973,15 +933,11 @@ pub fn types_rules_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -993,7 +949,7 @@ pub fn types_rules_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<TypesRulesUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1053,15 +1009,11 @@ pub fn types_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1073,7 +1025,7 @@ pub fn types_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<TypesUpdateError> =
             serde_json::from_str(&local_var_content).ok();

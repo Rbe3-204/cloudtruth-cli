@@ -52,7 +52,7 @@ use cli::binary_name;
 use cloudtruth_config::env::ConfigEnv;
 use cloudtruth_config::{Action, Config, Updates, CT_PROFILE, DEFAULT_ENV_NAME};
 use cloudtruth_installer::{binary_version, get_latest_version, install_latest_version};
-use color_eyre::eyre::Result;
+use color_eyre::eyre::{Result, WrapErr};
 use is_terminal::IsTerminal;
 use std::io;
 use std::process;
@@ -148,7 +148,11 @@ pub fn main() -> Result<()> {
     } else {
         color_eyre::install()?;
     };
-    env_logger::init();
+    // certificate errors are already part of the error shown to the user
+    env_logger::Builder::from_env(
+        env_logger::Env::default().default_filter_or("error,rustls_platform_verifier=off"),
+    )
+    .init();
 
     let profile_env = ConfigEnv::get_override(CT_PROFILE);
     let matches = cli::build_cli().get_matches();
@@ -199,7 +203,6 @@ pub fn main() -> Result<()> {
         process::exit(26);
     }
     let config = Config::init_global(cfg_result.unwrap());
-    let rest_cfg = OpenApiConfig::from(config);
 
     if let Some(matches) = matches.subcommand_matches("login") {
         process_login_command(matches, config)?;
@@ -210,6 +213,9 @@ pub fn main() -> Result<()> {
         process_logout_command(matches, config)?;
         process::exit(0);
     }
+
+    let rest_cfg = OpenApiConfig::try_from(config)
+        .wrap_err("Failed to set up the connection to the server")?;
 
     if let Some(matches) = matches.subcommand_matches("schema") {
         process_schema_command(matches, &rest_cfg)?;

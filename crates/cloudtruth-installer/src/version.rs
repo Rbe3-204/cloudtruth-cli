@@ -1,14 +1,20 @@
 const LATEST_CHECK_URL: &str =
     "https://api.github.com/repos/cloudtruth/cloudtruth-cli/releases/latest";
 const BINARY_VERSION: &str = env!("CARGO_PKG_VERSION");
+// GitHub rejects requests that have no user agent
+const USER_AGENT: &str = concat!("cloudtruth-cli/", env!("CARGO_PKG_VERSION"));
 
 fn get_latest_version_from_server() -> String {
-    let client = reqwest::Client::builder().build().unwrap();
+    let client = reqwest::blocking::Client::builder()
+        .user_agent(USER_AGENT)
+        .no_proxy()
+        .build()
+        .unwrap();
     let request = client
         .request(reqwest::Method::GET, LATEST_CHECK_URL)
         .build()
         .unwrap();
-    let mut response = client.execute(request).unwrap();
+    let response = client.execute(request).unwrap();
     let status = response.status();
     let content = response.text().unwrap();
 

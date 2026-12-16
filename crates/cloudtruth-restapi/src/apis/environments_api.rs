@@ -156,15 +156,11 @@ pub fn environments_copy_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -176,7 +172,7 @@ pub fn environments_copy_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<EnvironmentsCopyCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -231,15 +227,11 @@ pub fn environments_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -251,7 +243,7 @@ pub fn environments_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<EnvironmentsCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -309,15 +301,11 @@ pub fn environments_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -411,15 +399,11 @@ pub fn environments_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -431,7 +415,7 @@ pub fn environments_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<EnvironmentsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -491,15 +475,11 @@ pub fn environments_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -511,7 +491,7 @@ pub fn environments_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<EnvironmentsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -585,15 +565,11 @@ pub fn environments_pushes_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -605,7 +581,7 @@ pub fn environments_pushes_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<EnvironmentsPushesListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -663,15 +639,11 @@ pub fn environments_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -683,7 +655,7 @@ pub fn environments_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<EnvironmentsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -744,15 +716,11 @@ pub fn environments_tags_create(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -764,7 +732,7 @@ pub fn environments_tags_create(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<EnvironmentsTagsCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -825,15 +793,11 @@ pub fn environments_tags_destroy(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -948,15 +912,11 @@ pub fn environments_tags_list(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -968,7 +928,7 @@ pub fn environments_tags_list(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<EnvironmentsTagsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1031,15 +991,11 @@ pub fn environments_tags_partial_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1051,7 +1007,7 @@ pub fn environments_tags_partial_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<EnvironmentsTagsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1112,15 +1068,11 @@ pub fn environments_tags_retrieve(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1132,7 +1084,7 @@ pub fn environments_tags_retrieve(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<EnvironmentsTagsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1195,15 +1147,11 @@ pub fn environments_tags_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1215,7 +1163,7 @@ pub fn environments_tags_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<EnvironmentsTagsUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1275,15 +1223,11 @@ pub fn environments_update(
     let local_var_req = local_var_req_builder.build()?;
     let method = local_var_req.method().clone();
     let start = Instant::now();
-    let mut local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_resp = local_var_client.execute(local_var_req)?;
+    let local_var_url = local_var_resp.url().clone();
     if local_var_configuration.rest_debug {
         let duration = start.elapsed();
-        println!(
-            "URL {} {} elapsed: {:?}",
-            method,
-            &local_var_resp.url(),
-            duration
-        );
+        println!("URL {} {} elapsed: {:?}", method, &local_var_url, duration);
     }
 
     let local_var_status = local_var_resp.status();
@@ -1295,7 +1239,7 @@ pub fn environments_update(
         }
 
         serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, local_var_resp.url(), &local_var_content))
+            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
     } else {
         let local_var_entity: Option<EnvironmentsUpdateError> =
             serde_json::from_str(&local_var_content).ok();

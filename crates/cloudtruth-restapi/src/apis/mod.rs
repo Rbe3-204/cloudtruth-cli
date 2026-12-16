@@ -20,7 +20,7 @@ pub enum Error<T> {
 impl<T> fmt::Display for Error<T> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let (module, e) = match self {
-            Error::Reqwest(e) => ("reqwest", e.to_string()),
+            Error::Reqwest(e) => ("reqwest", error_with_causes(e)),
             Error::Serde(e) => ("serde", e.to_string()),
             Error::Io(e) => ("IO", e.to_string()),
             Error::ResponseError(e) => ("response", format!("status code {}", e.status)),
@@ -131,3 +131,14 @@ macro_rules! function {
 }
 
 pub(crate) use function;
+
+/// The message from reqwest leaves out what went wrong, so this adds each underlying error to it.
+fn error_with_causes(err: &dyn error::Error) -> String {
+    let mut message = err.to_string();
+    let mut source = err.source();
+    while let Some(cause) = source {
+        message.push_str(&format!(": {}", cause));
+        source = cause.source();
+    }
+    message
+}
