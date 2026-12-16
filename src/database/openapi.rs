@@ -141,6 +141,9 @@ impl Deref for OpenApiConfig {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use cloudtruth_restapi::apis::{handle_serde_error, Error};
+    use reqwest::{Method, Url};
+    use serde::Deserialize;
     use serial_test::serial;
     use std::time::Duration;
 
@@ -241,5 +244,39 @@ mod tests {
         let expected =
             "Parameter(s) would not be unique when including project dependencies: {'param1'}";
         assert_eq!(expected.to_string(), extract_details(content));
+    }
+
+    #[derive(Debug, Deserialize)]
+    #[allow(dead_code)]
+    struct Item {
+        id: String,
+        name: String,
+    }
+
+    /// Reads a response that doesn't match `Item`, and returns the error the CLI would show.
+    fn error_for(content: &str) -> String {
+        let error = serde_json::from_str::<Vec<Item>>(content).unwrap_err();
+        let url = Url::parse("https://localhost/api/v1/items/").unwrap();
+        let error: Error<()> = handle_serde_error(error, &Method::GET, &url, content);
+        error.to_string()
+    }
+
+    #[test]
+    fn unexpected_responses_are_reported() {
+        let long_name = "\u{e9}".repeat(100);
+        for (content, expected) in [
+            (r#"[{"id": "1"}]"#, "missing field `name`"),
+            (r#"[{"name": "a", "id": null}]"#, "invalid type: null"),
+            (r#"{"id": "1"}"#, "invalid type: map"),
+            (r#"["a"]"#, "invalid type: string"),
+            (r#""text""#, "invalid type: string"),
+            ("5", "invalid type: integer"),
+            ("[\n{\"id\": \"1\"}\n]", "missing field `name`"),
+            (&format!("\"{long_name}\""), "invalid type: string"),
+            (&format!("\"a{long_name}\""), "invalid type: string"),
+        ] {
+            let message = error_for(content);
+            assert!(message.contains(expected), "{content}: {message}");
+        }
     }
 }

@@ -42,17 +42,24 @@ pub fn handle_serde_error<T>(err: serde_json::Error, method: &Method, url: &Url,
     if err.is_data() {
         eprintln!("{} {} error content:\\n{}\\n", method, url, content);
         if err.line() == 1 {
-            let column = err.column();
-            let fixed_start = if column < 100 { 0 } else { column - 100 };
-            let start = content[..column].rfind('{').unwrap_or(fixed_start);
+            // the column counts bytes, so make sure it's at the start of a character
+            let mut column = err.column().min(content.len());
+            while !content.is_char_boundary(column) {
+                column -= 1;
+            }
+            let (before, after) = content.split_at(column);
+            let start = before
+                .rfind('{')
+                .or_else(|| before.char_indices().rev().nth(99).map(|(index, _)| index))
+                .unwrap_or(0);
             // TODO: ignore values containing '}'??
-            let end = content[column..].find('}').unwrap_or(column) + column + 1;
+            let end = after.find('}').map_or(content.len(), |index| column + index + 1);
             let shortened = &content[start..end];
 
             let mut fieldname = "Unknown";
-            if let Some(end) = content[..column].rfind("\\":") {
-                if let Some(start) = content[..end].rfind('\\"') {
-                    fieldname = &content[start+1..end];
+            if let Some(end) = before.rfind("\\":") {
+                if let Some(start) = before[..end].rfind('\\"') {
+                    fieldname = &before[start + 1..end];
                 }
             }
 
