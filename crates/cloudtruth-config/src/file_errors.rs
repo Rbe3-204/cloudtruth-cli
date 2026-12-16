@@ -1,12 +1,11 @@
-use serde_yaml::Error;
+use crate::yaml;
 use std::error;
 use std::fmt;
 use std::fmt::Formatter;
-use std::sync::Arc;
 
 #[derive(Clone, Debug)]
 pub enum ConfigFileError {
-    MalformedConfigFile(Arc<serde_yaml::Error>),
+    MalformedConfigFile(yaml::Error),
     ProfileNameNotFound(String),
     SourceProfileCyclicError(String, Vec<String>),
     SourceProfileNameNotFound(String, String),
@@ -40,8 +39,8 @@ impl fmt::Display for ConfigFileError {
     }
 }
 
-impl From<serde_yaml::Error> for ConfigFileError {
-    fn from(error: Error) -> Self {
-        ConfigFileError::MalformedConfigFile(Arc::new(error))
+impl From<yaml::Error> for ConfigFileError {
+    fn from(error: yaml::Error) -> Self {
+        ConfigFileError::MalformedConfigFile(error)
     }
 }

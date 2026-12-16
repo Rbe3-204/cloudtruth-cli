@@ -116,6 +116,7 @@ impl Profile {
 #[cfg(test)]
 mod tests {
     use crate::profiles::Profile;
+    use crate::yaml;
     use indoc::indoc;
 
     #[test]
@@ -259,7 +260,7 @@ mod tests {
         {}
         "#
         );
-        let result = serde_yaml::to_string(&prof).unwrap();
+        let result = yaml::to_string(&prof).unwrap();
         assert_eq!(&result, expected);
 
         prof.project = Some("my-proj".to_string());
@@ -269,7 +270,7 @@ mod tests {
         project: my-proj
         "#
         );
-        let result = serde_yaml::to_string(&prof).unwrap();
+        let result = yaml::to_string(&prof).unwrap();
         assert_eq!(&result, expected);
 
         prof.rest_debug = Some(true);
@@ -280,7 +281,7 @@ mod tests {
         rest_debug: true
         "#
         );
-        let result = serde_yaml::to_string(&prof).unwrap();
+        let result = yaml::to_string(&prof).unwrap();
         assert_eq!(&result, expected);
 
         prof.rest_debug = Some(false);
@@ -291,7 +292,7 @@ mod tests {
         rest_debug: false
         "#
         );
-        let result = serde_yaml::to_string(&prof).unwrap();
+        let result = yaml::to_string(&prof).unwrap();
         assert_eq!(&result, expected);
 
         prof.rest_success.push("sna".to_string());
@@ -304,7 +305,7 @@ mod tests {
           - sna
         "#
         );
-        let result = serde_yaml::to_string(&prof).unwrap();
+        let result = yaml::to_string(&prof).unwrap();
         assert_eq!(&result, expected);
 
         prof.rest_success.push("bar".to_string());
@@ -318,7 +319,7 @@ mod tests {
           - bar
         "#
         );
-        let result = serde_yaml::to_string(&prof).unwrap();
+        let result = yaml::to_string(&prof).unwrap();
         assert_eq!(&result, expected);
     }
 }

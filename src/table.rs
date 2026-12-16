@@ -1,10 +1,10 @@
+use cloudtruth_config::yaml::{self, Error as YamlError};
 use color_eyre::eyre::ErrReport;
 use csv::Error as CsvError;
 use prettytable::Row as PrettyRow;
 use prettytable::Table as PrettyTable;
 use prettytable::{format, Attr, Cell};
 use serde_json::Error as JsonError;
-use serde_yaml::Error as YamlError;
 use std::collections::BTreeMap;
 use std::fmt::Formatter;
 use std::io::Error as IoError;
@@ -79,7 +79,6 @@ impl From<JsonError> for TableError {
     }
 }
 
-// NOTE: YamlError does not implement the Clone trait, so just pass through a String
 impl From<YamlError> for TableError {
     fn from(err: YamlError) -> Self {
         TableError::YamlError(err.to_string())
@@ -219,7 +218,7 @@ impl Table {
     /// Writes the bulk of the YAML data to the provided output buffer.
     fn render_yaml_out<T: Write>(&self, out: &mut T) -> Result<(), TableError> {
         let data = self.create_output_data();
-        serde_yaml::to_writer(out, &data)?;
+        out.write_all(yaml::to_string(&data)?.as_bytes())?;
         Ok(())
     }
 
@@ -302,9 +301,8 @@ mod tests {
         let table = create_basic_table();
         table.render_yaml_out(&mut cursor).unwrap();
         cursor.set_position(0);
-        let actual: serde_yaml::Value = serde_yaml::from_reader(cursor).unwrap();
-        let expected: serde_yaml::Value = serde_yaml::from_str(
-            r#"---
+        let actual = String::from_utf8(cursor.into_inner()).unwrap();
+        let expected = r#"---
 my_table_type:
   - Column 2: B
     Column A: A
@@ -314,9 +312,8 @@ my_table_type:
     Column III: "65535"
   - Column 2: Adams
     Column A: Washington
-    Column III: Jefferson"#,
-        )
-        .unwrap();
+    Column III: Jefferson
+"#;
         assert_eq!(actual, expected);
     }
 }

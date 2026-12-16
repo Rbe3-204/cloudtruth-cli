@@ -78,7 +78,7 @@ impl Cli {
                     .context("Error serializing config YAML")?;
                 Ok(buf)
             });
-            Ok(serde_yaml::from_str(yaml?)?)
+            Ok(serde_saphyr::from_str(yaml?)?)
         })
     }
     #[allow(dead_code)]

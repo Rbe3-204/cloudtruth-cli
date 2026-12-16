@@ -4,6 +4,7 @@ mod file;
 mod file_errors;
 mod profiles;
 mod update;
+pub mod yaml;
 
 use crate::env::ConfigEnv;
 use crate::file::ConfigFile;

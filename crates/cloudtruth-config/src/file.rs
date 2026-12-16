@@ -1,6 +1,7 @@
 use crate::file_errors::ConfigFileError;
 use crate::profiles::{Profile, ProfileDetails};
 use crate::update::Updates;
+use crate::yaml;
 use color_eyre::eyre::Result;
 use indoc::indoc;
 use serde::{Deserialize, Serialize};
@@ -48,7 +49,7 @@ impl ConfigFile {
     }
 
     pub(crate) fn load_profile(config: &str, profile_name: &str) -> ConfigFileResult<Profile> {
-        let config_file: ConfigFile = serde_yaml::from_str(config)?;
+        let config_file: ConfigFile = yaml::from_str(config)?;
 
         let profile = config_file.profiles.get(profile_name);
         if let Some(profile) = profile {
@@ -67,7 +68,7 @@ impl ConfigFile {
 
     /// Checks that the provided content is valid YAML
     pub(crate) fn validate_content(content: &str) -> ConfigFileResult<()> {
-        let config_file: ConfigFile = serde_yaml::from_str(content)?;
+        let config_file: ConfigFile = yaml::from_str(content)?;
 
         // attempt to load all the profiles, since that's when we detect circular dependencies
         for profile in config_file.profiles.keys() {
@@ -122,7 +123,7 @@ impl ConfigFile {
         source: Option<&str>,
     ) -> ConfigFileResult<String> {
         let result: String;
-        let mut config_file: ConfigFile = serde_yaml::from_str(config)?;
+        let mut config_file: ConfigFile = yaml::from_str(config)?;
         let new_prof = Profile {
             api_key: api_key.map(String::from),
             description: description.map(String::from),
@@ -147,7 +148,7 @@ impl ConfigFile {
                 new_text = orig_text.clone();
             } else {
                 profiles.insert(profile_name.to_string(), merged);
-                let new_file = serde_yaml::to_string(&config_file)?;
+                let new_file = yaml::to_string(&config_file)?;
                 new_text = ConfigFile::get_profile_text(&new_file, profile_name);
                 if !new_text.ends_with('\n') {
                     new_text.push('\n');
@@ -156,7 +157,7 @@ impl ConfigFile {
             result = config.replace(&orig_text, &new_text);
         } else if !new_prof.is_empty() {
             profiles.insert(profile_name.to_string(), new_prof);
-            let new_file = serde_yaml::to_string(&config_file)?;
+            let new_file = yaml::to_string(&config_file)?;
             let mut new_text = ConfigFile::get_profile_text(&new_file, profile_name);
             if !new_text.ends_with('\n') {
                 new_text.push('\n')
@@ -195,7 +196,7 @@ impl ConfigFile {
     pub(crate) fn get_profile_details(config: &str) -> ConfigFileResult<Vec<ProfileDetails>> {
         let mut profiles: Vec<ProfileDetails> = Vec::new();
         if !config.is_empty() {
-            let config_file: ConfigFile = serde_yaml::from_str(config)?;
+            let config_file: ConfigFile = yaml::from_str(config)?;
             profiles = config_file
                 .profiles
                 .iter()
@@ -212,7 +213,7 @@ impl ConfigFile {
     ) -> ConfigFileResult<Option<ProfileDetails>> {
         let mut details: Option<ProfileDetails> = None;
         if !config.is_empty() {
-            let config_file: ConfigFile = serde_yaml::from_str(config)?;
+            let config_file: ConfigFile = yaml::from_str(config)?;
             if let Some(cfg_prof) = config_file.profiles.get(profile_name) {
                 details = Some(ConfigFile::create_project_details(profile_name, cfg_prof));
             }
@@ -227,7 +228,7 @@ impl ConfigFile {
     ) -> ConfigFileResult<Vec<ProfileDetails>> {
         let mut profiles: Vec<ProfileDetails> = Vec::new();
         if !config.is_empty() {
-            let config_file: ConfigFile = serde_yaml::from_str(config)?;
+            let config_file: ConfigFile = yaml::from_str(config)?;
             let mut prof_name = profile_name.to_string();
             while let Some(profile) = config_file.profiles.get(&prof_name) {
                 profiles.push(ConfigFile::create_project_details(&prof_name, profile));
@@ -316,7 +317,7 @@ impl ConfigFile {
     }
 
     pub fn load_updates(config: &str) -> ConfigFileResult<Updates> {
-        let config_file: ConfigFile = serde_yaml::from_str(config)?;
+        let config_file: ConfigFile = yaml::from_str(config)?;
         if let Some(updates) = config_file.updates {
             Ok(updates)
         } else {
@@ -326,7 +327,7 @@ impl ConfigFile {
 
     pub fn set_updates(config: &str, updates: &Updates) -> ConfigFileResult<String> {
         let current = ConfigFile::get_update_text(config);
-        let mut next = serde_yaml::to_string(&updates)?;
+        let mut next = yaml::to_string(&updates)?;
         let replacement = format!("{}{}", "\n", " ".repeat(2));
         let header = format!("{HDR_UPDATES}:");
         next = next.replace('\n', &replacement).replace("---", &header);
@@ -421,11 +422,11 @@ mod tests {
 
         let error = ConfigFile::load_profile(config, "default").unwrap_err();
         let err_msg = format!("{error}");
-        assert!(err_msg.contains("profiles.default.request_timeout: invalid type"));
+        assert!(err_msg.contains("profiles.default.request_timeout: invalid u64"));
 
         let error = ConfigFile::validate_content(config).unwrap_err();
         let err_msg = format!("{error}");
-        assert!(err_msg.contains("profiles.default.request_timeout: invalid type"));
+        assert!(err_msg.contains("profiles.default.request_timeout: invalid u64"));
     }
 
     #[test]
@@ -816,7 +817,7 @@ mod tests {
 
           grandparent-profile:
             api_key: my_new_key
-            server_url: "https://localhost:8000"
+            server_url: https://localhost:8000
         "#
         );
 
@@ -856,7 +857,7 @@ mod tests {
           default:
             api_key: default_key
             project: YourFirstProject
-            server_url: "http://localhost:7001/graphql"
+            server_url: http://localhost:7001/graphql
 
           grandparent-profile:
             server_url: https://localhost:8000
@@ -1098,7 +1099,7 @@ mod tests {
         updates:
           check: true
           action: Error
-          last_checked: 2021-01-20
+          last_checked: "2021-01-20"
           frequency: Monthly
           
         profiles:

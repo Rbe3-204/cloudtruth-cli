@@ -1378,7 +1378,7 @@ fn test_parameters_table_formats() {
             Secret: "false"
             Source: default
             Type: internal
-            Value: "beef brocolli, pork fried rice"
+            Value: beef brocolli, pork fried rice
         "#}));
     cloudtruth!("parameters ls -v -s -f yaml")
         .envs(&envs)
@@ -1402,7 +1402,7 @@ fn test_parameters_table_formats() {
             Secret: "false"
             Source: default
             Type: internal
-            Value: "beef brocolli, pork fried rice"
+            Value: beef brocolli, pork fried rice
         "#}));
 }
 

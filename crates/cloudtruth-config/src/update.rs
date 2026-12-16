@@ -65,6 +65,7 @@ impl Updates {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::yaml;
     use indoc::indoc;
 
     #[test]
@@ -133,7 +134,7 @@ mod tests {
         check: false
         "#
         );
-        let update: Updates = serde_yaml::from_str(content).unwrap();
+        let update: Updates = yaml::from_str(content).unwrap();
         assert!(!update.check);
         assert_eq!(update.action, None);
         assert_eq!(update.frequency, None);
@@ -146,7 +147,7 @@ mod tests {
         frequency: Monthly
         "#
         );
-        let update: Updates = serde_yaml::from_str(content).unwrap();
+        let update: Updates = yaml::from_str(content).unwrap();
         assert!(update.check);
         assert_eq!(update.action.unwrap(), Action::Error);
         assert_eq!(update.frequency.unwrap(), Frequency::Monthly);
@@ -160,8 +161,8 @@ mod tests {
         last_checked: 2021-1-1
         "#
         );
-        //dbg!(serde_yaml::from_str::<Updates>(&content).unwrap_err());
-        let update: Updates = serde_yaml::from_str(content).unwrap();
+        //dbg!(yaml::from_str::<Updates>(&content).unwrap_err());
+        let update: Updates = yaml::from_str(content).unwrap();
         assert!(update.check);
         assert_eq!(update.action.unwrap(), Action::Update);
         assert_eq!(update.frequency.unwrap(), Frequency::Daily);
@@ -175,8 +176,8 @@ mod tests {
         last_checked: 2050-12-31
         "#
         );
-        //dbg!(serde_yaml::from_str::<Updates>(&content).unwrap_err());
-        let update: Updates = serde_yaml::from_str(content).unwrap();
+        //dbg!(yaml::from_str::<Updates>(&content).unwrap_err());
+        let update: Updates = yaml::from_str(content).unwrap();
         assert!(update.check);
         assert_eq!(update.action.unwrap(), Action::Warn);
         assert_eq!(update.frequency.unwrap(), Frequency::Weekly);
@@ -193,14 +194,14 @@ mod tests {
         );
         let expected = Date::constant(2021, 4, 1);
         for date in &["2021-04-01", "2021-4-1", "4-1-2021", "4/1/2021"] {
-            let update: Updates = serde_yaml::from_str(&content.replace("DATE", date)).unwrap();
+            let update: Updates = yaml::from_str(&content.replace("DATE", date)).unwrap();
             assert_eq!(update.last_checked.unwrap(), expected);
         }
 
-        let result = serde_yaml::from_str::<Updates>(content);
+        let result = yaml::from_str::<Updates>(content);
         assert!(result.is_err());
 
-        let result = serde_yaml::from_str::<Updates>(&content.replace("DATE", "2020-20-20"));
+        let result = yaml::from_str::<Updates>(&content.replace("DATE", "2020-20-20"));
         assert!(result.is_err());
     }
 }

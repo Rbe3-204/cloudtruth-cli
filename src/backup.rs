@@ -2,6 +2,7 @@ use crate::cli::{CONFIRM_FLAG, FORMAT_OPT};
 use crate::database::{Backups, OpenApiConfig};
 use crate::utils::{error_message, user_confirm, warn_missing_subcommand, warning_message};
 use clap::ArgMatches;
+use cloudtruth_config::yaml;
 use color_eyre::eyre::Result;
 use indoc::printdoc;
 use std::process;
@@ -28,7 +29,7 @@ fn proc_back_snapshot(
     } else {
         let snapshot = backups.data_snapshot(rest_cfg)?;
         match fmt {
-            "yaml" => println!("{}", serde_yaml::to_string(&snapshot).unwrap()),
+            "yaml" => println!("{}", yaml::to_string(&snapshot).unwrap()),
             "json" => println!("{}", serde_json::to_string_pretty(&snapshot).unwrap()),
             _ => {
                 error_message(format!("Unsupported format {fmt}"));
