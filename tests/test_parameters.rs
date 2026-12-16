@@ -2684,7 +2684,7 @@ fn test_parameters_evaluated() {
             format!("param1,other value,{env2},string,0,internal,false"),
             format!("param2,your-value,{env2},string,0,internal,false"),
             format!("param3,your-value,{env2},string,0,internal-evaluated,false"),
-            format!("param4,-,,string,0,internal,false")
+            "param4,-,,string,0,internal,false".to_string()
         ));
     cloudtruth!("param get param3 --details")
         .envs(&envs)
@@ -2735,7 +2735,7 @@ fn test_parameters_evaluated() {
             format!("param1,other value,{env2},string,0,internal,false"),
             format!("param2,your-value,{env2},string,0,internal,false"),
             format!("param3,{{{{ param2 }}}},{env2},string,0,internal,false"),
-            format!("param4,-,,string,0,internal,false"),
+            "param4,-,,string,0,internal,false".to_string(),
         ));
     cloudtruth!("param set param3 --value '{{{{ cloudtruth.environment }}}}' --evaluate true")
         .envs(&envs)
@@ -2843,7 +2843,7 @@ fn test_parameters_as_of_time() {
                 created_at = param_a2.created_at.as_deref().unwrap()
             ),
             format!("Modified At: {modified_at_a2}"),
-            format!("Value: value b - second")
+            "Value: value b - second".to_string()
         ));
     cloudtruth!("--env {env_b} param get some_param --details --as-of '{modified_at_b1}'")
         .envs(&envs)
@@ -2855,7 +2855,7 @@ fn test_parameters_as_of_time() {
                 created_at = param_b1.created_at.as_deref().unwrap()
             ),
             format!("Modified At: {modified_at_b1}"),
-            format!("Value: value B1")
+            "Value: value B1".to_string()
         ));
     /* Verify `param list` command works with --as-of */
     assert_eq!(
