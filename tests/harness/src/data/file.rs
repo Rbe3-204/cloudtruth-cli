@@ -18,7 +18,7 @@ use tempfile::NamedTempFile;
 #[derive(Debug, Display)]
 #[display(
     fmt = "{}",
-    "shlex::quote(temp_file.path().to_string_lossy().as_ref())"
+    "shlex::try_quote(temp_file.path().to_string_lossy().as_ref()).expect(\"nul byte in path\")"
 )]
 pub struct TestFile {
     temp_file: NamedTempFile,
