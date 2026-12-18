@@ -38,9 +38,14 @@ REST_DEBUG_ERRORS = """\
 """
 SERDES_ERROR_FUNC = """\
 
-pub fn handle_serde_error<T>(err: serde_json::Error, method: &Method, url: &Url, content: &str) -> Error<T> {
+pub fn handle_serde_error<T>(err: serde_json::Error, method: &Method, url: &Url, content: &str, rest_debug: bool) -> Error<T> {
     if err.is_data() {
-        eprintln!("{} {} error content:\\n{}\\n", method, url, content);
+        // the response can contain secret values, so it is only shown when debugging
+        if rest_debug {
+            eprintln!("{} {} error content:\\n{}\\n", method, url, content);
+        } else {
+            eprintln!("{} {}: could not read the response (set CLOUDTRUTH_REST_DEBUG=true to show it)\\n", method, url);
+        }
         if err.line() == 1 {
             // the column counts bytes, so make sure it's at the start of a character
             let mut column = err.column().min(content.len());
@@ -63,10 +68,26 @@ pub fn handle_serde_error<T>(err: serde_json::Error, method: &Method, url: &Url,
                 }
             }
 
-            eprintln!("Context (circa {}):\\n  {}\\n\\nLikely field: {}\\n", column, shortened, fieldname);
+            if rest_debug {
+                eprintln!("Context (circa {}):\\n  {}\\n", column, shortened);
+            }
+            eprintln!("Likely field: {}\\n", fieldname);
         }
     }
     Error::Serde(err)
+}
+"""
+SERDE_WITHOUT_VALUE_FUNC = """\
+
+/// The text of a value can be secret, so this leaves it out of the message.
+fn serde_error_without_value(err: &serde_json::Error) -> String {
+    let message = err.to_string();
+    match (message.find(": string \\""), message.rfind("\\", expected")) {
+        (Some(start), Some(end)) if start < end => {
+            format!("{}: string{}", &message[..start], &message[end + 1..])
+        }
+        _ => message,
+    }
 }
 """
 ERROR_WITH_CAUSES_FUNC = """\
@@ -412,6 +433,26 @@ def add_error_causes_to_mod(srcdir: str, verbose: bool) -> None:
     file_write_content(filename, orig.replace(orig_display, updated_display) + ERROR_WITH_CAUSES_FUNC)
 
 
+def hide_serde_values_in_mod(srcdir: str, verbose: bool) -> None:
+    """
+    Leaves the text of values out of errors about responses that could not be read.
+
+    The values can be secrets, and the error is shown to the user.
+    """
+    filename = f"{srcdir}/apis/mod.rs"
+    orig_display = 'Error::Serde(e) => ("serde", e.to_string()),'
+    updated_display = 'Error::Serde(e) => ("serde", serde_error_without_value(e)),'
+
+    orig = file_read_content(filename)
+    if updated_display in orig:
+        return
+
+    assert orig_display in orig, "Did not find how serde errors are displayed"
+    if verbose:
+        print(f"Updating {filename} to hide values in serde errors")
+    file_write_content(filename, orig.replace(orig_display, updated_display) + SERDE_WITHOUT_VALUE_FUNC)
+
+
 def use_blocking_client(srcdir: str, verbose: bool) -> None:
     """
     The generator targets reqwest 0.9. Since then, the synchronous client has moved to `reqwest::blocking`.
@@ -437,7 +478,7 @@ def serdes_error_handling_calls(srcdir: str, verbose: bool) -> None:
     updated_use = orig_use.replace("ResponseContent;", "{handle_serde_error, ResponseContent};")
     orig_serde_err = "serde_json::from_str(&local_var_content).map_err(Error::from)"
     updated_serde_err = orig_serde_err.replace(
-        "Error::from", "|e| handle_serde_error(e, &method, &local_var_url, &local_var_content)"
+        "Error::from", "|e| handle_serde_error(e, &method, &local_var_url, &local_var_content, local_var_configuration.rest_debug)"
     )
 
     for filename in filelist:
@@ -574,6 +615,7 @@ if __name__ == "__main__":
     update_rest_config(srcdir, verbose)
     add_debug_profiling(srcdir, verbose)
     add_debug_errors(srcdir, verbose)
+    hide_serde_values_in_mod(srcdir, verbose)
     add_debug_success_calls(srcdir, verbose)
     fix_service_account_user(srcdir, verbose)
     schema_returns_string(srcdir, verbose)

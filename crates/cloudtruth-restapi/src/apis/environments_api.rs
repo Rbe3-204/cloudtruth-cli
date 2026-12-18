@@ -171,8 +171,15 @@ pub fn environments_copy_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<EnvironmentsCopyCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -242,8 +249,15 @@ pub fn environments_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<EnvironmentsCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -414,8 +428,15 @@ pub fn environments_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<EnvironmentsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -490,8 +511,15 @@ pub fn environments_partial_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<EnvironmentsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -580,8 +608,15 @@ pub fn environments_pushes_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<EnvironmentsPushesListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -654,8 +689,15 @@ pub fn environments_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<EnvironmentsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -731,8 +773,15 @@ pub fn environments_tags_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<EnvironmentsTagsCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -927,8 +976,15 @@ pub fn environments_tags_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<EnvironmentsTagsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1006,8 +1062,15 @@ pub fn environments_tags_partial_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<EnvironmentsTagsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1083,8 +1146,15 @@ pub fn environments_tags_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<EnvironmentsTagsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1162,8 +1232,15 @@ pub fn environments_tags_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<EnvironmentsTagsUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1238,8 +1315,15 @@ pub fn environments_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<EnvironmentsUpdateError> =
             serde_json::from_str(&local_var_content).ok();

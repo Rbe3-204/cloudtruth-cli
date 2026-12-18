@@ -83,8 +83,15 @@ pub fn import_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<ImportCreateError> =
             serde_json::from_str(&local_var_content).ok();

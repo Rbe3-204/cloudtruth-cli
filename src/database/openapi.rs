@@ -257,7 +257,7 @@ mod tests {
     fn error_for(content: &str) -> String {
         let error = serde_json::from_str::<Vec<Item>>(content).unwrap_err();
         let url = Url::parse("https://localhost/api/v1/items/").unwrap();
-        let error: Error<()> = handle_serde_error(error, &Method::GET, &url, content);
+        let error: Error<()> = handle_serde_error(error, &Method::GET, &url, content, false);
         error.to_string()
     }
 
@@ -278,5 +278,23 @@ mod tests {
             let message = error_for(content);
             assert!(message.contains(expected), "{content}: {message}");
         }
+    }
+
+    #[test]
+    fn unexpected_responses_leave_out_values() {
+        for content in [
+            r#"["s3cret-value"]"#,
+            r#""s3cret-value""#,
+            r#"[{"id": "1", "name": ["s3cret-value"]}]"#,
+            r#"[{"id": "1", "name": "a"}, "s3cret-value"]"#,
+        ] {
+            let message = error_for(content);
+            assert!(!message.contains("s3cret"), "{content}: {message}");
+        }
+        let message = error_for(r#"["s3cret-value"]"#);
+        assert!(
+            message.contains("invalid type: string, expected struct Item at"),
+            "{message}"
+        );
     }
 }

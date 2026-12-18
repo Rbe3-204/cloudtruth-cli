@@ -582,8 +582,15 @@ pub fn integrations_aws_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -757,8 +764,15 @@ pub fn integrations_aws_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -833,8 +847,15 @@ pub fn integrations_aws_partial_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -909,8 +930,15 @@ pub fn integrations_aws_pulls_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1088,8 +1116,15 @@ pub fn integrations_aws_pulls_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1166,8 +1201,15 @@ pub fn integrations_aws_pulls_partial_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1242,8 +1284,15 @@ pub fn integrations_aws_pulls_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1431,8 +1480,15 @@ pub fn integrations_aws_pulls_tasks_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsTasksListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1509,8 +1565,15 @@ pub fn integrations_aws_pulls_tasks_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsTasksRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1648,8 +1711,15 @@ pub fn integrations_aws_pulls_tasks_steps_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsTasksStepsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1721,8 +1791,15 @@ pub fn integrations_aws_pulls_tasks_steps_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsTasksStepsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1799,8 +1876,15 @@ pub fn integrations_aws_pulls_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPullsUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -1875,8 +1959,15 @@ pub fn integrations_aws_pushes_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2068,8 +2159,15 @@ pub fn integrations_aws_pushes_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2146,8 +2244,15 @@ pub fn integrations_aws_pushes_partial_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2222,8 +2327,15 @@ pub fn integrations_aws_pushes_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2411,8 +2523,15 @@ pub fn integrations_aws_pushes_tasks_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesTasksListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2489,8 +2608,15 @@ pub fn integrations_aws_pushes_tasks_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesTasksRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2628,8 +2754,15 @@ pub fn integrations_aws_pushes_tasks_steps_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesTasksStepsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2701,8 +2834,15 @@ pub fn integrations_aws_pushes_tasks_steps_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesTasksStepsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2779,8 +2919,15 @@ pub fn integrations_aws_pushes_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsPushesUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2858,8 +3005,15 @@ pub fn integrations_aws_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -2935,8 +3089,15 @@ pub fn integrations_aws_scan_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsScanCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3011,8 +3172,15 @@ pub fn integrations_aws_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAwsUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3086,8 +3254,15 @@ pub fn integrations_azure_key_vault_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3264,8 +3439,15 @@ pub fn integrations_azure_key_vault_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3343,8 +3525,15 @@ pub fn integrations_azure_key_vault_partial_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3419,8 +3608,15 @@ pub fn integrations_azure_key_vault_pulls_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3601,8 +3797,15 @@ pub fn integrations_azure_key_vault_pulls_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3680,8 +3883,15 @@ pub fn integrations_azure_key_vault_pulls_partial_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3756,8 +3966,15 @@ pub fn integrations_azure_key_vault_pulls_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -3950,8 +4167,15 @@ pub fn integrations_azure_key_vault_pulls_tasks_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsTasksListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4031,8 +4255,15 @@ pub fn integrations_azure_key_vault_pulls_tasks_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsTasksRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4170,8 +4401,15 @@ pub fn integrations_azure_key_vault_pulls_tasks_steps_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsTasksStepsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4246,8 +4484,15 @@ pub fn integrations_azure_key_vault_pulls_tasks_steps_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsTasksStepsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4324,8 +4569,15 @@ pub fn integrations_azure_key_vault_pulls_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPullsUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4400,8 +4652,15 @@ pub fn integrations_azure_key_vault_pushes_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4596,8 +4855,15 @@ pub fn integrations_azure_key_vault_pushes_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4677,8 +4943,15 @@ pub fn integrations_azure_key_vault_pushes_partial_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4753,8 +5026,15 @@ pub fn integrations_azure_key_vault_pushes_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -4945,8 +5225,15 @@ pub fn integrations_azure_key_vault_pushes_tasks_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesTasksListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5020,8 +5307,15 @@ pub fn integrations_azure_key_vault_pushes_tasks_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesTasksRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5159,8 +5453,15 @@ pub fn integrations_azure_key_vault_pushes_tasks_steps_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesTasksStepsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5235,8 +5536,15 @@ pub fn integrations_azure_key_vault_pushes_tasks_steps_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesTasksStepsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5314,8 +5622,15 @@ pub fn integrations_azure_key_vault_pushes_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultPushesUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5394,8 +5709,15 @@ pub fn integrations_azure_key_vault_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5471,8 +5793,15 @@ pub fn integrations_azure_key_vault_scan_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultScanCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5547,8 +5876,15 @@ pub fn integrations_azure_key_vault_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsAzureKeyVaultUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5649,8 +5985,15 @@ pub fn integrations_explore_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsExploreListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5724,8 +6067,15 @@ pub fn integrations_github_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsGithubCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5894,8 +6244,15 @@ pub fn integrations_github_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsGithubListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -5998,8 +6355,15 @@ pub fn integrations_github_pulls_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6076,8 +6440,15 @@ pub fn integrations_github_pulls_partial_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6152,8 +6523,15 @@ pub fn integrations_github_pulls_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6342,8 +6720,15 @@ pub fn integrations_github_pulls_tasks_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsTasksListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6420,8 +6805,15 @@ pub fn integrations_github_pulls_tasks_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsTasksRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6559,8 +6951,15 @@ pub fn integrations_github_pulls_tasks_steps_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsTasksStepsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6633,8 +7032,15 @@ pub fn integrations_github_pulls_tasks_steps_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsTasksStepsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6711,8 +7117,15 @@ pub fn integrations_github_pulls_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsGithubPullsUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -6790,8 +7203,15 @@ pub fn integrations_github_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<IntegrationsGithubRetrieveError> =
             serde_json::from_str(&local_var_content).ok();

@@ -21,7 +21,7 @@ impl<T> fmt::Display for Error<T> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let (module, e) = match self {
             Error::Reqwest(e) => ("reqwest", error_with_causes(e)),
-            Error::Serde(e) => ("serde", e.to_string()),
+            Error::Serde(e) => ("serde", serde_error_without_value(e)),
             Error::Io(e) => ("IO", e.to_string()),
             Error::ResponseError(e) => ("response", format!("status code {}", e.status)),
         };
@@ -82,14 +82,34 @@ pub mod utils_api;
 
 pub mod configuration;
 
+/// The text of a value can be secret, so this leaves it out of the message.
+fn serde_error_without_value(err: &serde_json::Error) -> String {
+    let message = err.to_string();
+    match (message.find(": string \""), message.rfind("\", expected")) {
+        (Some(start), Some(end)) if start < end => {
+            format!("{}: string{}", &message[..start], &message[end + 1..])
+        }
+        _ => message,
+    }
+}
+
 pub fn handle_serde_error<T>(
     err: serde_json::Error,
     method: &Method,
     url: &Url,
     content: &str,
+    rest_debug: bool,
 ) -> Error<T> {
     if err.is_data() {
-        eprintln!("{} {} error content:\n{}\n", method, url, content);
+        // the response can contain secret values, so it is only shown when debugging
+        if rest_debug {
+            eprintln!("{} {} error content:\n{}\n", method, url, content);
+        } else {
+            eprintln!(
+                "{} {}: could not read the response (set CLOUDTRUTH_REST_DEBUG=true to show it)\n",
+                method, url
+            );
+        }
         if err.line() == 1 {
             // the column counts bytes, so make sure it's at the start of a character
             let mut column = err.column().min(content.len());
@@ -114,10 +134,10 @@ pub fn handle_serde_error<T>(
                 }
             }
 
-            eprintln!(
-                "Context (circa {}):\n  {}\n\nLikely field: {}\n",
-                column, shortened, fieldname
-            );
+            if rest_debug {
+                eprintln!("Context (circa {}):\n  {}\n", column, shortened);
+            }
+            eprintln!("Likely field: {}\n", fieldname);
         }
     }
     Error::Serde(err)

@@ -130,8 +130,15 @@ pub fn invitations_accept_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<InvitationsAcceptCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -202,8 +209,15 @@ pub fn invitations_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<InvitationsCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -374,8 +388,15 @@ pub fn invitations_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<InvitationsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -450,8 +471,15 @@ pub fn invitations_partial_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<InvitationsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -525,8 +553,15 @@ pub fn invitations_resend_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<InvitationsResendCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -599,8 +634,15 @@ pub fn invitations_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<InvitationsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -675,8 +717,15 @@ pub fn invitations_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<InvitationsUpdateError> =
             serde_json::from_str(&local_var_content).ok();

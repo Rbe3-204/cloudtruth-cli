@@ -111,8 +111,15 @@ pub fn serviceaccounts_create(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<ServiceaccountsCreateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -271,8 +278,15 @@ pub fn serviceaccounts_list(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<ServiceaccountsListError> =
             serde_json::from_str(&local_var_content).ok();
@@ -347,8 +361,15 @@ pub fn serviceaccounts_partial_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<ServiceaccountsPartialUpdateError> =
             serde_json::from_str(&local_var_content).ok();
@@ -421,8 +442,15 @@ pub fn serviceaccounts_retrieve(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<ServiceaccountsRetrieveError> =
             serde_json::from_str(&local_var_content).ok();
@@ -497,8 +525,15 @@ pub fn serviceaccounts_update(
             println!("RESP {} {}", &local_var_status, &local_var_content);
         }
 
-        serde_json::from_str(&local_var_content)
-            .map_err(|e| handle_serde_error(e, &method, &local_var_url, &local_var_content))
+        serde_json::from_str(&local_var_content).map_err(|e| {
+            handle_serde_error(
+                e,
+                &method,
+                &local_var_url,
+                &local_var_content,
+                local_var_configuration.rest_debug,
+            )
+        })
     } else {
         let local_var_entity: Option<ServiceaccountsUpdateError> =
             serde_json::from_str(&local_var_content).ok();
