@@ -15,8 +15,8 @@ use crate::database::{
 use crate::subprocess::EnvSettings;
 use crate::table::Table;
 use crate::utils::{
-    error_message, format_param_error, help_message, parse_datetime, parse_tag, user_confirm,
-    warn_missing_subcommand, warn_unresolved_params, warning_message, DEL_CONFIRM, FILE_READ_ERR,
+    error_message, format_param_error, help_message, parse_datetime, parse_tag, read_file,
+    user_confirm, warn_missing_subcommand, warn_unresolved_params, warning_message, DEL_CONFIRM,
     REDACTED,
 };
 use clap::ArgMatches;
@@ -26,7 +26,6 @@ use color_eyre::Report;
 use indoc::printdoc;
 use rpassword::read_password;
 use std::env;
-use std::fs;
 use std::process;
 use std::str::FromStr;
 
@@ -845,7 +844,7 @@ fn proc_param_set(
         val_str = read_password()?;
         value = Some(val_str.as_str());
     } else if let Some(filename) = filename {
-        val_str = fs::read_to_string(filename).expect(FILE_READ_ERR);
+        val_str = read_file(filename)?;
         value = Some(val_str.as_str());
     } else if generate {
         // TODO: peek ahead at length, type??

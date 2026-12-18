@@ -1,10 +1,9 @@
 use crate::cli::{ArgMatchesExt, FORMAT_OPT, SECRETS_FLAG, SHOW_TIMES_FLAG};
 use crate::database::{Imports, OpenApiConfig};
 use crate::table::Table;
-use crate::utils::{warn_missing_subcommand, FILE_READ_ERR};
+use crate::utils::{read_file, warn_missing_subcommand};
 use clap::ArgMatches;
 use color_eyre::eyre::Result;
-use std::fs;
 
 fn proc_import_parameters(
     subcmd_args: &ArgMatches,
@@ -21,7 +20,7 @@ fn proc_import_parameters(
     let show_times = subcmd_args.is_present(SHOW_TIMES_FLAG);
     let show_secrets = subcmd_args.is_present(SECRETS_FLAG);
     let fmt = subcmd_args.value_of(FORMAT_OPT).unwrap();
-    let text = fs::read_to_string(filename).expect(FILE_READ_ERR);
+    let text = read_file(filename)?;
 
     let details = imports.import_parameters(
         rest_cfg,

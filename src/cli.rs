@@ -627,6 +627,7 @@ fn audit_logs_command() -> Command {
                     Arg::new("max-entries")
                         .short('m')
                         .long("max")
+                        .value_parser(value_parser!(usize))
                         .default_value("50")
                         .help("Limit the maximum number of entries, 0 for no limit."),
                 )
@@ -1161,6 +1162,7 @@ fn templates_command() -> Command {
                     Arg::new("lines")
                         .long("context")
                         .short('c')
+                        .value_parser(value_parser!(usize))
                         .default_value("3")
                         .help("Number of lines of difference context"),
                 )

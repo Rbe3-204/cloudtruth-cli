@@ -57,11 +57,7 @@ fn proc_audit_list(
     let after = parse_datetime(subcmd_args.value_of("after"));
     let name = subcmd_args.value_of("contains");
     let username = subcmd_args.value_of("username");
-    let max_entries = subcmd_args
-        .value_of("max-entries")
-        .unwrap()
-        .parse::<usize>()
-        .unwrap();
+    let max_entries = *subcmd_args.get_one::<usize>("max-entries").unwrap();
     let fmt = subcmd_args.value_of(FORMAT_OPT).unwrap();
     let bad_before = subcmd_args.is_given("before") && before.is_none();
     let bad_after = subcmd_args.is_given("after") && after.is_none();

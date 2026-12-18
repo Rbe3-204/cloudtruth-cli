@@ -1,4 +1,4 @@
-use color_eyre::eyre::Result;
+use color_eyre::eyre::{Result, WrapErr};
 use color_eyre::Report;
 use jiff::civil::{Date, DateTime, Time};
 use jiff::fmt::rfc2822::DateTimeParser;
@@ -14,7 +14,6 @@ use termcolor::{Color, ColorChoice, ColorSpec, StandardStream, WriteColor};
 // The `DEL_CONFIRM` is the default value for delete confirmation across different types
 pub const DEL_CONFIRM: Option<bool> = Some(false);
 pub const REDACTED: &str = "*****";
-pub const FILE_READ_ERR: &str = "Failed to read value from file.";
 // old format but server is not accepting it now
 // pub const ISO8601: &str = "%Y-%m-%dT%H:%M:%S%.fZ";
 pub const ISO8601: &str = "%Y-%m-%dT%H:%M:%S%.6fZ";
@@ -76,6 +75,12 @@ pub fn warn_user<S: Into<String>>(message: S) {
 }
 
 /// Simple method for standardizing the message when no sub-command is executed.
+/// Reads a file the user named, with an error that says which file couldn't be read.
+pub fn read_file(filename: &str) -> Result<String> {
+    std::fs::read_to_string(filename)
+        .wrap_err_with(|| format!("Failed to read the file '{filename}'"))
+}
+
 pub fn warn_missing_subcommand(command: &str) {
     warn_user(format!("No '{command}' sub-command executed."));
 }

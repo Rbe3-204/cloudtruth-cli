@@ -6,13 +6,12 @@ use crate::cli::{
 use crate::database::{HistoryAction, OpenApiConfig, ResolvedDetails, TemplateHistory, Templates};
 use crate::table::Table;
 use crate::utils::{
-    error_message, parse_datetime, parse_tag, user_confirm, warn_missing_subcommand,
-    warning_message, DEL_CONFIRM, FILE_READ_ERR,
+    error_message, parse_datetime, parse_tag, read_file, user_confirm, warn_missing_subcommand,
+    warning_message, DEL_CONFIRM,
 };
 use clap::ArgMatches;
 use color_eyre::eyre::Result;
 use similar::TextDiff;
-use std::fs;
 use std::io;
 use std::process;
 
@@ -175,7 +174,7 @@ fn proc_template_diff(
     let show_secrets = subcmd_args.is_present(SECRETS_FLAG);
     let raw = subcmd_args.is_present(RAW_FLAG);
     let template_name = subcmd_args.value_of(NAME_ARG).unwrap();
-    let context = subcmd_args.value_of("lines").unwrap().parse::<usize>()?;
+    let context = *subcmd_args.get_one::<usize>("lines").unwrap();
     let proj_id = resolved.project_id();
     let proj_name = resolved.project_display_name();
     let as_list: Vec<&str> = subcmd_args.values_of(AS_OF_ARG);
@@ -285,7 +284,7 @@ fn proc_template_preview(
     let env_name = resolved.environment_display_name();
     let show_secrets = subcmd_args.is_present(SECRETS_FLAG);
     let filename = subcmd_args.value_of(TEMPLATE_FILE_OPT).unwrap();
-    let body = fs::read_to_string(filename).expect(FILE_READ_ERR);
+    let body = read_file(filename)?;
     let as_of = parse_datetime(subcmd_args.value_of(AS_OF_ARG));
     let tag = parse_tag(subcmd_args.value_of(AS_OF_ARG));
     let result =
@@ -322,7 +321,7 @@ fn proc_template_set(
             let name = rename.unwrap_or(template_name);
             let mut body = None;
             if let Some(filename) = filename {
-                body = Some(fs::read_to_string(filename).expect(FILE_READ_ERR));
+                body = Some(read_file(filename)?);
             }
             templates.update_template(
                 rest_cfg,
@@ -335,7 +334,7 @@ fn proc_template_set(
             println!("Updated template '{name}' in project '{proj_name}'");
         }
     } else if let Some(filename) = filename {
-        let body = fs::read_to_string(filename).expect(FILE_READ_ERR);
+        let body = read_file(filename)?;
         templates.create_template(rest_cfg, proj_id, template_name, &body, description)?;
         println!("Created template '{template_name}' in project '{proj_name}'");
     } else {
