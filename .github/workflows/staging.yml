@@ -26,17 +26,15 @@ jobs:
       CLOUDTRUTH_TEST_BASIC_BAD_INTEGRATION_NAME: my-missing-integration
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
 
       - name: Install Rust
         id: rust
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: ${{ env.RUST_VERSION }}
-          profile: minimal
-          override: true
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup override set "$RUST_VERSION"
 
       - name: Show Rust version and platform details
         run: rustc --version --verbose
