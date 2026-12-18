@@ -6,8 +6,8 @@ use color_eyre::Report;
 use std::collections::HashMap;
 use std::fmt::{self, Display, Formatter};
 use std::str::FromStr;
-use std::{env, error};
-use subprocess::{Exec, PopenError};
+use std::{env, error, io};
+use subprocess::Exec;
 
 // for improved readability
 pub type EnvSettings = HashMap<String, String>;
@@ -46,7 +46,7 @@ pub type SubProcessResult<T> = std::result::Result<T, SubProcessError>;
 #[derive(Debug)]
 pub enum SubProcessError {
     EnvironmentCollisions(Vec<String>),
-    ProcessRunError(PopenError),
+    ProcessRunError(io::Error),
     ProcessOutputError(ErrReport),
     StrictRunError(String),
 }
@@ -79,8 +79,8 @@ impl fmt::Display for SubProcessError {
     }
 }
 
-impl From<PopenError> for SubProcessError {
-    fn from(err: PopenError) -> Self {
+impl From<io::Error> for SubProcessError {
+    fn from(err: io::Error) -> Self {
         SubProcessError::ProcessRunError(err)
     }
 }

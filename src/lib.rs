@@ -1,5 +1,3 @@
-extern crate rpassword;
-
 mod actions;
 mod audit_logs;
 mod backup;

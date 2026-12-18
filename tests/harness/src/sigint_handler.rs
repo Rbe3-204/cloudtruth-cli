@@ -69,6 +69,6 @@ impl Drop for SigintResourceHandle {
             .lock()
             .unwrap()
             .resources
-            .remove(&self.index);
+            .swap_remove(&self.index);
     }
 }

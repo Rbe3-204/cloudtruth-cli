@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use std::error;
 use std::fmt;
 use std::fmt::Formatter;
-use std::io::{stdin, stdout, Write};
+use std::io::{stdin, stdout, IsTerminal, Write};
 use std::str;
 use termcolor::{Color, ColorChoice, ColorSpec, StandardStream, WriteColor};
 
@@ -75,6 +75,27 @@ pub fn warn_user<S: Into<String>>(message: S) {
 }
 
 /// Simple method for standardizing the message when no sub-command is executed.
+/// Reads a value without showing it as it is typed. When the input isn't a terminal,
+/// such as a pipe, this reads one line from it.
+pub fn read_hidden_value() -> std::io::Result<String> {
+    if stdin().is_terminal() {
+        return rpassword::read_password();
+    }
+    let mut value = String::new();
+    stdin().read_line(&mut value)?;
+    remove_line_ending(&mut value);
+    Ok(value)
+}
+
+fn remove_line_ending(value: &mut String) {
+    if value.ends_with('\n') {
+        value.pop();
+        if value.ends_with('\r') {
+            value.pop();
+        }
+    }
+}
+
 /// Reads a file the user named, with an error that says which file couldn't be read.
 pub fn read_file(filename: &str) -> Result<String> {
     std::fs::read_to_string(filename)
@@ -231,6 +252,23 @@ pub fn default<T: Default>() -> T {
 
 #[cfg(test)]
 mod test {
+
+    #[test]
+    fn line_endings_are_removed_once() {
+        for (input, expected) in [
+            ("secret\n", "secret"),
+            ("secret\r\n", "secret"),
+            ("secret", "secret"),
+            ("secret\r", "secret\r"),
+            ("secret\n\n", "secret\n"),
+            ("", ""),
+        ] {
+            let mut value = input.to_string();
+            remove_line_ending(&mut value);
+            assert_eq!(value, expected);
+        }
+    }
+
     use super::*;
     use jiff::fmt::rfc2822::DateTimePrinter;
 

@@ -16,15 +16,14 @@ use crate::subprocess::EnvSettings;
 use crate::table::Table;
 use crate::utils::{
     error_message, format_param_error, help_message, parse_datetime, parse_tag, read_file,
-    user_confirm, warn_missing_subcommand, warn_unresolved_params, warning_message, DEL_CONFIRM,
-    REDACTED,
+    read_hidden_value, user_confirm, warn_missing_subcommand, warn_unresolved_params,
+    warning_message, DEL_CONFIRM, REDACTED,
 };
 use clap::ArgMatches;
 use cloudtruth_config::DEFAULT_ENV_NAME;
 use color_eyre::eyre::Result;
 use color_eyre::Report;
 use indoc::printdoc;
-use rpassword::read_password;
 use std::env;
 use std::process;
 use std::str::FromStr;
@@ -841,7 +840,7 @@ fn proc_param_set(
     // if user asked to be prompted
     if prompt_user {
         println!("Please enter the '{key_name}' value: ");
-        val_str = read_password()?;
+        val_str = read_hidden_value()?;
         value = Some(val_str.as_str());
     } else if let Some(filename) = filename {
         val_str = read_file(filename)?;
