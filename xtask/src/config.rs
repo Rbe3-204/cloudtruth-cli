@@ -67,7 +67,10 @@ pub enum TestOs {
     #[serde(rename = "arm64v8/alpine")]
     AlpineArm64v8,
     RockyLinux,
-    Centos,
+    #[serde(rename = "redhat/ubi10")]
+    RedHatUbi10,
+    #[serde(rename = "redhat/ubi9")]
+    RedHatUbi9,
     Debian,
     Ubuntu,
     Macos,

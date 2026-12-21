@@ -12,9 +12,9 @@ release-tests:
   - os: alpine
     type: docker
     versions:
-      - "3.18"
-      - "3.17"
-      - "3.16"
+      - "3.25"
+      - "3.24"
+      - "3.23"
     platforms:
       - linux/amd64
       - linux/arm64/v8
@@ -23,13 +23,18 @@ release-tests:
   - os: rockylinux
     type: docker
     versions:
+      - "10"
       - "9"
       - "8"
-  # test CentOS 7 as an approximation of RHEL
-  - os: centos
+  # Red Hat's own base images (UBI), for RHEL itself
+  - os: redhat/ubi10
     type: docker
     versions:
-      - "7"
+      - latest
+  - os: redhat/ubi9
+    type: docker
+    versions:
+      - latest
   - os: debian
     type: docker
     versions:
